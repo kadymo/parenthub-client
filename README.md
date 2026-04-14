@@ -1,87 +1,122 @@
-# Welcome to React Router!
+# ParentHub - Client
 
-A modern, production-ready template for building full-stack React applications using React Router.
+<p align="center">
+  <img src="app/assets/ParentHub.svg" alt="ParentHub Logo" width="400">
+</p>
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Technologies
 
-## Features
+- Framework: React Router 7 (Framework Mode)
+- Language: TypeScript
+- Styling: Tailwind CSS 4
+- Build Tool: Vite 8
+- API Communication: Decoupled HTTP Client (Fetch API implementation)
+- Monitoring: Custom internal logging and observability layer
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+## Architecture
 
-## Getting Started
+The project implements a Clean Architecture inspired approach, adapted for the React ecosystem and React Router 7 conventions.
+
+```mermaid
+graph TD
+    subgraph "UI Layer"
+        View[View / JSX / Tailwind]
+        Components[Common Components]
+        Layouts[Layouts]
+    end
+
+    subgraph "Logic Layer"
+        Controller[Controller / Custom Hooks]
+        Context[React Context / Global State]
+    end
+
+    subgraph "Data & Infrastructure Layer"
+        Service[Feature Services]
+        API[API Base Service]
+        HTTP[HTTP Client Implementation]
+        Errors[App Error Models]
+        Logging[Observability / Logger]
+    end
+
+    View --> Controller
+    View --> Components
+    View --> Layouts
+    Controller --> Service
+    Service --> API
+    API --> HTTP
+    API --> Errors
+    HTTP --> Logging
+    Context --> View
+```
+
+### Directory Structure Patterns
+
+- Root Directory: `app/`
+- Case Convention: `kebab-case` for all files and folders.
+- Component Pattern: Each component resides in its own folder: `folder-name/folder-name.component.tsx`.
+- Controller Pattern: Logic is extracted into hooks: `folder-name/folder-name.controller.ts`.
+- Service Pattern: Business logic services: `folder-name/folder-name.service.ts`.
+
+## Setup and Requirements
+
+### Prerequisites
+
+- Node.js: Version 20.0.0 or higher
+- npm: Version 10.0.0 or higher
+- Docker: Optional (for containerized deployment)
 
 ### Installation
 
-Install the dependencies:
-
+1. Clone the repository
+2. Install dependencies:
 ```bash
 npm install
 ```
 
+### Environment Configuration
+
+Create a `.env` file in the root directory:
+```bash
+cp .env.example .env
+```
+Ensure `VITE_API_URL` points to your backend instance.
+
 ### Development
 
-Start the development server with HMR:
-
+Start the development server with Hot Module Replacement (HMR):
 ```bash
 npm run dev
 ```
+The application will be available at `http://localhost:5173`.
 
-Your application will be available at `http://localhost:5173`.
+### Static Analysis and Type Checking
 
-## Building for Production
+To validate code integrity and TypeScript definitions:
+```bash
+npm run typecheck
+```
 
-Create a production build:
+## Production and Deployment
 
+### Build
+
+Create an optimized production build:
 ```bash
 npm run build
 ```
 
-## Deployment
+### Docker
 
-### Docker Deployment
-
-To build and run using Docker:
-
+Build and run the application using Docker:
 ```bash
-docker build -t my-app .
+# Build the image
+docker build -t parenthub-client .
 
 # Run the container
-docker run -p 3000:3000 my-app
+docker run -p 3000:3000 parenthub-client
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
+## Internal Documentation
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+For detailed information about architectural layers, patterns, and best practices, refer to the `ARCHITECTURE.md` file.
 
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
