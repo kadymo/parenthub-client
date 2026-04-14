@@ -68,7 +68,11 @@ graph TD
 ### Installation
 
 1. Clone the repository
-2. Install dependencies:
+2. Switch to the correct Node.js version using NVM:
+```bash
+nvm use
+```
+3. Install dependencies:
 ```bash
 npm install
 ```
@@ -115,8 +119,4 @@ docker build -t parenthub-client .
 # Run the container
 docker run -p 3000:3000 parenthub-client
 ```
-
-## Internal Documentation
-
-For detailed information about architectural layers, patterns, and best practices, refer to the `ARCHITECTURE.md` file.
 
