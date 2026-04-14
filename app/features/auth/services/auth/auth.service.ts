@@ -1,4 +1,4 @@
-import { api } from "@/services/api";
+import { api } from "@/services/api/api.service";
 
 export interface LoginResponse {
   token: string;

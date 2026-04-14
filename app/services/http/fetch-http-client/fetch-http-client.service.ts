@@ -1,6 +1,6 @@
-import type { HttpClient, HttpResponse, RequestConfig } from "./http-client";
-import { AppError } from "../errors/app-error";
-import { logger } from "../monitoring/logger";
+import type { HttpClient, HttpResponse, RequestConfig } from "../http-client/http-client.interface";
+import { AppError } from "../../errors/app-error/app-error.model";
+import { logger } from "../../monitoring/logger/logger.service";
 
 /**
  * Concrete implementation of HttpClient using the native browser Fetch API.

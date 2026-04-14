@@ -11,6 +11,7 @@ import type { Route } from "./+types/root";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/ParentHub.svg", type: "image/svg+xml" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",
@@ -41,7 +42,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-import { AuthProvider } from "@/context/AuthContext";
+import { AuthProvider } from "@/context/auth/auth.context";
 
 export default function App() {
   return (

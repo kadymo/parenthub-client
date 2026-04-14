@@ -1,5 +1,5 @@
-import { FetchHttpClient } from "./http/fetch-http-client";
-import type { HttpClient, RequestConfig } from "./http/http-client";
+import { FetchHttpClient } from "./../http/fetch-http-client/fetch-http-client.service";
+import type { HttpClient, RequestConfig } from "./../http/http-client/http-client.interface";
 
 /**
  * High-level API service that provides a clean interface for the application.

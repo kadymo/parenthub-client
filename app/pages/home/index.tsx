@@ -1,5 +1,5 @@
-import { HomeView } from "./view/home-view";
-import { useHomeController } from "./controller/use-home-controller";
+import { HomeView } from "./view/home.view";
+import { useHomeController } from "./controller/home.controller";
 import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = () => {

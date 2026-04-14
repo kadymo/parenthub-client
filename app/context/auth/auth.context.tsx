@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { AuthService, type LoginResponse } from "@/features/auth/services/auth.service";
-import { AppError } from "@/services/errors/app-error";
+import { AuthService, type LoginResponse } from "@/features/auth/services/auth/auth.service";
+import { AppError } from "@/services/errors/app-error/app-error.model";
 
 interface User {
   id: string;

@@ -1,4 +1,5 @@
-import { MainLayout } from "@/layouts/MainLayout";
+import { MainLayout } from "@/layouts/main-layout/main-layout.layout";
+import { Logo } from "@/components/common/logo/logo.component";
 import type { Resource } from "../types/home.types";
 
 interface HomeViewProps {
@@ -11,9 +12,7 @@ export function HomeView({ resources }: HomeViewProps) {
       <main className="flex items-center justify-center pt-16 pb-4">
         <div className="flex-1 flex flex-col items-center gap-16 min-h-0">
           <header className="flex flex-col items-center gap-9">
-            <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl">
-              Bem-vindo ao <span className="text-indigo-600">Salt Daddy</span>
-            </h1>
+            <Logo height={120} />
             <p className="text-xl text-gray-500 max-w-2xl text-center">
               Configure seu projeto seguindo uma arquitetura escalável e organizada.
             </p>
