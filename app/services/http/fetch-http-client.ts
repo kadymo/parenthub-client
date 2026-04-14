@@ -1,0 +1,100 @@
+import type { HttpClient, HttpResponse, RequestConfig } from "./http-client";
+import { AppError } from "../errors/app-error";
+import { logger } from "../monitoring/logger";
+
+/**
+ * Concrete implementation of HttpClient using the native browser Fetch API.
+ */
+export class FetchHttpClient implements HttpClient {
+  private async request<T>(url: string, config: RequestConfig): Promise<HttpResponse<T>> {
+    const { params, data, ...customConfig } = config;
+    
+    // Add query parameters to URL
+    let finalUrl = url;
+    if (params) {
+      const searchParams = new URLSearchParams(params);
+      finalUrl = `${url}?${searchParams.toString()}`;
+    }
+
+    const headers = new Headers({
+      'Content-Type': 'application/json',
+      ...customConfig.headers,
+    });
+
+    const init: RequestInit = {
+      ...customConfig,
+      headers,
+    };
+
+    if (data) {
+      init.body = JSON.stringify(data);
+    }
+
+    const startTime = performance.now();
+    logger.debug(`HTTP Request: ${init.method} ${finalUrl}`, { data });
+
+    try {
+      const response = await fetch(finalUrl, init);
+      const endTime = performance.now();
+      const duration = endTime - startTime;
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        const message = errorData.message || `HTTP Error: ${response.status}`;
+        
+        logger.error(`HTTP Failure: ${init.method} ${finalUrl}`, { 
+          status: response.status, 
+          duration: `${duration.toFixed(2)}ms` 
+        }, errorData);
+
+        throw new AppError(message, {
+          status: response.status,
+          context: { url: finalUrl, method: init.method, errorData },
+        });
+      }
+
+      logger.info(`HTTP Success: ${init.method} ${finalUrl}`, { 
+        status: response.status, 
+        duration: `${duration.toFixed(2)}ms` 
+      });
+
+      // Handle 204 No Content
+      const resultData = response.status === 204 ? ({} as T) : await response.json();
+
+      return {
+        data: resultData,
+        status: response.status,
+        statusText: response.statusText,
+        headers: response.headers,
+      };
+    } catch (error) {
+      if (error instanceof AppError) throw error;
+      
+      logger.error(`HTTP Network Error: ${init.method} ${finalUrl}`, {}, error);
+      throw new AppError('Erro de conexão com o servidor.', {
+        originalError: error,
+        context: { url: finalUrl, method: init.method },
+      });
+    }
+  }
+
+  get<T>(url: string, config?: RequestConfig): Promise<HttpResponse<T>> {
+    return this.request<T>(url, { ...config, method: 'GET' });
+  }
+
+  post<T>(url: string, data?: unknown, config?: RequestConfig): Promise<HttpResponse<T>> {
+    return this.request<T>(url, { ...config, method: 'POST', data });
+  }
+
+  put<T>(url: string, data?: unknown, config?: RequestConfig): Promise<HttpResponse<T>> {
+    return this.request<T>(url, { ...config, method: 'PUT', data });
+  }
+
+  patch<T>(url: string, data?: unknown, config?: RequestConfig): Promise<HttpResponse<T>> {
+    return this.request<T>(url, { ...config, method: 'PATCH', data });
+  }
+
+  delete<T>(url: string, config?: RequestConfig): Promise<HttpResponse<T>> {
+    return this.request<T>(url, { ...config, method: 'DELETE' });
+  }
+}
