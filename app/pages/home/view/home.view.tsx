@@ -9,31 +9,41 @@ interface HomeViewProps {
 export function HomeView({ resources }: HomeViewProps) {
   return (
     <MainLayout>
-      <main className="flex items-center justify-center pt-16 pb-4">
-        <div className="flex-1 flex flex-col items-center gap-16 min-h-0">
-          <header className="flex flex-col items-center gap-9">
-            <Logo height={120} />
-            <p className="text-xl text-gray-500 max-w-2xl text-center">
-              Configure seu projeto seguindo uma arquitetura escalável e organizada.
-            </p>
+      <main className="flex items-center justify-center py-20 px-4">
+        <div className="flex-1 flex flex-col items-center gap-20 min-h-0">
+          <header className="flex flex-col items-center gap-10">
+            <div className="p-4 bg-surface-50 dark:bg-surface-900 rounded-2xl shadow-soft">
+              <Logo height={100} />
+            </div>
+            <div className="space-y-4 text-center">
+              <h1 className="text-4xl font-bold tracking-tight text-surface-950 dark:text-white">
+                Welcome to ParentHub
+              </h1>
+              <p className="text-lg text-surface-500 max-w-xl">
+                Configure seu projeto seguindo uma arquitetura escalável e organizada.
+              </p>
+            </div>
           </header>
           
-          <div className="max-w-[300px] w-full space-y-6 px-4">
-            <nav className="rounded-3xl border border-gray-200 p-6 dark:border-gray-700 space-y-4 shadow-sm bg-white">
-              <p className="leading-6 text-gray-700 dark:text-gray-200 text-center font-medium">
+          <div className="max-w-md w-full">
+            <nav className="rounded-3xl border border-border p-8 bg-background shadow-soft space-y-6">
+              <p className="text-sm uppercase tracking-wider text-surface-400 text-center font-bold">
                 Recursos Úteis
               </p>
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-border">
                 {resources.map(({ href, text, icon }) => (
                   <li key={href}>
                     <a
-                      className="group flex items-center gap-3 self-stretch py-3 leading-normal text-primary hover:text-primary-hover transition-colors"
+                      className="group flex items-center justify-between py-4 text-surface-700 dark:text-surface-200 hover:text-primary transition-all hover:translate-x-1"
                       href={href}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <span className="text-xl">{icon}</span>
-                      <span className="font-medium">{text}</span>
+                      <div className="flex items-center gap-4">
+                        <span className="text-2xl group-hover:scale-110 transition-transform">{icon}</span>
+                        <span className="font-semibold text-lg">{text}</span>
+                      </div>
+                      <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity">→</span>
                     </a>
                   </li>
                 ))}
