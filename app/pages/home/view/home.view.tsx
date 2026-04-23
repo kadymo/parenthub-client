@@ -27,7 +27,7 @@ export function HomeView({ resources }: HomeViewProps) {
                 {resources.map(({ href, text, icon }) => (
                   <li key={href}>
                     <a
-                      className="group flex items-center gap-3 self-stretch py-3 leading-normal text-indigo-600 hover:text-indigo-800 transition-colors"
+                      className="group flex items-center gap-3 self-stretch py-3 leading-normal text-primary hover:text-primary-hover transition-colors"
                       href={href}
                       target="_blank"
                       rel="noreferrer"

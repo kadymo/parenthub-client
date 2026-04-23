@@ -12,7 +12,6 @@ export interface LoginResponse {
 
 export class AuthService {
   static async login(credentials: unknown): Promise<LoginResponse> {
-    // This will use the decoupled api, with logging and AppError handling automatically
     return api.post<LoginResponse>("/auth/login", credentials);
   }
 
@@ -24,3 +23,4 @@ export class AuthService {
     return api.get<LoginResponse["user"]>("/auth/me");
   }
 }
+
