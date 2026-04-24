@@ -17,37 +17,57 @@
 
 The project implements a Clean Architecture inspired approach, adapted for the React ecosystem and React Router 7 conventions.
 
-```mermaid
-graph TD
-    subgraph "UI Layer"
-        View[View / JSX / Tailwind]
-        Components[Common Components]
-        Layouts[Layouts]
-    end
+### Architectural Diagram (PlantUML)
 
-    subgraph "Logic Layer"
-        Controller[Controller / Custom Hooks]
-        Context[React Context / Global State]
-    end
+```plantuml
+@startuml
+package "UI Layer" {
+    [View / JSX / Tailwind] as View
+    [Common Components] as Components
+    [Layouts] as Layouts
+}
 
-    subgraph "Data & Infrastructure Layer"
-        Service[Feature Services]
-        API[API Base Service]
-        HTTP[HTTP Client Implementation]
-        Errors[App Error Models]
-        Logging[Observability / Logger]
-    end
+package "Logic Layer" {
+    [Controller / Custom Hooks] as Controller
+    [React Context / Global State] as Context
+}
 
-    View --> Controller
-    View --> Components
-    View --> Layouts
-    Controller --> Service
-    Service --> API
-    API --> HTTP
-    API --> Errors
-    HTTP --> Logging
-    Context --> View
+package "Data & Infrastructure Layer" {
+    [Feature Services] as Service
+    [API Base Service] as API
+    [HTTP Client Implementation] as HTTP
+    [App Error Models] as Errors
+    [Observability / Logger] as Logging
+}
+
+View --> Controller
+View --> Components
+View --> Layouts
+Controller --> Service
+Service --> API
+API --> HTTP
+API --> Errors
+HTTP --> Logging
+Context --> View
+@enduml
 ```
+
+### Step-by-Step Architecture Explanation
+
+1.  **UI Layer (Presentation):**
+    *   **View:** This is the entry point for the user. It consists of React components (pages) that define the layout and visual structure using JSX and Tailwind CSS.
+    *   **Components & Layouts:** Reusable UI elements and structural shells that ensure visual consistency across the application.
+
+2.  **Logic Layer (State & Behavior):**
+    *   **Controller:** Logic is extracted from the View into custom hooks (Controllers). They manage local state, handle user interactions, and coordinate with Services. This separation keeps the View "dumb" and focused on rendering.
+    *   **Context:** Used for global state management (like Authentication) that needs to be shared across multiple branches of the component tree.
+
+3.  **Data & Infrastructure Layer (Communication):**
+    *   **Services:** These contain the core business logic for specific features. They call the API services to fetch or persist data, ensuring that the Controller doesn't need to know the details of the network implementation.
+    *   **API Base Service:** A shared layer that provides a common interface for all API-related operations, handling base URLs and common headers.
+    *   **HTTP Client:** A decoupled implementation (currently using the Fetch API) that performs the actual network requests. This allows for easy swapping of the underlying library (e.g., to Axios) without affecting the rest of the app.
+    *   **App Error Models:** Standardized error structures that allow the application to handle network or business errors consistently.
+    *   **Observability / Logger:** A dedicated service to track application behavior, errors, and performance, providing insights into the app's health.
 
 ### Directory Structure Patterns
 
