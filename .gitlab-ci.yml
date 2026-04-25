@@ -1,13 +1,97 @@
-image: node:24.12.0
+image: node:20
 
 stages:
-  - validate
+  - install
+  - build
+  - test
+  - docker-build
+  - docker-push
+  - build-sonar
 
-validate_mr:
-  stage: validate
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  DOCKER_IMAGE_NAME: "matheusvict/ausent_daddy_api"
+  SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
+  GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
+
+cache:
+  paths:
+    - node_modules/
+
+install:
+  stage: build
   script:
     - npm ci
-    - npm run typecheck
-    - npm run build
+  artifacts:
+    paths:
+      - node_modules/
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+build:
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  needs: ["install"]
+
+test:
+  stage: test
+  script:
+    - npm test
+  artifacts:
+    reports:
+      junit:
+        - target/surefire-reports/TEST-*.xml
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  needs: ["install"]
+
+build-sonar:
+  image:
+    name: sonarsource/sonar-scanner-cli:11
+    entrypoint: [ "" ]
+  stage: build-sonar
+  cache:
+    policy: pull-push
+    key: "sonar-cache-$CI_COMMIT_REF_SLUG"
+    paths:
+      - "${SONAR_USER_HOME}/cache"
+      - sonar-scanner/
+
+  script:
+    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  needs: ["build"]
+
+sonar-mr-bot:
+  stage: build-sonar
+  image: node:18
+  script:
+    - cd ./gitlab
+    - node sonar-mr-bot.js
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  needs: ["build-sonar"]
+
+docker-build-push:
+  stage: docker-build
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - docker login -u $DOCKER_HUB_USERNAME -p $DOCKER_HUB_PASSWORD
+  script:
+    - docker build --platform linux/arm64 -t $DOCKER_IMAGE_NAME:$CI_COMMIT_SHA .
+    - docker build --platform linux/arm64 -t $DOCKER_IMAGE_NAME:latest .
+    - docker push $DOCKER_IMAGE_NAME:$CI_COMMIT_SHA
+    - docker push $DOCKER_IMAGE_NAME:latest
+  only:
+    - main
