@@ -1,4 +1,4 @@
-import logoUrl from "@/assets/ParentHub.svg";
+import logoUrl from '@/assets/ParentHub.svg';
 
 interface LogoProps {
   className?: string;
@@ -6,7 +6,11 @@ interface LogoProps {
   height?: number | string;
 }
 
-export function Logo({ className = "", width = "auto", height = "40" }: LogoProps) {
+export function Logo({
+  className = '',
+  width = 'auto',
+  height = '40',
+}: LogoProps) {
   return (
     <img
       src={logoUrl}

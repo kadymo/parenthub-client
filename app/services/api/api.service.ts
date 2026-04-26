@@ -1,12 +1,16 @@
-import { FetchHttpClient } from "./../http/fetch-http-client/fetch-http-client.service";
-import type { HttpClient, RequestConfig } from "./../http/http-client/http-client.interface";
+import { FetchHttpClient } from './../http/fetch-http-client/fetch-http-client.service';
+import type {
+  HttpClient,
+  RequestConfig,
+} from './../http/http-client/http-client.interface';
 
 /**
  * High-level API service that provides a clean interface for the application.
  * Uses a decoupled HttpClient (currently Fetch, but easily swappable).
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
 
 class ApiService {
   private httpClient: HttpClient;
@@ -21,27 +25,57 @@ class ApiService {
   }
 
   async get<T>(endpoint: string, config?: RequestConfig): Promise<T> {
-    const response = await this.httpClient.get<T>(this.getUrl(endpoint), config);
+    const response = await this.httpClient.get<T>(
+      this.getUrl(endpoint),
+      config
+    );
     return response.data;
   }
 
-  async post<T>(endpoint: string, data?: unknown, config?: RequestConfig): Promise<T> {
-    const response = await this.httpClient.post<T>(this.getUrl(endpoint), data, config);
+  async post<T>(
+    endpoint: string,
+    data?: unknown,
+    config?: RequestConfig
+  ): Promise<T> {
+    const response = await this.httpClient.post<T>(
+      this.getUrl(endpoint),
+      data,
+      config
+    );
     return response.data;
   }
 
-  async put<T>(endpoint: string, data?: unknown, config?: RequestConfig): Promise<T> {
-    const response = await this.httpClient.put<T>(this.getUrl(endpoint), data, config);
+  async put<T>(
+    endpoint: string,
+    data?: unknown,
+    config?: RequestConfig
+  ): Promise<T> {
+    const response = await this.httpClient.put<T>(
+      this.getUrl(endpoint),
+      data,
+      config
+    );
     return response.data;
   }
 
-  async patch<T>(endpoint: string, data?: unknown, config?: RequestConfig): Promise<T> {
-    const response = await this.httpClient.patch<T>(this.getUrl(endpoint), data, config);
+  async patch<T>(
+    endpoint: string,
+    data?: unknown,
+    config?: RequestConfig
+  ): Promise<T> {
+    const response = await this.httpClient.patch<T>(
+      this.getUrl(endpoint),
+      data,
+      config
+    );
     return response.data;
   }
 
   async delete<T>(endpoint: string, config?: RequestConfig): Promise<T> {
-    const response = await this.httpClient.delete<T>(this.getUrl(endpoint), config);
+    const response = await this.httpClient.delete<T>(
+      this.getUrl(endpoint),
+      config
+    );
     return response.data;
   }
 }

@@ -1,14 +1,21 @@
-import type { HttpClient, HttpResponse, RequestConfig } from "../http-client/http-client.interface";
-import { AppError } from "../../errors/app-error/app-error.model";
-import { logger } from "../../monitoring/logger/logger.service";
+import type {
+  HttpClient,
+  HttpResponse,
+  RequestConfig,
+} from '../http-client/http-client.interface';
+import { AppError } from '../../errors/app-error/app-error.model';
+import { logger } from '../../monitoring/logger/logger.service';
 
 /**
  * Concrete implementation of HttpClient using the native browser Fetch API.
  */
 export class FetchHttpClient implements HttpClient {
-  private async request<T>(url: string, config: RequestConfig): Promise<HttpResponse<T>> {
+  private async request<T>(
+    url: string,
+    config: RequestConfig
+  ): Promise<HttpResponse<T>> {
     const { params, data, ...customConfig } = config;
-    
+
     // Add query parameters to URL
     let finalUrl = url;
     if (params) {
@@ -41,11 +48,15 @@ export class FetchHttpClient implements HttpClient {
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         const message = errorData.message || `HTTP Error: ${response.status}`;
-        
-        logger.error(`HTTP Failure: ${init.method} ${finalUrl}`, { 
-          status: response.status, 
-          duration: `${duration.toFixed(2)}ms` 
-        }, errorData);
+
+        logger.error(
+          `HTTP Failure: ${init.method} ${finalUrl}`,
+          {
+            status: response.status,
+            duration: `${duration.toFixed(2)}ms`,
+          },
+          errorData
+        );
 
         throw new AppError(message, {
           status: response.status,
@@ -53,13 +64,14 @@ export class FetchHttpClient implements HttpClient {
         });
       }
 
-      logger.info(`HTTP Success: ${init.method} ${finalUrl}`, { 
-        status: response.status, 
-        duration: `${duration.toFixed(2)}ms` 
+      logger.info(`HTTP Success: ${init.method} ${finalUrl}`, {
+        status: response.status,
+        duration: `${duration.toFixed(2)}ms`,
       });
 
       // Handle 204 No Content
-      const resultData = response.status === 204 ? ({} as T) : await response.json();
+      const resultData =
+        response.status === 204 ? ({} as T) : await response.json();
 
       return {
         data: resultData,
@@ -69,7 +81,7 @@ export class FetchHttpClient implements HttpClient {
       };
     } catch (error) {
       if (error instanceof AppError) throw error;
-      
+
       logger.error(`HTTP Network Error: ${init.method} ${finalUrl}`, {}, error);
       throw new AppError('Erro de conexão com o servidor.', {
         originalError: error,
@@ -82,15 +94,27 @@ export class FetchHttpClient implements HttpClient {
     return this.request<T>(url, { ...config, method: 'GET' });
   }
 
-  post<T>(url: string, data?: unknown, config?: RequestConfig): Promise<HttpResponse<T>> {
+  post<T>(
+    url: string,
+    data?: unknown,
+    config?: RequestConfig
+  ): Promise<HttpResponse<T>> {
     return this.request<T>(url, { ...config, method: 'POST', data });
   }
 
-  put<T>(url: string, data?: unknown, config?: RequestConfig): Promise<HttpResponse<T>> {
+  put<T>(
+    url: string,
+    data?: unknown,
+    config?: RequestConfig
+  ): Promise<HttpResponse<T>> {
     return this.request<T>(url, { ...config, method: 'PUT', data });
   }
 
-  patch<T>(url: string, data?: unknown, config?: RequestConfig): Promise<HttpResponse<T>> {
+  patch<T>(
+    url: string,
+    data?: unknown,
+    config?: RequestConfig
+  ): Promise<HttpResponse<T>> {
     return this.request<T>(url, { ...config, method: 'PATCH', data });
   }
 

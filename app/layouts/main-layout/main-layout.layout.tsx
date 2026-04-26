@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { Logo } from "@/components/common/logo/logo.component";
+import type { ReactNode } from 'react';
+import { Logo } from '@/components/common/logo/logo.component';
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -15,8 +15,16 @@ export function MainLayout({ children }: MainLayoutProps) {
               <Logo height={40} />
             </div>
             <nav className="flex items-center space-x-8">
-              <a href="/" className="text-surface-600 hover:text-primary font-medium transition-colors">Home</a>
-              <button className="p-2 rounded-full hover:bg-surface-100 transition-colors" aria-label="Toggle theme">
+              <a
+                href="/"
+                className="text-surface-600 hover:text-primary font-medium transition-colors"
+              >
+                Home
+              </a>
+              <button
+                className="p-2 rounded-full hover:bg-surface-100 transition-colors"
+                aria-label="Toggle theme"
+              >
                 {/* Ícone de tema poderia ir aqui */}
               </button>
             </nav>
@@ -24,9 +32,7 @@ export function MainLayout({ children }: MainLayoutProps) {
         </div>
       </header>
 
-      <main className="flex-grow">
-        {children}
-      </main>
+      <main className="flex-grow">{children}</main>
 
       <footer className="bg-surface-50 dark:bg-surface-900 border-t border-border py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

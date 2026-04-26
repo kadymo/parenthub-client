@@ -17,8 +17,20 @@ export interface HttpResponse<T> {
 
 export interface HttpClient {
   get<T>(url: string, config?: RequestConfig): Promise<HttpResponse<T>>;
-  post<T>(url: string, data?: unknown, config?: RequestConfig): Promise<HttpResponse<T>>;
-  put<T>(url: string, data?: unknown, config?: RequestConfig): Promise<HttpResponse<T>>;
-  patch<T>(url: string, data?: unknown, config?: RequestConfig): Promise<HttpResponse<T>>;
+  post<T>(
+    url: string,
+    data?: unknown,
+    config?: RequestConfig
+  ): Promise<HttpResponse<T>>;
+  put<T>(
+    url: string,
+    data?: unknown,
+    config?: RequestConfig
+  ): Promise<HttpResponse<T>>;
+  patch<T>(
+    url: string,
+    data?: unknown,
+    config?: RequestConfig
+  ): Promise<HttpResponse<T>>;
   delete<T>(url: string, config?: RequestConfig): Promise<HttpResponse<T>>;
 }

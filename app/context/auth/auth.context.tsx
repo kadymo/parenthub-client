@@ -1,6 +1,6 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-import { AuthService, type LoginResponse } from "@/features/auth/services/auth/auth.service";
-import { AppError } from "@/services/errors/app-error/app-error.model";
+import { createContext, useContext, useState, type ReactNode } from 'react';
+import { AuthService } from '@/features/auth/services/auth/auth.service';
+import { AppError } from '@/services/errors/app-error/app-error.model';
 
 interface User {
   id: string;
@@ -36,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (AppError.isAppError(err)) {
         setError(err.message);
       } else {
-        setError("Ocorreu um erro inesperado ao tentar fazer login.");
+        setError('Ocorreu um erro inesperado ao tentar fazer login.');
       }
       throw err;
     } finally {
@@ -63,7 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider");
+    throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
 }

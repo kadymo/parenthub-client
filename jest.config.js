@@ -1,0 +1,34 @@
+/** @type {import('jest').Config} */
+const config = {
+  preset: 'ts-jest/presets/default-esm',
+  testEnvironment: 'jest-environment-jsdom',
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  moduleNameMapper: {
+    '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
+    '\\.(svg|png|jpg|jpeg|gif|webp|avif|ico|bmp)$':
+      '<rootDir>/__mocks__/fileMock.cjs',
+    '^~/(.*)$': '<rootDir>/app/$1',
+    '^@/(.*)$': '<rootDir>/app/$1',
+    '^@components/(.*)$': '<rootDir>/app/components/$1',
+    '^@pages/(.*)$': '<rootDir>/app/pages/$1',
+    '^@features/(.*)$': '<rootDir>/app/features/$1',
+    '^@services/(.*)$': '<rootDir>/app/services/$1',
+    '^@hooks/(.*)$': '<rootDir>/app/hooks/$1',
+    '^@context/(.*)$': '<rootDir>/app/context/$1',
+    '^@types/(.*)$': '<rootDir>/app/types/$1',
+    '^@utils/(.*)$': '<rootDir>/app/utils/$1',
+    '^@layouts/(.*)$': '<rootDir>/app/layouts/$1',
+    '^@assets/(.*)$': '<rootDir>/app/assets/$1',
+  },
+  transform: {
+    '^.+\\.tsx?$': [
+      'ts-jest',
+      {
+        tsconfig: 'tsconfig.json',
+        useESM: true,
+      },
+    ],
+  },
+};
+
+export default config;

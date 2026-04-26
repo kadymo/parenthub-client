@@ -1,6 +1,6 @@
-import { MainLayout } from "@/layouts/main-layout/main-layout.layout";
-import { Logo } from "@/components/common/logo/logo.component";
-import type { Resource } from "../types/home.types";
+import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
+import { Logo } from '@/components/common/logo/logo.component';
+import type { Resource } from '../types/home.types';
 
 interface HomeViewProps {
   resources: Resource[];
@@ -20,11 +20,12 @@ export function HomeView({ resources }: HomeViewProps) {
                 Welcome to ParentHub
               </h1>
               <p className="text-lg text-surface-500 max-w-xl">
-                Configure seu projeto seguindo uma arquitetura escalável e organizada.
+                Configure seu projeto seguindo uma arquitetura escalável e
+                organizada.
               </p>
             </div>
           </header>
-          
+
           <div className="max-w-md w-full">
             <nav className="rounded-3xl border border-border p-8 bg-background shadow-soft space-y-6">
               <p className="text-sm uppercase tracking-wider text-surface-400 text-center font-bold">
@@ -40,10 +41,14 @@ export function HomeView({ resources }: HomeViewProps) {
                       rel="noreferrer"
                     >
                       <div className="flex items-center gap-4">
-                        <span className="text-2xl group-hover:scale-110 transition-transform">{icon}</span>
+                        <span className="text-2xl group-hover:scale-110 transition-transform">
+                          {icon}
+                        </span>
                         <span className="font-semibold text-lg">{text}</span>
                       </div>
-                      <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                      <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                        →
+                      </span>
                     </a>
                   </li>
                 ))}

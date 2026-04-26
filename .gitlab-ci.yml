@@ -9,10 +9,10 @@ stages:
   - build-sonar
 
 variables:
-  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
-  DOCKER_IMAGE_NAME: "matheusvict/ausent_daddy_api"
-  SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
-  GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
+  MAVEN_OPTS: '-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository'
+  DOCKER_IMAGE_NAME: 'matheusvict/ausent_daddy_api'
+  SONAR_USER_HOME: '${CI_PROJECT_DIR}/.sonar' # Defines the location of the analysis task cache
+  GIT_DEPTH: '0' # Tells git to fetch all the branches of the project, required by the analysis task
 
 cache:
   paths:
@@ -38,7 +38,7 @@ build:
     expire_in: 1 hour
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  needs: ["install"]
+  needs: ['install']
 
 test:
   stage: test
@@ -50,18 +50,18 @@ test:
         - target/surefire-reports/TEST-*.xml
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  needs: ["install"]
+  needs: ['install']
 
 build-sonar:
   image:
     name: sonarsource/sonar-scanner-cli:11
-    entrypoint: [ "" ]
+    entrypoint: ['']
   stage: build-sonar
   cache:
     policy: pull-push
-    key: "sonar-cache-$CI_COMMIT_REF_SLUG"
+    key: 'sonar-cache-$CI_COMMIT_REF_SLUG'
     paths:
-      - "${SONAR_USER_HOME}/cache"
+      - '${SONAR_USER_HOME}/cache'
       - sonar-scanner/
 
   script:
@@ -69,7 +69,7 @@ build-sonar:
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  needs: ["build"]
+  needs: ['build']
 
 sonar-mr-bot:
   stage: build-sonar
@@ -79,7 +79,7 @@ sonar-mr-bot:
     - node sonar-mr-bot.js
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  needs: ["build-sonar"]
+  needs: ['build-sonar']
 
 docker-build-push:
   stage: docker-build

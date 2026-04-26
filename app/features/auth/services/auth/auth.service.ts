@@ -1,4 +1,4 @@
-import { api } from "@/services/api/api.service";
+import { api } from '@/services/api/api.service';
 
 export interface LoginResponse {
   token: string;
@@ -12,15 +12,14 @@ export interface LoginResponse {
 
 export class AuthService {
   static async login(credentials: unknown): Promise<LoginResponse> {
-    return api.post<LoginResponse>("/auth/login", credentials);
+    return api.post<LoginResponse>('/auth/login', credentials);
   }
 
   static async logout(): Promise<void> {
-    return api.post<void>("/auth/logout");
+    return api.post<void>('/auth/logout');
   }
 
-  static async getCurrentUser(): Promise<LoginResponse["user"]> {
-    return api.get<LoginResponse["user"]>("/auth/me");
+  static async getCurrentUser(): Promise<LoginResponse['user']> {
+    return api.get<LoginResponse['user']>('/auth/me');
   }
 }
-
