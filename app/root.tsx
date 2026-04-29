@@ -43,12 +43,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 import { AuthProvider } from '@/context/auth/auth.context';
+import { Auth0Provider } from '@auth0/auth0-react';
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Outlet />
-    </AuthProvider>
+    <Auth0Provider
+      domain={import.meta.env.VITE_AUTH0_DOMAIN}
+      clientId={import.meta.env.VITE_AUTH0_CLIENT_ID}
+      authorizationParams={{
+        redirect_uri: import.meta.env.VITE_AUTH0_CALLBACK_URL,
+        audience: import.meta.env.VITE_AUTH0_AUDIENCE,
+      }}
+    >
+      <AuthProvider>
+        <Outlet />
+      </AuthProvider>
+    </Auth0Provider>
   );
 }
 
