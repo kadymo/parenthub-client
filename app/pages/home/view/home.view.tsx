@@ -1,62 +1,44 @@
-import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
-import { Logo } from '@/components/common/logo/logo.component';
-import type { Resource } from '../types/home.types';
+import { Link } from 'react-router';
+import { useAuth } from '@/context/auth/auth.context';
 
-interface HomeViewProps {
-  resources: Resource[];
-}
+export function HomeView() {
+  const { user } = useAuth();
 
-export function HomeView({ resources }: HomeViewProps) {
   return (
-    <MainLayout>
-      <main className="flex items-center justify-center py-20 px-4">
-        <div className="flex-1 flex flex-col items-center gap-20 min-h-0">
-          <header className="flex flex-col items-center gap-10">
-            <div className="p-4 bg-surface-50 dark:bg-surface-900 rounded-2xl shadow-soft">
-              <Logo height={100} />
-            </div>
-            <div className="space-y-4 text-center">
-              <h1 className="text-4xl font-bold tracking-tight text-surface-950 dark:text-white">
-                Welcome to ParentHub
-              </h1>
-              <p className="text-lg text-surface-500 max-w-xl">
-                Configure seu projeto seguindo uma arquitetura escalável e
-                organizada.
-              </p>
-            </div>
-          </header>
+    <div className="min-h-screen flex flex-col bg-[#1b1b1b] font-sans text-[#808080]">
 
-          <div className="max-w-md w-full">
-            <nav className="rounded-3xl border border-border p-8 bg-background shadow-soft space-y-6">
-              <p className="text-sm uppercase tracking-wider text-surface-400 text-center font-bold">
-                Recursos Úteis
-              </p>
-              <ul className="divide-y divide-border">
-                {resources.map(({ href, text, icon }) => (
-                  <li key={href}>
-                    <a
-                      className="group flex items-center justify-between py-4 text-surface-700 dark:text-surface-200 hover:text-primary transition-all hover:translate-x-1"
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <div className="flex items-center gap-4">
-                        <span className="text-2xl group-hover:scale-110 transition-transform">
-                          {icon}
-                        </span>
-                        <span className="font-semibold text-lg">{text}</span>
-                      </div>
-                      <span className="text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                        →
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+      {/* Header */}
+      <header className="relative z-10 w-full border-b border-[#808080]/10 bg-[#1b1b1b]/80 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <img
+            src="/ParentHub.svg"
+            alt="ParentHub Logo"
+            className="h-8 object-contain"
+          />
+          <Link
+            to="/profile"
+            id="profile-link"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-[#292929] transition-colors duration-200"
+          >
+            <span className="text-sm font-medium text-[#808080] hover:text-[#ffa31a] transition-colors">
+              {user?.name ?? 'Usuário'}
+            </span>
+          </Link>
         </div>
+      </header>
+
+      {/* Main content */}
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 text-center">
+        <img
+          src="/ParentHub.svg"
+          alt="ParentHub"
+          className="w-52 mb-8 object-contain"
+        />
+        <p className="text-[#808080] text-lg max-w-sm leading-relaxed">
+          Seu pai foi comprar cigarro e não voltou? ParentHub chegou!
+        </p>
       </main>
-    </MainLayout>
+
+    </div>
   );
 }
