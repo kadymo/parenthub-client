@@ -1,25 +1,19 @@
 import { api } from '@/services/api/api.service';
 
-export interface LoginResponse {
-  token: string;
-  user: {
-    id: string;
-    email: string;
-    name: string;
-    role: string;
-  };
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  picture: string;
+  role: string;
 }
 
 export class AuthService {
-  static async login(credentials: unknown): Promise<LoginResponse> {
-    return api.post<LoginResponse>('/auth/login', credentials);
-  }
-
-  static async logout(): Promise<void> {
-    return api.post<void>('/auth/logout');
-  }
-
-  static async getCurrentUser(): Promise<LoginResponse['user']> {
-    return api.get<LoginResponse['user']>('/auth/me');
+  static async syncUser(token: string): Promise<User> {
+    return api.post<User>('/users/sync', undefined, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
   }
 }

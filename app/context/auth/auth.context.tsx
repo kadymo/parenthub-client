@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { useAuth0 } from '@auth0/auth0-react';
 import { AuthService } from '@/features/auth/services/auth/auth.service';
 import { AppError } from '@/services/errors/app-error/app-error.model';
 
@@ -6,6 +7,7 @@ interface User {
   id: string;
   email: string;
   name: string;
+  picture: string;
   role: string;
 }
 
@@ -13,7 +15,7 @@ interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (credentials: unknown) => Promise<void>;
+  login: () => Promise<void>;
   logout: () => void;
   error: string | null;
 }
@@ -21,40 +23,44 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const auth0 = useAuth0();
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const login = async (credentials: unknown) => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const response = await AuthService.login(credentials);
-      setUser(response.user);
-      // Store token, etc. (implementation detail)
-    } catch (err) {
-      if (AppError.isAppError(err)) {
-        setError(err.message);
+  useEffect(() => {
+    async function syncUser() {
+      if (auth0.isAuthenticated && auth0.user) {
+        setIsSyncing(true);
+        setError(null);
+        try {
+          const token = await auth0.getAccessTokenSilently();
+          const dbUser = await AuthService.syncUser(token);
+          setUser(dbUser);
+        } catch (err) {
+          if (AppError.isAppError(err)) {
+            setError(err.message);
+          } else {
+            setError('Ocorreu um erro inesperado ao sincronizar o usuário.');
+          }
+          console.error("Failed to sync user", err);
+        } finally {
+          setIsSyncing(false);
+        }
       } else {
-        setError('Ocorreu um erro inesperado ao tentar fazer login.');
+        setUser(null);
       }
-      throw err;
-    } finally {
-      setIsLoading(false);
     }
-  };
-
-  const logout = () => {
-    setUser(null);
-  };
+    syncUser();
+  }, [auth0.isAuthenticated, auth0.user, auth0.getAccessTokenSilently]);
 
   const value = {
     user,
-    isAuthenticated: !!user,
-    isLoading,
-    login,
-    logout,
-    error,
+    isAuthenticated: auth0.isAuthenticated && !!user,
+    isLoading: auth0.isLoading || isSyncing,
+    login: async () => await auth0.loginWithRedirect(),
+    logout: () => auth0.logout({ logoutParams: { returnTo: window.location.origin } }),
+    error: error || (auth0.error ? auth0.error.message : null),
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
