@@ -1,19 +1,19 @@
 import { HomeView } from './view/home.view';
-import { useHomeController } from './controller/home.controller';
+import { ProtectedRoute } from '@/components/common/protected-route/protected-route.component';
 import type { MetaFunction } from 'react-router';
 
 export const meta: MetaFunction = () => {
   return [
     { title: 'ParentHub | Home' },
-    {
-      name: 'description',
-      content: 'Welcome to ParentHub, a scalable React Router app.',
-    },
+    { name: 'description', content: 'Seu pai foi comprar cigarro e não voltou? ParentHub chegou!' },
   ];
 };
 
 export default function HomePage() {
-  const { resources } = useHomeController();
-
-  return <HomeView resources={resources} />;
+  return (
+    <ProtectedRoute>
+      <HomeView />
+    </ProtectedRoute>
+  );
 }
+

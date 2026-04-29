@@ -2,11 +2,16 @@
 const config = {
   preset: 'ts-jest/presets/default-esm',
   testEnvironment: 'jest-environment-jsdom',
-  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  setupFiles: ['<rootDir>/jest.setup-env.ts'],
   moduleNameMapper: {
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
     '\\.(svg|png|jpg|jpeg|gif|webp|avif|ico|bmp)$':
       '<rootDir>/__mocks__/fileMock.cjs',
+
+    '@/services/monitoring/logger/logger\\.service':
+      '<rootDir>/__mocks__/logger.mock.ts',
+    '@/services/api/api\\.service': '<rootDir>/__mocks__/api.mock.ts',
+
     '^~/(.*)$': '<rootDir>/app/$1',
     '^@/(.*)$': '<rootDir>/app/$1',
     '^@components/(.*)$': '<rootDir>/app/components/$1',
