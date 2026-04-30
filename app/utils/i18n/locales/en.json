@@ -37,14 +37,33 @@
     "testimonials": {
       "title_styled": "Stories of those who completed the <1>album</1>",
       "user1": "I never had anyone to teach me how to dress for an interview. My 'parent' from ParentHub didn't just teach me the tie; he taught me to be proud of who I am.",
-      "author1": "Lucas M."
+      "author1": "Lucas M.",
+      "user2": "I needed someone to teach me how to change a tire. My 'dad' from ParentHub was incredible.",
+      "author2": "Bia Rodrigues",
+      "user3": "The career advice and his presence at my graduation were what gave me strength.",
+      "author3": "Gabriel F.",
+      "verifiedUser": "Verified User"
     },
     "faq": {
       "title_styled": "Questions from a <1>'Child'</1>",
+      "subtitle": "Everything you need to know about our family.",
       "q1": "Is it really safe?",
       "a1": "Absolutely. Our parental figures go through rigorous verification before joining the family.",
       "q2": "How do I pay?",
       "a2": "Everything via Stripe or Pix. Safe, fast, and transparent."
+    },
+    "footer": {
+      "platform": "Platform",
+      "support": "Support",
+      "legal": "Legal",
+      "pricing": "Pricing",
+      "helpCenter": "Help Center",
+      "security": "Security",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms of Service",
+      "cookies": "Cookies",
+      "copyright": "© {{year}} ParentHub. Made with  to connect generations."
     }
   }
 }

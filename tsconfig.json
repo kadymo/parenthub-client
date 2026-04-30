@@ -26,7 +26,8 @@
       "@types/*": ["./app/types/*"],
       "@utils/*": ["./app/utils/*"],
       "@layouts/*": ["./app/layouts/*"],
-      "@assets/*": ["./app/assets/*"]
+      "@assets/*": ["./app/assets/*"],
+      "@mocks/*": ["./__mocks__/*"]
     },
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,

@@ -38,11 +38,15 @@
       "title_styled": "Histórias reais de quem encontrou <1>cuidado</1>",
       "user1": "Passei a infância e adolescência sozinho. Quando conheci meu mentor no ParentHub, não foi só sobre aprender a gravata ou entrevista. Ele me ensinou a reconhecer o reflexo no espelho. A acreditar que eu merecia cuidado. Pela primeira vez na vida, alguém disse 'estou aqui pra você' e realmente cumpriu. Não é só mentorado. É quem cura o que a ausência deixou.",
       "author1": "Lucas M.",
-      "user2": "Achei que fosse apenas um serviço. Mas meu 'pai' do ParentHub virou a pessoa que posso chamar quando tenho medo, quando cometo erros, quando preciso de um abraço numa conversa de vídeo. Ele se importa de verdade. Isso mudou tudo.",
-      "author2": "Marina L."
+      "user2": "Eu precisava de alguém para me ensinar a trocar o pneu. Meu 'pai' do ParentHub foi incrível.",
+      "author2": "Bia Rodrigues",
+      "user3": "Os conselhos de carreira e a presença dele na minha formadura foram o que me deram forças.",
+      "author3": "Gabriel F.",
+      "verifiedUser": "Usuário Verificado"
     },
     "faq": {
       "title_styled": "Dúvidas de <1>quem precisa de cuidado</1>",
+      "subtitle": "Tudo o que você precisa saber sobre a nossa família.",
       "q1": "É realmente seguro confiar minha história?",
       "a1": "Totalmente. Seus mentores passam por verificação rigorosa. Mas mais importante: ParentHub foi criado por quem cresceu sozinho. Sabemos o que é ter medo de ser vulnerável. Sua privacidade, sua história e sua segurança emocional são sagradas aqui.",
       "q2": "E se eu não conseguir abrir com o mentor no começo?",
@@ -51,6 +55,19 @@
       "a3": "Simples e honesto. Pix ou Stripe, com transparência total sobre valores. Mas lembre: você está pagando por cuidado e presença humana. E isso tem valor.",
       "q4": "Quanto tempo leva para sentir diferença?",
       "a4": "Alguns percebem na primeira conversa. Outros levam semanas. Não há prazo. Porque crescimento real não se aperta em cronograma. Quem se importa, você sente desde o começo."
+    },
+    "footer": {
+      "platform": "Plataforma",
+      "support": "Suporte",
+      "legal": "Legal",
+      "pricing": "Preços",
+      "helpCenter": "Central de Ajuda",
+      "security": "Segurança",
+      "contact": "Contato",
+      "privacy": "Privacidade",
+      "terms": "Termos de Uso",
+      "cookies": "Cookies",
+      "copyright": "© {{year}} ParentHub. Feito com  para conectar gerações."
     }
   }
 }

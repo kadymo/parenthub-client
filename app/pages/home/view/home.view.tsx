@@ -4,8 +4,12 @@ import { Link } from 'react-router';
 import useEmblaCarousel from 'embla-carousel-react';
 import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
 import { Logo } from '@/components/common/logo/logo.component';
+import {
+  mockTestimonials,
+  mockTestimonialsPT,
+  type MockTestimonial,
+} from '@mocks/testimonial.mock';
 
-// React Icons Imports
 import {
   FiChevronLeft,
   FiChevronRight,
@@ -20,7 +24,7 @@ import { FaHandshake } from 'react-icons/fa6';
 import { MdStyle } from 'react-icons/md';
 
 export function HomeView() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
     align: 'center',
@@ -41,26 +45,11 @@ export function HomeView() {
     if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
 
-  const testimonials = [
-    {
-      id: 1,
-      author: 'Lucas M.',
-      text: t('home.testimonials.user1'),
-      avatar: '3',
-    },
-    {
-      id: 2,
-      author: 'Bia Rodrigues',
-      text: 'Eu precisava de alguém para me ensinar a trocar o pneu. Meu &ldquo;pai&rdquo; do ParentHub foi incrível.',
-      avatar: '5',
-    },
-    {
-      id: 3,
-      author: 'Gabriel F.',
-      text: 'Os conselhos de carreira e a presença dele na minha formatura foram o que me deram forças.',
-      avatar: '8',
-    },
-  ];
+  const getTestimonials = (): MockTestimonial[] => {
+    return i18n.language === 'pt' ? mockTestimonialsPT : mockTestimonials;
+  };
+
+  const testimonials = getTestimonials();
 
   return (
     <MainLayout>
@@ -80,7 +69,8 @@ export function HomeView() {
         <div className="relative z-10 flex flex-col min-h-screen w-full">
           <header className="animate-fade-in w-full">
             <nav className="flex items-center justify-between px-6 md:px-8 h-20 max-w-container mx-auto">
-              <Logo height={32} className="md:h-10" />
+              <Logo height={42} className="md:h-20" />
+
               <div className="hidden md:flex items-center gap-10">
                 <a href="#features" className="btn-ghost">
                   {t('home.nav.features')}
@@ -96,7 +86,7 @@ export function HomeView() {
                   {t('home.cta.login')}
                 </Link>
                 <Link
-                  to="/signup"
+                  to="/login"
                   className="btn-primary px-8 py-2.5 rounded-radius-lg"
                 >
                   {t('home.cta.signup')}
@@ -104,7 +94,7 @@ export function HomeView() {
               </div>
               <div className="md:hidden">
                 <Link
-                  to="/signup"
+                  to="/login"
                   className="btn-primary px-4 py-2 rounded-radius-md text-sm"
                 >
                   {t('home.cta.signup')}
@@ -139,12 +129,19 @@ export function HomeView() {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
                 <Link
-                  to="/signup"
+                  to="/login"
                   className="btn-primary px-10 py-4 rounded-radius-sm text-lg w-full sm:w-auto text-center uppercase tracking-wider"
                 >
                   {t('home.cta.signup')}
                 </Link>
-                <button className="btn-secondary px-10 py-4 rounded-radius-sm text-lg w-full sm:w-auto uppercase tracking-wider border-2">
+                <button
+                  onClick={() =>
+                    document.getElementById('features')?.scrollIntoView({
+                      behavior: 'smooth',
+                    })
+                  }
+                  className="btn-secondary px-10 py-4 rounded-radius-sm text-lg w-full sm:w-auto uppercase tracking-wider border-2"
+                >
                   {t('home.cta.learnMore')}
                 </button>
               </div>
@@ -261,7 +258,7 @@ export function HomeView() {
                     className="flex-[0_0_100%] min-w-0 px-4 md:px-12"
                   >
                     <div className="max-w-4xl mx-auto text-center space-y-8 md:space-y-12">
-                      <p className="text-xl md:text-5xl font-medium italic leading-relaxed md:leading-tight text-surface-100">
+                      <p className="text-lg md:text-2xl font-medium italic leading-relaxed text-surface-100">
                         &ldquo;{testimonial.text}&rdquo;
                       </p>
                       <div className="flex flex-col items-center gap-6">
@@ -275,7 +272,7 @@ export function HomeView() {
                             {testimonial.author}
                           </p>
                           <p className="text-primary font-medium tracking-widest uppercase text-sm">
-                            Usuário Verificado
+                            {t('home.testimonials.verifiedUser')}
                           </p>
                         </div>
                       </div>
@@ -311,9 +308,7 @@ export function HomeView() {
                 components={{ 1: <span className="text-primary" /> }}
               />
             </h2>
-            <p className="text-surface-400 text-lg">
-              Tudo o que você precisa saber sobre a nossa família.
-            </p>
+            <p className="text-surface-400 text-lg">{t('home.faq.subtitle')}</p>
           </div>
 
           <div className="space-y-6">
@@ -370,7 +365,7 @@ export function HomeView() {
               </p>
               <div className="pt-8">
                 <Link
-                  to="/signup"
+                  to="/login"
                   className="btn-primary px-20 py-6 rounded-radius-sm text-2xl inline-block"
                 >
                   {t('home.cta.signup')}

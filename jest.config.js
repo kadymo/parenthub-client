@@ -24,6 +24,7 @@ const config = {
     '^@utils/(.*)$': '<rootDir>/app/utils/$1',
     '^@layouts/(.*)$': '<rootDir>/app/layouts/$1',
     '^@assets/(.*)$': '<rootDir>/app/assets/$1',
+    '^@mocks/(.*)$': '<rootDir>/__mocks__/$1',
   },
   transform: {
     '^.+\\.tsx?$': [
