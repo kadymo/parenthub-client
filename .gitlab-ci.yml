@@ -51,20 +51,19 @@ build:
 test-unit:
   stage: test
   script:
-    - npm run test:ci:unit
+    - NODE_OPTIONS=--experimental-vm-modules jest --ci --coverage --maxWorkers=2 --testMatch='**/tests/unit/**/*.test.{ts,tsx}' --coverageDirectory=coverage --coverageReporters=lcov --coverageReporters=cobertura --coverageReporters=text --reporters=default --reporters=jest-junit --testResultsProcessor=jest-junit --setupFilesAfterEnv=''
   artifacts:
     when: always
     reports:
       junit:
-        - reports/junit/junit.xml
+        - junit.xml
       coverage_report:
         coverage_format: cobertura
         path: coverage/cobertura-coverage.xml
     paths:
       - coverage/
-      - reports/
+      - junit.xml
     expire_in: 1 week
-  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
   dependencies:
     - install
   rules:
@@ -73,20 +72,19 @@ test-unit:
 test-component:
   stage: test
   script:
-    - npm run test:ci:component
+    - NODE_OPTIONS=--experimental-vm-modules jest --ci --coverage --maxWorkers=2 --testMatch='**/tests/components/**/*.test.{ts,tsx}' --coverageDirectory=coverage --coverageReporters=lcov --coverageReporters=cobertura --coverageReporters=text --reporters=default --reporters=jest-junit --testResultsProcessor=jest-junit --setupFilesAfterEnv=''
   artifacts:
     when: always
     reports:
       junit:
-        - reports/junit/junit.xml
+        - junit.xml
       coverage_report:
         coverage_format: cobertura
         path: coverage/cobertura-coverage.xml
     paths:
       - coverage/
-      - reports/
+      - junit.xml
     expire_in: 1 week
-  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
   dependencies:
     - install
   rules:
@@ -103,7 +101,7 @@ build-sonar:
     paths:
       - '${SONAR_USER_HOME}/cache'
   script:
-    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info -Dsonar.coverageReportPaths=coverage/cobertura-coverage.xml -Dsonar.testExecutionReportPaths=reports/junit/junit.xml
+    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info -Dsonar.coverageReportPaths=coverage/cobertura-coverage.xml -Dsonar.testExecutionReportPaths=junit.xml
   allow_failure: true
   dependencies:
     - test-unit
