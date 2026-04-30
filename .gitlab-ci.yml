@@ -11,18 +11,24 @@ stages:
 variables:
   MAVEN_OPTS: '-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository'
   DOCKER_IMAGE_NAME: 'matheusvict/ausent_daddy_api'
-  SONAR_USER_HOME: '${CI_PROJECT_DIR}/.sonar' # Defines the location of the analysis task cache
-  GIT_DEPTH: '0' # Tells git to fetch all the branches of the project, required by the analysis task
+  SONAR_USER_HOME: '${CI_PROJECT_DIR}/.sonar'
+  GIT_DEPTH: '0'
 
 cache:
   paths:
     - node_modules/
+    - .jest-cache/
 
 install:
   stage: install
   script:
-    - npm install
+    - npm ci
   artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
     paths:
       - node_modules/
   rules:
@@ -34,23 +40,57 @@ build:
     - npm run build
   artifacts:
     paths:
-      - node_modules/
+      - build/
+      - dist/
     expire_in: 1 hour
+  dependencies:
+    - install
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  needs: ['install']
 
-test:
+test-unit:
   stage: test
   script:
-    - npm test
+    - npm run test:ci:unit
   artifacts:
+    when: always
     reports:
       junit:
-        - target/surefire-reports/TEST-*.xml
+        - reports/junit/junit.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+    paths:
+      - coverage/
+      - reports/
+    expire_in: 1 week
+  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
+  dependencies:
+    - install
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  needs: ['install']
+
+test-component:
+  stage: test
+  script:
+    - npm run test:ci:component
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - reports/junit/junit.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+    paths:
+      - coverage/
+      - reports/
+    expire_in: 1 week
+  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
+  dependencies:
+    - install
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 build-sonar:
   image:
@@ -62,24 +102,26 @@ build-sonar:
     key: 'sonar-cache-$CI_COMMIT_REF_SLUG'
     paths:
       - '${SONAR_USER_HOME}/cache'
-      - sonar-scanner/
-
   script:
-    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
+    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info -Dsonar.coverageReportPaths=coverage/cobertura-coverage.xml -Dsonar.testExecutionReportPaths=reports/junit/junit.xml
   allow_failure: true
+  dependencies:
+    - test-unit
+    - test-component
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  needs: ['build']
 
 sonar-mr-bot:
   stage: build-sonar
-  image: node:18
+  image: node:20
   script:
-    - cd ./gitlab
+    - cd ./gitlab || echo "Directory gitlab not found, skipping..."
     - node sonar-mr-bot.js
+  dependencies:
+    - build-sonar
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-  needs: ['build-sonar']
+  allow_failure: true
 
 docker-build-push:
   stage: docker-build
@@ -90,8 +132,8 @@ docker-build-push:
     - docker login -u $DOCKER_HUB_USERNAME -p $DOCKER_HUB_PASSWORD
   script:
     - docker build --platform linux/arm64 -t $DOCKER_IMAGE_NAME:$CI_COMMIT_SHA .
-    - docker build --platform linux/arm64 -t $DOCKER_IMAGE_NAME:latest .
+    - docker tag $DOCKER_IMAGE_NAME:$CI_COMMIT_SHA $DOCKER_IMAGE_NAME:latest
     - docker push $DOCKER_IMAGE_NAME:$CI_COMMIT_SHA
     - docker push $DOCKER_IMAGE_NAME:latest
-  only:
-    - main
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'main'
