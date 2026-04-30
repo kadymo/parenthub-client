@@ -1,16 +1,16 @@
+/** @type {import('jest').Config} */
 const config = {
   preset: 'ts-jest/presets/default-esm',
   testEnvironment: 'jest-environment-jsdom',
   setupFiles: ['<rootDir>/jest.setup-env.ts'],
+  setupFilesAfterEnv: [],
   moduleNameMapper: {
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
     '\\.(svg|png|jpg|jpeg|gif|webp|avif|ico|bmp)$':
       '<rootDir>/__mocks__/fileMock.cjs',
-
     '@/services/monitoring/logger/logger\\.service':
       '<rootDir>/__mocks__/logger.mock.ts',
     '@/services/api/api\\.service': '<rootDir>/__mocks__/api.mock.ts',
-
     '^~/(.*)$': '<rootDir>/app/$1',
     '^@/(.*)$': '<rootDir>/app/$1',
     '^@components/(.*)$': '<rootDir>/app/components/$1',
@@ -34,7 +34,6 @@ const config = {
       },
     ],
   },
-
   collectCoverage: true,
   collectCoverageFrom: [
     'app/**/*.{ts,tsx}',
@@ -44,53 +43,24 @@ const config = {
     '!app/**/*.spec.{ts,tsx}',
     '!app/**/__mocks__/**',
     '!app/**/__tests__/**',
-    '!app/entry.client.tsx',
-    '!app/entry.server.tsx',
-    '!app/root.tsx',
   ],
-
   coverageReporters: ['lcov', 'text', 'text-summary', 'cobertura', 'html'],
   coverageDirectory: 'coverage',
-
   reporters: [
     'default',
     [
       'jest-junit',
       {
-        outputDirectory: 'reports/junit',
+        outputDirectory: '.',
         outputName: 'junit.xml',
-        classNameTemplate: '{classname}',
-        titleTemplate: '{title}',
-        ancestorSeparator: ' › ',
-        usePathForSuiteName: true,
       },
     ],
   ],
-
-  testMatch: [
-    '<rootDir>/tests/**/*.test.{ts,tsx}',
-    '<rootDir>/tests/**/*.spec.{ts,tsx}',
-    '<rootDir>/app/**/*.test.{ts,tsx}',
-    '<rootDir>/app/**/*.spec.{ts,tsx}',
-  ],
-
-  testPathIgnorePatterns: ['/node_modules/', '/build/', '/dist/', '/.cache/'],
-
-  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-
-  testTimeout: 10000,
-
+  testMatch: ['**/tests/**/*.test.{ts,tsx}', '**/tests/**/*.spec.{ts,tsx}'],
+  testPathIgnorePatterns: ['/node_modules/', '/build/', '/dist/'],
   cacheDirectory: '.jest-cache',
-
   clearMocks: true,
-  resetMocks: false,
-  restoreMocks: false,
-
-  verbose: false,
-
-  testEnvironmentOptions: {
-    url: 'http://localhost:3000',
-  },
+  testTimeout: 10000,
 };
 
 export default config;

@@ -51,7 +51,7 @@ build:
 test-unit:
   stage: test
   script:
-    - npx jest --ci --coverage --maxWorkers=2 --testMatch='**/tests/unit/**/*.test.{ts,tsx}' --coverageDirectory=coverage --coverageReporters=lcov --coverageReporters=cobertura --coverageReporters=text --reporters=default --reporters=jest-junit --testResultsProcessor=jest-junit --setupFilesAfterEnv='' --preset=ts-jest/presets/default-esm --testEnvironment=jsdom
+    - npm run test:ci:unit
   artifacts:
     when: always
     reports:
@@ -72,7 +72,7 @@ test-unit:
 test-component:
   stage: test
   script:
-    - npx jest --ci --coverage --maxWorkers=2 --testMatch='**/tests/components/**/*.test.{ts,tsx}' --coverageDirectory=coverage --coverageReporters=lcov --coverageReporters=cobertura --coverageReporters=text --reporters=default --reporters=jest-junit --testResultsProcessor=jest-junit --setupFilesAfterEnv='' --preset=ts-jest/presets/default-esm --testEnvironment=jsdom
+    - npm run test:ci:component
   artifacts:
     when: always
     reports:
