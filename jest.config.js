@@ -1,4 +1,3 @@
-/** @type {import('jest').Config} */
 const config = {
   preset: 'ts-jest/presets/default-esm',
   testEnvironment: 'jest-environment-jsdom',
@@ -34,6 +33,63 @@ const config = {
         useESM: true,
       },
     ],
+  },
+
+  collectCoverage: true,
+  collectCoverageFrom: [
+    'app/**/*.{ts,tsx}',
+    '!app/**/*.d.ts',
+    '!app/**/index.{ts,tsx}',
+    '!app/**/*.test.{ts,tsx}',
+    '!app/**/*.spec.{ts,tsx}',
+    '!app/**/__mocks__/**',
+    '!app/**/__tests__/**',
+    '!app/entry.client.tsx',
+    '!app/entry.server.tsx',
+    '!app/root.tsx',
+  ],
+
+  coverageReporters: ['lcov', 'text', 'text-summary', 'cobertura', 'html'],
+  coverageDirectory: 'coverage',
+
+  reporters: [
+    'default',
+    [
+      'jest-junit',
+      {
+        outputDirectory: 'reports/junit',
+        outputName: 'junit.xml',
+        classNameTemplate: '{classname}',
+        titleTemplate: '{title}',
+        ancestorSeparator: ' › ',
+        usePathForSuiteName: true,
+      },
+    ],
+  ],
+
+  testMatch: [
+    '<rootDir>/tests/**/*.test.{ts,tsx}',
+    '<rootDir>/tests/**/*.spec.{ts,tsx}',
+    '<rootDir>/app/**/*.test.{ts,tsx}',
+    '<rootDir>/app/**/*.spec.{ts,tsx}',
+  ],
+
+  testPathIgnorePatterns: ['/node_modules/', '/build/', '/dist/', '/.cache/'],
+
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+
+  testTimeout: 10000,
+
+  cacheDirectory: '.jest-cache',
+
+  clearMocks: true,
+  resetMocks: false,
+  restoreMocks: false,
+
+  verbose: false,
+
+  testEnvironmentOptions: {
+    url: 'http://localhost:3000',
   },
 };
 
