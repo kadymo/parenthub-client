@@ -1,4 +1,10 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  type ReactNode,
+} from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
 import { AuthService } from '@/features/auth/services/auth/auth.service';
 import { AppError } from '@/services/errors/app-error/app-error.model';
@@ -20,7 +26,9 @@ interface AuthContextType {
   error: string | null;
 }
 
-export const AuthContext = createContext<AuthContextType | undefined>(undefined);
+export const AuthContext = createContext<AuthContextType | undefined>(
+  undefined
+);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const auth0 = useAuth0();
@@ -43,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           } else {
             setError('Ocorreu um erro inesperado ao sincronizar o usuário.');
           }
-          console.error("Failed to sync user", err);
+          console.error('Failed to sync user', err);
         } finally {
           setIsSyncing(false);
         }
@@ -59,7 +67,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isAuthenticated: auth0.isAuthenticated && !!user,
     isLoading: auth0.isLoading || isSyncing,
     login: async () => await auth0.loginWithRedirect(),
-    logout: () => auth0.logout({ logoutParams: { returnTo: window.location.origin } }),
+    logout: () =>
+      auth0.logout({ logoutParams: { returnTo: window.location.origin } }),
     error: error || (auth0.error ? auth0.error.message : null),
   };
 

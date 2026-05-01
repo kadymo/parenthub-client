@@ -3,15 +3,14 @@ const config = {
   preset: 'ts-jest/presets/default-esm',
   testEnvironment: 'jest-environment-jsdom',
   setupFiles: ['<rootDir>/jest.setup-env.ts'],
+  setupFilesAfterEnv: [],
   moduleNameMapper: {
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
     '\\.(svg|png|jpg|jpeg|gif|webp|avif|ico|bmp)$':
       '<rootDir>/__mocks__/fileMock.cjs',
-
     '@/services/monitoring/logger/logger\\.service':
       '<rootDir>/__mocks__/logger.mock.ts',
     '@/services/api/api\\.service': '<rootDir>/__mocks__/api.mock.ts',
-
     '^~/(.*)$': '<rootDir>/app/$1',
     '^@/(.*)$': '<rootDir>/app/$1',
     '^@components/(.*)$': '<rootDir>/app/components/$1',
@@ -24,6 +23,7 @@ const config = {
     '^@utils/(.*)$': '<rootDir>/app/utils/$1',
     '^@layouts/(.*)$': '<rootDir>/app/layouts/$1',
     '^@assets/(.*)$': '<rootDir>/app/assets/$1',
+    '^@mocks/(.*)$': '<rootDir>/__mocks__/$1',
   },
   transform: {
     '^.+\\.tsx?$': [
@@ -34,6 +34,33 @@ const config = {
       },
     ],
   },
+  collectCoverage: true,
+  collectCoverageFrom: [
+    'app/**/*.{ts,tsx}',
+    '!app/**/*.d.ts',
+    '!app/**/index.{ts,tsx}',
+    '!app/**/*.test.{ts,tsx}',
+    '!app/**/*.spec.{ts,tsx}',
+    '!app/**/__mocks__/**',
+    '!app/**/__tests__/**',
+  ],
+  coverageReporters: ['lcov', 'text', 'text-summary', 'cobertura', 'html'],
+  coverageDirectory: 'coverage',
+  reporters: [
+    'default',
+    [
+      'jest-junit',
+      {
+        outputDirectory: '.',
+        outputName: 'junit.xml',
+      },
+    ],
+  ],
+  testMatch: ['**/tests/**/*.test.{ts,tsx}', '**/tests/**/*.spec.{ts,tsx}'],
+  testPathIgnorePatterns: ['/node_modules/', '/build/', '/dist/'],
+  cacheDirectory: '.jest-cache',
+  clearMocks: true,
+  testTimeout: 10000,
 };
 
 export default config;
