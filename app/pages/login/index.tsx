@@ -9,7 +9,7 @@ export default function LoginPage() {
   const { t } = useTranslation();
 
   if (isAuthenticated && !isLoading) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/marketplace" replace />;
   }
 
   return (
@@ -46,7 +46,7 @@ export default function LoginPage() {
       <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 bg-secondary">
         <div className="w-full max-w-[440px] animate-slide-up">
           <div className="mb-12 flex flex-col items-center lg:items-start">
-            <Logo width={220} height="auto" className="mb-8" />
+            <Logo size="lg" className="mb-8" />
             <h2 className="text-3xl font-bold text-white mb-3">
               <Trans
                 i18nKey="login.welcome"
