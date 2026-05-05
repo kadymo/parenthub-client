@@ -65,5 +65,56 @@
       "cookies": "Cookies",
       "copyright": "© {{year}} ParentHub. Made with  to connect generations."
     }
+  },
+  "login": {
+    "visual_title": "Protecting what <1>matters</1>.",
+    "visual_subtitle": "ParentHub helps you maintain connection and security for those you love most.",
+    "welcome": "Welcome to Parent<1>Hub</1>",
+    "description": "Did your dad go buy cigarettes and never came back? ParentHub is here!",
+    "button": "Login / Register",
+    "button_loading": "Connecting...",
+    "security_badge": "Enterprise-grade security",
+    "legal_prefix": "By entering, you agree to our",
+    "legal_and": "and",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "copyright": "© {{year}} ParentHub. All rights reserved."
+  },
+  "error": {
+    "generic_title": "Something went wrong",
+    "generic_description": "An unexpected error occurred in our system.",
+    "not_found_title": "Page not found",
+    "not_found_description": "The page you are looking for doesn't exist or has been moved.",
+    "request_error_title": "Request error",
+    "button_home": "Back to Home",
+    "button_retry": "Try Again",
+    "support_message": "If the problem persists, please contact support.",
+    "stack_trace": "Stack Trace"
+  },
+  "dashboard": {
+    "welcome_user": "Hello, <1>{{name}}</1>!",
+    "subtitle": "It's good to have you back in our family.",
+    "menu": {
+      "home": "Home",
+      "explore": "Explore Mentors",
+      "sessions": "My Sessions",
+      "messages": "Messages",
+      "settings": "Settings",
+      "logout": "Logout"
+    },
+    "role": {
+      "parent": "Mentor (Parent)",
+      "child": "Apprentice (Child)"
+    },
+    "stats": {
+      "next_session": "Next Session",
+      "messages": "Messages",
+      "rating": "Rating"
+    },
+    "promo": {
+      "title": "Ready to learn something new?",
+      "description": "Our mentors are ready to share real wisdom, from basic mechanics to life advice.",
+      "cta": "Explore Skills"
+    }
   }
 }
