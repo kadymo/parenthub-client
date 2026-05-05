@@ -4,4 +4,5 @@ export default [
   index('pages/home/index.tsx'),
   route('login', 'pages/login/index.tsx'),
   route('profile', 'pages/profile/index.tsx'),
+  route('dashboard', 'pages/dashboard/index.tsx'),
 ] satisfies RouteConfig;
