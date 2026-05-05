@@ -38,14 +38,14 @@
   --size-sidebar: 18rem;
 
   /* Brand Colors - Primary (Orange) */
-  --color-primary: #ff9900;
-  --color-primary-foreground: #ffffff;
-  --color-primary-hover: #e68a00;
-  --color-primary-active: #cc7a00;
+  --color-primary: #ffa31a;
+  --color-primary-foreground: #000000;
+  --color-primary-hover: #ffad33;
+  --color-primary-active: #e68a00;
   --color-primary-muted: #fff5e6;
 
   /* Secondary & Accents */
-  --color-secondary: #1b1b1b;
+  --color-secondary: #000000;
   --color-secondary-foreground: #ffffff;
   --color-tertiary: #04beff;
   --color-tertiary-foreground: #ffffff;
