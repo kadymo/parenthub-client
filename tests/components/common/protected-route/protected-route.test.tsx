@@ -18,7 +18,7 @@ function createAuthContextValue(
     logout: jest.fn(),
     error: null,
     ...overrides,
-  };
+  } as unknown as AuthContextValue;
 }
 
 describe('ProtectedRoute', () => {

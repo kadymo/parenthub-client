@@ -21,11 +21,12 @@ function createAuthContextValue(
       picture: 'pic.png',
       role: 'BUYER',
     },
-    login: jest.fn(async () => {}),
+    login: jest.fn(async () => {
+    }),
     logout: jest.fn(),
     error: null,
     ...overrides,
-  };
+  } as unknown as AuthContextValue;
 }
 
 describe('ProfileView', () => {
