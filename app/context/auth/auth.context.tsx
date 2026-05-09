@@ -57,7 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = {
     user,
     isAuthenticated: auth0.isAuthenticated && !!user,
-    isLoading: auth0.isLoading || isSyncing,
+    isLoading: auth0.isLoading || isSyncing || (auth0.isAuthenticated && !user && !error),
     login: async () => await auth0.loginWithRedirect(),
     logout: () => auth0.logout({ logoutParams: { returnTo: window.location.origin } }),
     error: error || (auth0.error ? auth0.error.message : null),
