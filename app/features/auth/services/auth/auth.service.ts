@@ -12,8 +12,8 @@ export class AuthService {
   static async syncUser(token: string): Promise<User> {
     return api.post<User>('/users/sync', undefined, {
       headers: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
   }
 }

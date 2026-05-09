@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "title": "ParentHub | The Father Figure You Never Had",
+    "description": "Master the skills that weren't taught in school. Connect with parental figures for real-world wisdom."
+  },
+  "home": {
+    "nav": {
+      "features": "Features",
+      "howItWorks": "How it works"
+    },
+    "badge": "THE ULTIMATE LIFE HACK",
+    "title_styled": "The <1>Father Figure</1> You Never Had, <1>Now On Demand.</1>",
+    "subtitle_styled": "Master the skills that weren't taught in school. Connect with elite <1>parental figures</1> for real-world wisdom, from mechanics to mindset.",
+    "cta": {
+      "login": "Login",
+      "signup": "Get Started",
+      "learnMore": "Explore Skills"
+    },
+    "features": {
+      "title_styled": "For the <1>moments</1> that matter",
+      "item1": "First Pedals",
+      "item1Desc": "Learn to ride a bike or fix a leak. Practical skills passed from 'parent to child'.",
+      "item2": "The Success Knot",
+      "item2Desc": "From the tie knot for the interview to advice on how to behave on a date. Etiquette with care.",
+      "item3": "Real Presence",
+      "item3Desc": "Someone to truly listen to you or accompany you to that important event. Because no one should be alone."
+    },
+    "howItWorks": {
+      "title_styled": "Your new <1>story</1> starts here",
+      "step1": "Choose your gap",
+      "step1Desc": "Identify that skill or support you always wished you had nearby.",
+      "step2": "Match the Heart",
+      "step2Desc": "Meet profiles of experienced people who want to share life and knowledge with you.",
+      "step3": "Create Memories",
+      "step3Desc": "Your session is safe and focused on what matters: learning and connecting. No judgment, just presence."
+    },
+    "testimonials": {
+      "title_styled": "Stories of those who completed the <1>album</1>",
+      "user1": "I never had anyone to teach me how to dress for an interview. My 'parent' from ParentHub didn't just teach me the tie; he taught me to be proud of who I am.",
+      "author1": "Lucas M.",
+      "user2": "I needed someone to teach me how to change a tire. My 'dad' from ParentHub was incredible.",
+      "author2": "Bia Rodrigues",
+      "user3": "The career advice and his presence at my graduation were what gave me strength.",
+      "author3": "Gabriel F.",
+      "verifiedUser": "Verified User"
+    },
+    "faq": {
+      "title_styled": "Questions from a <1>'Child'</1>",
+      "subtitle": "Everything you need to know about our family.",
+      "q1": "Is it really safe?",
+      "a1": "Absolutely. Our parental figures go through rigorous verification before joining the family.",
+      "q2": "How do I pay?",
+      "a2": "Everything via Stripe or Pix. Safe, fast, and transparent."
+    },
+    "footer": {
+      "platform": "Platform",
+      "support": "Support",
+      "legal": "Legal",
+      "pricing": "Pricing",
+      "helpCenter": "Help Center",
+      "security": "Security",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms of Service",
+      "cookies": "Cookies",
+      "copyright": "© {{year}} ParentHub. Made with  to connect generations."
+    }
+  },
+  "login": {
+    "visual_title": "Protecting what <1>matters</1>.",
+    "visual_subtitle": "ParentHub helps you maintain connection and security for those you love most.",
+    "welcome": "Welcome to Parent<1>Hub</1>",
+    "description": "Did your dad go buy cigarettes and never came back? ParentHub is here!",
+    "button": "Login / Register",
+    "button_loading": "Connecting...",
+    "security_badge": "Enterprise-grade security",
+    "legal_prefix": "By entering, you agree to our",
+    "legal_and": "and",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "copyright": "© {{year}} ParentHub. All rights reserved."
+  },
+  "error": {
+    "generic_title": "Something went wrong",
+    "generic_description": "An unexpected error occurred in our system.",
+    "not_found_title": "Page not found",
+    "not_found_description": "The page you are looking for doesn't exist or has been moved.",
+    "request_error_title": "Request error",
+    "button_home": "Back to Home",
+    "button_retry": "Try Again",
+    "support_message": "If the problem persists, please contact support.",
+    "stack_trace": "Stack Trace"
+  },
+  "dashboard": {
+    "welcome_user": "Hello, <1>{{name}}</1>!",
+    "subtitle": "It's good to have you back in our family.",
+    "menu": {
+      "home": "Home",
+      "explore": "Explore Mentors",
+      "sessions": "My Sessions",
+      "messages": "Messages",
+      "settings": "Settings",
+      "logout": "Logout"
+    },
+    "role": {
+      "parent": "Mentor (Parent)",
+      "child": "Apprentice (Child)"
+    },
+    "stats": {
+      "next_session": "Next Session",
+      "messages": "Messages",
+      "rating": "Rating"
+    },
+    "promo": {
+      "title": "Ready to learn something new?",
+      "description": "Our mentors are ready to share real wisdom, from basic mechanics to life advice.",
+      "cta": "Explore Skills"
+    }
+  }
+}

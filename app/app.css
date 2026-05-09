@@ -3,19 +3,52 @@
 @theme {
   /* Fonts */
   --font-sans:
-    'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
+  /* Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  /* Spacing Scale (Using numeric values to follow Tailwind conventions) */
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+  --spacing-32: 8rem;
+  --spacing-40: 10rem;
+  --spacing-48: 12rem;
+  --spacing-64: 16rem;
+
+  /* Max Widths */
+  --width-container: 80rem;
+  --width-content: 56rem;
+  --width-narrow: 40rem;
+
+  /* Specific Sizing Tokens */
+  --size-header: 5rem;
+  --size-sidebar: 18rem;
+
   /* Brand Colors - Primary (Orange) */
-  --color-primary: #f88905;
-  --color-primary-foreground: #ffffff;
-  --color-primary-hover: #e07b04;
-  --color-primary-active: #c86e03;
-  --color-primary-muted: #fef3c7;
+  --color-primary: #ffa31a;
+  --color-primary-foreground: #000000;
+  --color-primary-hover: #ffad33;
+  --color-primary-active: #e68a00;
+  --color-primary-muted: #fff5e6;
 
   /* Secondary & Accents */
-  --color-secondary: #0f172a;
-  --color-secondary-foreground: #f8fafc;
+  --color-secondary: #000000;
+  --color-secondary-foreground: #ffffff;
+  --color-tertiary: #04beff;
+  --color-tertiary-foreground: #ffffff;
 
   /* Semantic States */
   --color-success: #10b981;
@@ -23,18 +56,18 @@
   --color-error: #ef4444;
   --color-info: #3b82f6;
 
-  /* Surface / Neutral Colors */
-  --color-surface-50: #f8fafc;
-  --color-surface-100: #f1f5f9;
-  --color-surface-200: #e2e8f0;
-  --color-surface-300: #cbd5e1;
-  --color-surface-400: #94a3b8;
-  --color-surface-500: #64748b;
-  --color-surface-600: #475569;
-  --color-surface-700: #334155;
-  --color-surface-800: #1e293b;
-  --color-surface-900: #0f172a;
-  --color-surface-950: #020617;
+  /* Surface / Neutral Colors (Based on #827569) */
+  --color-surface-50: #f4f3f2;
+  --color-surface-100: #e9e7e5;
+  --color-surface-200: #d3cfcb;
+  --color-surface-300: #bdb7b2;
+  --color-surface-400: #a79f98;
+  --color-surface-500: #827569;
+  --color-surface-600: #75695f;
+  --color-surface-700: #5b524a;
+  --color-surface-800: #413b35;
+  --color-surface-900: #272320;
+  --color-surface-950: #0d0c0b;
 
   /* Borders & Radius */
   --radius-xs: 0.125rem;
@@ -49,6 +82,41 @@
   /* Shadows */
   --shadow-soft:
     0 2px 10px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-primary-glow: 0 0 20px rgba(255, 153, 0, 0.4);
+  --shadow-primary-glow-hover: 0 0 35px rgba(255, 153, 0, 0.6);
+
+  /* Animations */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-up {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-slide-up: slide-up 0.8s ease-out forwards;
+  --animate-float: float 3s ease-in-out infinite;
 }
 
 @layer base {
@@ -77,6 +145,25 @@
     transition:
       background-color 0.3s ease,
       color 0.3s ease;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .btn-primary {
+    @apply bg-primary text-white font-bold transition-all duration-300 shadow-primary-glow hover:shadow-primary-glow-hover hover:-translate-y-0.5 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 text-white font-bold transition-all duration-300 hover:bg-white/10 hover:border-primary/50 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-surface-300 font-semibold hover:text-primary transition-colors duration-300;
   }
 }
 

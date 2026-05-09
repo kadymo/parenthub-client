@@ -12,7 +12,6 @@ export function ProfileView() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#1b1b1b] font-sans text-[#808080]">
-
       {/* Header */}
       <header className="w-full border-b border-[#808080]/10 bg-[#1b1b1b]/80 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -35,7 +34,6 @@ export function ProfileView() {
       {/* Profile card */}
       <main className="flex-1 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md bg-[#292929] rounded-3xl border border-[#808080]/20 shadow-[0_20px_50px_rgba(0,0,0,0.3)] p-10 flex flex-col items-center gap-6">
-
           {/* Name */}
           <h1 className="text-2xl font-bold text-white text-center">
             {user?.name ?? 'Usuário'}
@@ -80,10 +78,8 @@ export function ProfileView() {
             </svg>
             Sair da conta
           </button>
-
         </div>
       </main>
-
     </div>
   );
 }

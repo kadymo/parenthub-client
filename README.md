@@ -4,18 +4,34 @@
   <img src="app/assets/ParentHub.svg" alt="ParentHub Logo" width="400">
 </p>
 
+## Project Overview
+
+The ParentHub Client is a modern web application built with **React Router 7**, designed to provide an interactive and accessible experience for users. It features 3D visualizations, multi-language support, and a robust architecture.
+
+## Software Requirements (Prerequisites)
+
+To develop or run this project locally, ensure you have the following installed:
+
+- **Node.js:** Version `24.12.0` (specified in `.nvmrc`). We recommend using [nvm](https://github.com/nvm-sh/nvm) to manage versions.
+- **npm:** Version `10.0.0` or higher.
+- **Git:** For version control and managing submodules (if applicable).
+- **Docker:** Optional, for running the application in a containerized environment.
+
 ## Technologies
 
-- Framework: React Router 7 (Framework Mode)
-- Language: TypeScript
-- Styling: Tailwind CSS 4
-- Build Tool: Vite 8
-- API Communication: Decoupled HTTP Client (Fetch API implementation)
-- Monitoring: Custom internal logging and observability layer
+- **Framework:** React Router 7 (Framework Mode)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4 & Radix UI (Headless components)
+- **3D Rendering:** Three.js via React Three Fiber & Drei
+- **Internationalization:** i18next (English & Portuguese)
+- **Authentication:** Auth0 Integration
+- **Build Tool:** Vite 8
+- **API Communication:** Decoupled HTTP Client (Fetch API)
+- **Monitoring:** Custom internal logging layer
 
 ## Architecture
 
-The project implements a Clean Architecture inspired approach, adapted for the React ecosystem and React Router 7 conventions.
+The project follows a **Clean Architecture** approach, ensuring that the UI is decoupled from the business logic and infrastructure.
 
 ### Architectural Diagram (PlantUML)
 
@@ -52,100 +68,93 @@ Context --> View
 @enduml
 ```
 
-### Step-by-Step Architecture Explanation
+### Layer Breakdown
 
 1.  **UI Layer (Presentation):**
-    - **View:** This is the entry point for the user. It consists of React components (pages) that define the layout and visual structure using JSX and Tailwind CSS.
-    - **Components & Layouts:** Reusable UI elements and structural shells that ensure visual consistency across the application.
+    - **View:** React pages (`app/pages/`) that render the UI. They are "thin" and rely on Controllers for logic.
+    - **Common Components:** Reusable UI elements (`app/components/common/`).
+    - **Layouts:** Structural templates (`app/layouts/`) for consistent page shells.
 
 2.  **Logic Layer (State & Behavior):**
-    - **Controller:** Logic is extracted from the View into custom hooks (Controllers). They manage local state, handle user interactions, and coordinate with Services. This separation keeps the View "dumb" and focused on rendering.
-    - **Context:** Used for global state management (like Authentication) that needs to be shared across multiple branches of the component tree.
+    - **Controller:** Custom hooks (`*.controller.ts`) that encapsulate page-specific logic, state management, and side effects.
+    - **Context:** React Context API (`app/context/`) for global state like authentication.
 
 3.  **Data & Infrastructure Layer (Communication):**
-    - **Services:** These contain the core business logic for specific features. They call the API services to fetch or persist data, ensuring that the Controller doesn't need to know the details of the network implementation.
-    - **API Base Service:** A shared layer that provides a common interface for all API-related operations, handling base URLs and common headers.
-    - **HTTP Client:** A decoupled implementation (currently using the Fetch API) that performs the actual network requests. This allows for easy swapping of the underlying library (e.g., to Axios) without affecting the rest of the app.
-    - **App Error Models:** Standardized error structures that allow the application to handle network or business errors consistently.
-    - **Observability / Logger:** A dedicated service to track application behavior, errors, and performance, providing insights into the app's health.
+    - **Services:** Feature-specific logic (`app/features/*/services/`) that interacts with the API.
+    - **API Base Service:** Shared logic for API calls (`app/services/api/`).
+    - **HTTP Client:** Decoupled network layer (`app/services/http/`).
+    - **Monitoring:** Logging and observability utilities (`app/services/monitoring/`).
 
-### Directory Structure Patterns
+## Setup and Installation
 
-- Root Directory: `app/`
-- Case Convention: `kebab-case` for all files and folders.
-- Component Pattern: Each component resides in its own folder: `folder-name/folder-name.component.tsx`.
-- Controller Pattern: Logic is extracted into hooks: `folder-name/folder-name.controller.ts`.
-- Service Pattern: Business logic services: `folder-name/folder-name.service.ts`.
+### 1. Clone and Navigate
 
-## Setup and Requirements
+```bash
+git clone https://github.com/mrpunkdasilva/ds4.git
+cd ds4/client
+```
 
-### Prerequisites
-
-- Node.js: Version 20.0.0 or higher
-- npm: Version 10.0.0 or higher
-- Docker: Optional (for containerized deployment)
-
-### Installation
-
-1. Clone the repository
-2. Switch to the correct Node.js version using NVM:
+### 2. Environment Setup
 
 ```bash
 nvm use
-```
-
-3. Install dependencies:
-
-```bash
 npm install
 ```
 
-### Environment Configuration
+### 3. Environment Variables
 
-Create a `.env` file in the root directory:
+Create a `.env` file based on `.env.example`:
 
 ```bash
 cp .env.example .env
 ```
 
-Ensure `VITE_API_URL` points to your backend instance.
-
-### Development
-
-Start the development server with Hot Module Replacement (HMR):
+### 4. Run Development Server
 
 ```bash
 npm run dev
 ```
 
-The application will be available at `http://localhost:5173`.
+The app will be available at `http://localhost:5173`.
 
-### Static Analysis and Type Checking
+## Quality & Testing
 
-To validate code integrity and TypeScript definitions:
+### Static Analysis
 
 ```bash
-npm run typecheck
+npm run typecheck  # Type safety
+npm run lint       # Code style
+npm run format     # Code formatting
 ```
 
-## Production and Deployment
+### Testing Suite
 
-### Build
+- **Unit & Component:** Jest & React Testing Library.
+- **E2E:** Cypress.
 
-Create an optimized production build:
+```bash
+# Run Jest tests
+npm run test
+
+# Open Cypress
+npm run cy:open
+```
+
+## Internationalization (i18n)
+
+Support for English (`en`) and Portuguese (`pt`) is implemented using `i18next`. Translation files are located in `app/utils/i18n/locales/`.
+
+## Deployment
+
+### Production Build
 
 ```bash
 npm run build
 ```
 
-### Docker
-
-Build and run the application using Docker:
+### Docker Deployment
 
 ```bash
-# Build the image
 docker build -t parenthub-client .
-
-# Run the container
 docker run -p 3000:3000 parenthub-client
 ```
