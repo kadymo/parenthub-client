@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '@/context/auth/auth.context';
 import { useTranslation, Trans } from 'react-i18next';
 import { Logo } from '@/components/common/logo/logo.component';
@@ -16,26 +16,46 @@ import {
 } from 'react-icons/fi';
 
 import { cn } from '@/utils/cn';
+import { FEATURE_FLAGS } from '@/utils/feature-flags';
 import { ServiceCard } from '@/features/marketplace/components/service-card.component';
+import { ServiceCardSkeleton } from '@/features/marketplace/components/service-card-skeleton.component';
 import { mockListings } from '@/features/marketplace/mocks/marketplace.mock';
 import type { ServiceCategory } from '@/features/marketplace/types/marketplace.types';
 
 export function MarketplaceView() {
   const { user, logout } = useAuth();
   const { t } = useTranslation();
+  const [isLoading, setIsLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<
     ServiceCategory | 'ALL'
   >('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
+  useEffect(() => {
+    // Simulate initial loading
+    const timer = setTimeout(() => setIsLoading(false), 1200);
+    return () => clearTimeout(timer);
+  }, []);
+
   const navItems = [
-    { icon: FiHome, label: t('dashboard.menu.home'), active: true },
-    { icon: FiSearch, label: t('dashboard.menu.explore'), active: false },
-    { icon: FiCalendar, label: t('dashboard.menu.sessions'), active: false },
+    { icon: FiHome, label: t('dashboard.menu.home'), active: true, show: true },
+    {
+      icon: FiSearch,
+      label: t('dashboard.menu.explore'),
+      active: false,
+      show: FEATURE_FLAGS.MARKETPLACE_IMAGE,
+    }, // Using image flag as proxy for explore feature
+    {
+      icon: FiCalendar,
+      label: t('dashboard.menu.sessions'),
+      active: false,
+      show: false,
+    }, // Not implemented
     {
       icon: FiMessageCircle,
       label: t('dashboard.menu.messages'),
       active: false,
+      show: false, // Not implemented
     },
   ];
 
@@ -73,31 +93,34 @@ export function MarketplaceView() {
               <Logo size="md" />
 
               <nav className="hidden lg:flex items-center gap-2">
-                {navItems.map((item) => (
-                  <button
-                    key={item.label}
-                    className={cn(
-                      'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200',
-                      item.active
-                        ? 'text-primary bg-primary/10'
-                        : 'text-surface-400 hover:text-white hover:bg-white/5'
-                    )}
-                  >
-                    <item.icon className="text-lg" />
-                    {item.label}
-                  </button>
-                ))}
+                {navItems
+                  .filter((i) => i.show)
+                  .map((item) => (
+                    <button
+                      key={item.label}
+                      className={cn(
+                        'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200',
+                        item.active
+                          ? 'text-primary bg-primary/10'
+                          : 'text-surface-400 hover:text-white hover:bg-white/5'
+                      )}
+                    >
+                      <item.icon className="text-lg" />
+                      {item.label}
+                    </button>
+                  ))}
               </nav>
             </div>
 
             <div className="flex items-center gap-6">
               <div className="hidden md:flex items-center gap-4 border-r border-white/10 pr-6">
-                {user?.role === 'PARENT' && (
-                  <button className="flex items-center gap-2 btn-primary px-5 py-2 rounded-xl text-sm font-bold">
-                    <FiPlus />
-                    {t('marketplace.seller.create_listing')}
-                  </button>
-                )}
+                {(user?.role === 'SELLER' || user?.role === 'ADMIN') &&
+                  FEATURE_FLAGS.MARKETPLACE_CREATE && (
+                    <button className="flex items-center gap-2 btn-primary px-5 py-2 rounded-xl text-sm font-bold">
+                      <FiPlus />
+                      {t('marketplace.seller.create_listing')}
+                    </button>
+                  )}
                 <button className="p-2 text-surface-400 hover:text-white transition-colors">
                   <FiSettings className="text-xl" />
                 </button>
@@ -129,9 +152,11 @@ export function MarketplaceView() {
                     {user?.name}
                   </p>
                   <p className="text-[10px] text-surface-500 truncate uppercase tracking-wider mt-0.5">
-                    {user?.role === 'PARENT'
-                      ? t('dashboard.role.parent')
-                      : t('dashboard.role.child')}
+                    {user?.role === 'ADMIN'
+                      ? 'Administrador'
+                      : user?.role === 'SELLER'
+                        ? t('dashboard.role.parent')
+                        : t('dashboard.role.child')}
                   </p>
                 </div>
               </div>
@@ -171,11 +196,9 @@ export function MarketplaceView() {
                 </div>
 
                 <div className="flex items-center gap-2 overflow-x-auto pb-2 w-full xl:w-auto no-scrollbar">
-                  <div className="flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-xl border border-primary/20 text-primary text-sm whitespace-nowrap">
+                  <div className="flex items-center gap-2 px-4 py-2 bg-white/5 rounded-xl border border-white/10 text-surface-400 text-sm whitespace-nowrap">
                     <FiFilter />
-                    <span className="font-bold">
-                      {t('marketplace.filter_all')}
-                    </span>
+                    <span className="font-bold">Filtrar por:</span>
                   </div>
                   {categories.map((cat) => (
                     <button
@@ -207,7 +230,13 @@ export function MarketplaceView() {
                 </h2>
               </div>
 
-              {filteredListings.length > 0 ? (
+              {isLoading ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
+                  {Array.from({ length: 10 }).map((_, i) => (
+                    <ServiceCardSkeleton key={i} />
+                  ))}
+                </div>
+              ) : filteredListings.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
                   {filteredListings.map((listing) => (
                     <ServiceCard key={listing.id} listing={listing} />

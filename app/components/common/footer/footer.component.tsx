@@ -10,7 +10,7 @@ export function Footer() {
       <div className="max-w-container mx-auto px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
           <div className="col-span-1 md:col-span-1 space-y-8">
-            <Logo height={40} />
+            <Logo size="sm" />
             <p className="text-lg leading-relaxed">
               {t('home.subtitle_styled').replace(/<[^>]*>/g, '')}
             </p>

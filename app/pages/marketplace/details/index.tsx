@@ -1,15 +1,15 @@
-import { DashboardView } from './view/dashboard.view';
+import { ListingDetailsView } from './view/listing-details.view';
 import type { MetaFunction } from 'react-router';
 import { ProtectedRoute } from '@/components/common/protected-route/protected-route.component';
 
 export const meta: MetaFunction = () => {
-  return [{ title: `Dashboard | ParentHub` }];
+  return [{ title: `Detalhes do Serviço | ParentHub` }];
 };
 
-export default function DashboardPage() {
+export default function ListingDetailsPage() {
   return (
     <ProtectedRoute>
-      <DashboardView />
+      <ListingDetailsView />
     </ProtectedRoute>
   );
 }

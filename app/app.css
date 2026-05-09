@@ -165,6 +165,14 @@
   .btn-ghost {
     @apply text-surface-300 font-semibold hover:text-primary transition-colors duration-300;
   }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
 
 /* Scrollbar Styles */
