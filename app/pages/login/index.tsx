@@ -22,7 +22,7 @@ export default function LoginPage() {
 
         <div className="relative z-10 p-12 max-w-2xl">
           <div className="mb-8 inline-flex items-center justify-center p-3 bg-primary/10 rounded-2xl border border-primary/20 animate-float">
-            <Logo width={60} height="auto" className="brightness-110" />
+            <Logo size="sm" className="brightness-110" />
           </div>
           <h1 className="text-5xl font-bold text-white mb-6 leading-tight animate-fade-in">
             <Trans
