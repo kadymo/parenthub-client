@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="7" failures="1" errors="0" time="24.102">
+  <testsuite name="ProtectedRoute" errors="0" failures="0" skipped="0" timestamp="2026-05-09T18:43:31" time="16.881" tests="3">
+    <testcase classname="ProtectedRoute should render children when authenticated" name="ProtectedRoute should render children when authenticated" time="0.328">
+    </testcase>
+    <testcase classname="ProtectedRoute should redirect to login when unauthenticated" name="ProtectedRoute should redirect to login when unauthenticated" time="0.094">
+    </testcase>
+    <testcase classname="ProtectedRoute should render loading state while auth is loading" name="ProtectedRoute should render loading state while auth is loading" time="0.073">
+    </testcase>
+  </testsuite>
+  <testsuite name="Footer Component" errors="0" failures="0" skipped="0" timestamp="2026-05-09T18:43:31" time="17.535" tests="3">
+    <testcase classname="Footer Component should render footer sections" name="Footer Component should render footer sections" time="0.414">
+    </testcase>
+    <testcase classname="Footer Component should render footer links" name="Footer Component should render footer links" time="0.102">
+    </testcase>
+    <testcase classname="Footer Component should render copyright text" name="Footer Component should render copyright text" time="0.084">
+    </testcase>
+  </testsuite>
+  <testsuite name="Logo Component" errors="0" failures="1" skipped="0" timestamp="2026-05-09T18:43:31" time="17.752" tests="1">
+    <testcase classname="Logo Component should render the logo image" name="Logo Component should render the logo image" time="0.523">
+      <failure>TestingLibraryElementError: Unable to find an accessible element with the role &quot;img&quot;
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+&lt;body&gt;
+  &lt;div&gt;
+    &lt;div
+      class=&quot;flex items-center font-black tracking-tighter select-none text-3xl &quot;
+    &gt;
+      &lt;span
+        class=&quot;text-white&quot;
+      &gt;
+        Parent
+      &lt;/span&gt;
+      &lt;span
+        class=&quot;bg-primary text-secondary px-2 py-1 rounded-lg ml-1&quot;
+      &gt;
+        Hub
+      &lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+    at Object.getElementError (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/@testing-library/dom/dist/config.js:37:19)
+    at /home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+    at /home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+    at /home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+    at Object.&lt;anonymous&gt; (/home/mrpunkdasilva/WebstormProjects/ds4/client/tests/components/common/logo/logo.test.tsx:8:30)
+    at Promise.finally.completed (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)
+    at new Promise (&lt;anonymous&gt;)
+    at callAsyncCircusFn (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)
+    at _callCircusTest (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-circus/build/jestAdapterInit.js:1007:40)
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at _runTest (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-circus/build/jestAdapterInit.js:947:3)
+    at /home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-circus/build/jestAdapterInit.js:849:7
+    at _runTestsForDescribeBlock (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-circus/build/jestAdapterInit.js:862:11)
+    at _runTestsForDescribeBlock (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-circus/build/jestAdapterInit.js:857:11)
+    at run (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-circus/build/jestAdapterInit.js:761:3)
+    at runAndTransformResultsToJestFormat (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-circus/build/jestAdapterInit.js:1918:21)
+    at jestAdapter (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-circus/build/runner.js:101:19)
+    at runTestInternal (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-runner/build/testWorker.js:275:16)
+    at runTest (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-runner/build/testWorker.js:343:7)
+    at Object.worker (/home/mrpunkdasilva/WebstormProjects/ds4/client/node_modules/jest-runner/build/testWorker.js:497:12)</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

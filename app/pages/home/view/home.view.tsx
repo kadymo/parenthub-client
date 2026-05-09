@@ -69,7 +69,7 @@ export function HomeView() {
         <div className="relative z-10 flex flex-col min-h-screen w-full">
           <header className="animate-fade-in w-full">
             <nav className="flex items-center justify-between px-6 md:px-8 h-20 max-w-container mx-auto">
-              <Logo height={42} className="md:h-20" />
+              <Logo size="md" />
 
               <div className="hidden md:flex items-center gap-10">
                 <a href="#features" className="btn-ghost">

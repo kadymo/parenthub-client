@@ -1,0 +1,545 @@
+fec8040d2c7b603f0b9a810054276ca4
+/* istanbul ignore next */
+function cov_21xf3fquzv() {
+  var path = "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/api/api.service.ts";
+  var hash = "8c26163269109dd9c2713de7321466e8d70399d5";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/api/api.service.ts",
+    statementMap: {
+      "0": {
+        start: {
+          line: 6,
+          column: 21
+        },
+        end: {
+          line: 6,
+          column: 80
+        }
+      },
+      "1": {
+        start: {
+          line: 10,
+          column: 8
+        },
+        end: {
+          line: 10,
+          column: 33
+        }
+      },
+      "2": {
+        start: {
+          line: 13,
+          column: 30
+        },
+        end: {
+          line: 13,
+          column: 82
+        }
+      },
+      "3": {
+        start: {
+          line: 14,
+          column: 8
+        },
+        end: {
+          line: 14,
+          column: 49
+        }
+      },
+      "4": {
+        start: {
+          line: 17,
+          column: 25
+        },
+        end: {
+          line: 17,
+          column: 81
+        }
+      },
+      "5": {
+        start: {
+          line: 18,
+          column: 8
+        },
+        end: {
+          line: 18,
+          column: 29
+        }
+      },
+      "6": {
+        start: {
+          line: 21,
+          column: 25
+        },
+        end: {
+          line: 21,
+          column: 88
+        }
+      },
+      "7": {
+        start: {
+          line: 22,
+          column: 8
+        },
+        end: {
+          line: 22,
+          column: 29
+        }
+      },
+      "8": {
+        start: {
+          line: 25,
+          column: 25
+        },
+        end: {
+          line: 25,
+          column: 87
+        }
+      },
+      "9": {
+        start: {
+          line: 26,
+          column: 8
+        },
+        end: {
+          line: 26,
+          column: 29
+        }
+      },
+      "10": {
+        start: {
+          line: 29,
+          column: 25
+        },
+        end: {
+          line: 29,
+          column: 89
+        }
+      },
+      "11": {
+        start: {
+          line: 30,
+          column: 8
+        },
+        end: {
+          line: 30,
+          column: 29
+        }
+      },
+      "12": {
+        start: {
+          line: 33,
+          column: 25
+        },
+        end: {
+          line: 33,
+          column: 84
+        }
+      },
+      "13": {
+        start: {
+          line: 34,
+          column: 8
+        },
+        end: {
+          line: 34,
+          column: 29
+        }
+      },
+      "14": {
+        start: {
+          line: 38,
+          column: 19
+        },
+        end: {
+          line: 38,
+          column: 56
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 9,
+            column: 4
+          },
+          end: {
+            line: 9,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 9,
+            column: 24
+          },
+          end: {
+            line: 11,
+            column: 5
+          }
+        },
+        line: 9
+      },
+      "1": {
+        name: "(anonymous_1)",
+        decl: {
+          start: {
+            line: 12,
+            column: 4
+          },
+          end: {
+            line: 12,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 12,
+            column: 21
+          },
+          end: {
+            line: 15,
+            column: 5
+          }
+        },
+        line: 12
+      },
+      "2": {
+        name: "(anonymous_2)",
+        decl: {
+          start: {
+            line: 16,
+            column: 4
+          },
+          end: {
+            line: 16,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 16,
+            column: 32
+          },
+          end: {
+            line: 19,
+            column: 5
+          }
+        },
+        line: 16
+      },
+      "3": {
+        name: "(anonymous_3)",
+        decl: {
+          start: {
+            line: 20,
+            column: 4
+          },
+          end: {
+            line: 20,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 20,
+            column: 39
+          },
+          end: {
+            line: 23,
+            column: 5
+          }
+        },
+        line: 20
+      },
+      "4": {
+        name: "(anonymous_4)",
+        decl: {
+          start: {
+            line: 24,
+            column: 4
+          },
+          end: {
+            line: 24,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 24,
+            column: 38
+          },
+          end: {
+            line: 27,
+            column: 5
+          }
+        },
+        line: 24
+      },
+      "5": {
+        name: "(anonymous_5)",
+        decl: {
+          start: {
+            line: 28,
+            column: 4
+          },
+          end: {
+            line: 28,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 28,
+            column: 40
+          },
+          end: {
+            line: 31,
+            column: 5
+          }
+        },
+        line: 28
+      },
+      "6": {
+        name: "(anonymous_6)",
+        decl: {
+          start: {
+            line: 32,
+            column: 4
+          },
+          end: {
+            line: 32,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 32,
+            column: 35
+          },
+          end: {
+            line: 35,
+            column: 5
+          }
+        },
+        line: 32
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 6,
+            column: 21
+          },
+          end: {
+            line: 6,
+            column: 80
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 6,
+            column: 21
+          },
+          end: {
+            line: 6,
+            column: 49
+          }
+        }, {
+          start: {
+            line: 6,
+            column: 53
+          },
+          end: {
+            line: 6,
+            column: 80
+          }
+        }],
+        line: 6
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 13,
+            column: 30
+          },
+          end: {
+            line: 13,
+            column: 82
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 13,
+            column: 57
+          },
+          end: {
+            line: 13,
+            column: 65
+          }
+        }, {
+          start: {
+            line: 13,
+            column: 68
+          },
+          end: {
+            line: 13,
+            column: 82
+          }
+        }],
+        line: 13
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    b: {
+      "0": [0, 0],
+      "1": [0, 0]
+    },
+    inputSourceMap: {
+      file: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/api/api.service.ts",
+      mappings: "AAAA,OAAO,EAAE,eAAe,EAAE,MAAM,uDAAuD,CAAC;AAMxF;;;GAGG;AAEH,MAAM,YAAY,GAChB,MAAM,CAAC,IAAI,CAAC,GAAG,CAAC,YAAY,IAAI,2BAA2B,CAAC;AAE9D,MAAM,UAAU;IACN,UAAU,CAAa;IAE/B,YAAY,MAAkB;QAC5B,IAAI,CAAC,UAAU,GAAG,MAAM,CAAC;IAC3B,CAAC;IAEO,MAAM,CAAC,QAAgB;QAC7B,MAAM,aAAa,GAAG,QAAQ,CAAC,UAAU,CAAC,GAAG,CAAC,CAAC,CAAC,CAAC,QAAQ,CAAC,CAAC,CAAC,IAAI,QAAQ,EAAE,CAAC;QAC3E,OAAO,GAAG,YAAY,GAAG,aAAa,EAAE,CAAC;IAC3C,CAAC;IAED,KAAK,CAAC,GAAG,CAAI,QAAgB,EAAE,MAAsB;QACnD,MAAM,QAAQ,GAAG,MAAM,IAAI,CAAC,UAAU,CAAC,GAAG,CACxC,IAAI,CAAC,MAAM,CAAC,QAAQ,CAAC,EACrB,MAAM,CACP,CAAC;QACF,OAAO,QAAQ,CAAC,IAAI,CAAC;IACvB,CAAC;IAED,KAAK,CAAC,IAAI,CACR,QAAgB,EAChB,IAAc,EACd,MAAsB;QAEtB,MAAM,QAAQ,GAAG,MAAM,IAAI,CAAC,UAAU,CAAC,IAAI,CACzC,IAAI,CAAC,MAAM,CAAC,QAAQ,CAAC,EACrB,IAAI,EACJ,MAAM,CACP,CAAC;QACF,OAAO,QAAQ,CAAC,IAAI,CAAC;IACvB,CAAC;IAED,KAAK,CAAC,GAAG,CACP,QAAgB,EAChB,IAAc,EACd,MAAsB;QAEtB,MAAM,QAAQ,GAAG,MAAM,IAAI,CAAC,UAAU,CAAC,GAAG,CACxC,IAAI,CAAC,MAAM,CAAC,QAAQ,CAAC,EACrB,IAAI,EACJ,MAAM,CACP,CAAC;QACF,OAAO,QAAQ,CAAC,IAAI,CAAC;IACvB,CAAC;IAED,KAAK,CAAC,KAAK,CACT,QAAgB,EAChB,IAAc,EACd,MAAsB;QAEtB,MAAM,QAAQ,GAAG,MAAM,IAAI,CAAC,UAAU,CAAC,KAAK,CAC1C,IAAI,CAAC,MAAM,CAAC,QAAQ,CAAC,EACrB,IAAI,EACJ,MAAM,CACP,CAAC;QACF,OAAO,QAAQ,CAAC,IAAI,CAAC;IACvB,CAAC;IAED,KAAK,CAAC,MAAM,CAAI,QAAgB,EAAE,MAAsB;QACtD,MAAM,QAAQ,GAAG,MAAM,IAAI,CAAC,UAAU,CAAC,MAAM,CAC3C,IAAI,CAAC,MAAM,CAAC,QAAQ,CAAC,EACrB,MAAM,CACP,CAAC;QACF,OAAO,QAAQ,CAAC,IAAI,CAAC;IACvB,CAAC;CACF;AAED,kDAAkD;AAClD,MAAM,CAAC,MAAM,GAAG,GAAG,IAAI,UAAU,CAAC,IAAI,eAAe,EAAE,CAAC,CAAC;AACzD,eAAe,GAAG,CAAC",
+      names: [],
+      sources: ["/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/api/api.service.ts"],
+      sourcesContent: ["import { FetchHttpClient } from './../http/fetch-http-client/fetch-http-client.service';\nimport type {\n  HttpClient,\n  RequestConfig,\n} from './../http/http-client/http-client.interface';\n\n/**\n * High-level API service that provides a clean interface for the application.\n * Uses a decoupled HttpClient (currently Fetch, but easily swappable).\n */\n\nconst API_BASE_URL =\n  import.meta.env.VITE_API_URL || 'http://localhost:8080/api';\n\nclass ApiService {\n  private httpClient: HttpClient;\n\n  constructor(client: HttpClient) {\n    this.httpClient = client;\n  }\n\n  private getUrl(endpoint: string): string {\n    const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;\n    return `${API_BASE_URL}${cleanEndpoint}`;\n  }\n\n  async get<T>(endpoint: string, config?: RequestConfig): Promise<T> {\n    const response = await this.httpClient.get<T>(\n      this.getUrl(endpoint),\n      config\n    );\n    return response.data;\n  }\n\n  async post<T>(\n    endpoint: string,\n    data?: unknown,\n    config?: RequestConfig\n  ): Promise<T> {\n    const response = await this.httpClient.post<T>(\n      this.getUrl(endpoint),\n      data,\n      config\n    );\n    return response.data;\n  }\n\n  async put<T>(\n    endpoint: string,\n    data?: unknown,\n    config?: RequestConfig\n  ): Promise<T> {\n    const response = await this.httpClient.put<T>(\n      this.getUrl(endpoint),\n      data,\n      config\n    );\n    return response.data;\n  }\n\n  async patch<T>(\n    endpoint: string,\n    data?: unknown,\n    config?: RequestConfig\n  ): Promise<T> {\n    const response = await this.httpClient.patch<T>(\n      this.getUrl(endpoint),\n      data,\n      config\n    );\n    return response.data;\n  }\n\n  async delete<T>(endpoint: string, config?: RequestConfig): Promise<T> {\n    const response = await this.httpClient.delete<T>(\n      this.getUrl(endpoint),\n      config\n    );\n    return response.data;\n  }\n}\n\n// Instantiate the service with the default client\nexport const api = new ApiService(new FetchHttpClient());\nexport default api;\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "8c26163269109dd9c2713de7321466e8d70399d5"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_21xf3fquzv = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_21xf3fquzv();
+import { FetchHttpClient } from './../http/fetch-http-client/fetch-http-client.service';
+/**
+ * High-level API service that provides a clean interface for the application.
+ * Uses a decoupled HttpClient (currently Fetch, but easily swappable).
+ */
+const API_BASE_URL =
+/* istanbul ignore next */
+(cov_21xf3fquzv().s[0]++, 
+/* istanbul ignore next */
+(cov_21xf3fquzv().b[0][0]++, import.meta.env.VITE_API_URL) ||
+/* istanbul ignore next */
+(cov_21xf3fquzv().b[0][1]++, 'http://localhost:8080/api'));
+class ApiService {
+  httpClient;
+  constructor(client) {
+    /* istanbul ignore next */
+    cov_21xf3fquzv().f[0]++;
+    cov_21xf3fquzv().s[1]++;
+    this.httpClient = client;
+  }
+  getUrl(endpoint) {
+    /* istanbul ignore next */
+    cov_21xf3fquzv().f[1]++;
+    const cleanEndpoint =
+    /* istanbul ignore next */
+    (cov_21xf3fquzv().s[2]++, endpoint.startsWith('/') ?
+    /* istanbul ignore next */
+    (cov_21xf3fquzv().b[1][0]++, endpoint) :
+    /* istanbul ignore next */
+    (cov_21xf3fquzv().b[1][1]++, `/${endpoint}`));
+    /* istanbul ignore next */
+    cov_21xf3fquzv().s[3]++;
+    return `${API_BASE_URL}${cleanEndpoint}`;
+  }
+  async get(endpoint, config) {
+    /* istanbul ignore next */
+    cov_21xf3fquzv().f[2]++;
+    const response =
+    /* istanbul ignore next */
+    (cov_21xf3fquzv().s[4]++, await this.httpClient.get(this.getUrl(endpoint), config));
+    /* istanbul ignore next */
+    cov_21xf3fquzv().s[5]++;
+    return response.data;
+  }
+  async post(endpoint, data, config) {
+    /* istanbul ignore next */
+    cov_21xf3fquzv().f[3]++;
+    const response =
+    /* istanbul ignore next */
+    (cov_21xf3fquzv().s[6]++, await this.httpClient.post(this.getUrl(endpoint), data, config));
+    /* istanbul ignore next */
+    cov_21xf3fquzv().s[7]++;
+    return response.data;
+  }
+  async put(endpoint, data, config) {
+    /* istanbul ignore next */
+    cov_21xf3fquzv().f[4]++;
+    const response =
+    /* istanbul ignore next */
+    (cov_21xf3fquzv().s[8]++, await this.httpClient.put(this.getUrl(endpoint), data, config));
+    /* istanbul ignore next */
+    cov_21xf3fquzv().s[9]++;
+    return response.data;
+  }
+  async patch(endpoint, data, config) {
+    /* istanbul ignore next */
+    cov_21xf3fquzv().f[5]++;
+    const response =
+    /* istanbul ignore next */
+    (cov_21xf3fquzv().s[10]++, await this.httpClient.patch(this.getUrl(endpoint), data, config));
+    /* istanbul ignore next */
+    cov_21xf3fquzv().s[11]++;
+    return response.data;
+  }
+  async delete(endpoint, config) {
+    /* istanbul ignore next */
+    cov_21xf3fquzv().f[6]++;
+    const response =
+    /* istanbul ignore next */
+    (cov_21xf3fquzv().s[12]++, await this.httpClient.delete(this.getUrl(endpoint), config));
+    /* istanbul ignore next */
+    cov_21xf3fquzv().s[13]++;
+    return response.data;
+  }
+}
+// Instantiate the service with the default client
+export const api =
+/* istanbul ignore next */
+(cov_21xf3fquzv().s[14]++, new ApiService(new FetchHttpClient()));
+export default api;
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJjb3ZfMjF4ZjNmcXV6diIsImFjdHVhbENvdmVyYWdlIiwiRmV0Y2hIdHRwQ2xpZW50IiwiQVBJX0JBU0VfVVJMIiwicyIsImIiLCJpbXBvcnQiLCJtZXRhIiwiZW52IiwiVklURV9BUElfVVJMIiwiQXBpU2VydmljZSIsImh0dHBDbGllbnQiLCJjb25zdHJ1Y3RvciIsImNsaWVudCIsImYiLCJnZXRVcmwiLCJlbmRwb2ludCIsImNsZWFuRW5kcG9pbnQiLCJzdGFydHNXaXRoIiwiZ2V0IiwiY29uZmlnIiwicmVzcG9uc2UiLCJkYXRhIiwicG9zdCIsInB1dCIsInBhdGNoIiwiZGVsZXRlIiwiYXBpIl0sInNvdXJjZXMiOlsiL2hvbWUvbXJwdW5rZGFzaWx2YS9XZWJzdG9ybVByb2plY3RzL2RzNC9jbGllbnQvYXBwL3NlcnZpY2VzL2FwaS9hcGkuc2VydmljZS50cyJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyBGZXRjaEh0dHBDbGllbnQgfSBmcm9tICcuLy4uL2h0dHAvZmV0Y2gtaHR0cC1jbGllbnQvZmV0Y2gtaHR0cC1jbGllbnQuc2VydmljZSc7XG5pbXBvcnQgdHlwZSB7XG4gIEh0dHBDbGllbnQsXG4gIFJlcXVlc3RDb25maWcsXG59IGZyb20gJy4vLi4vaHR0cC9odHRwLWNsaWVudC9odHRwLWNsaWVudC5pbnRlcmZhY2UnO1xuXG4vKipcbiAqIEhpZ2gtbGV2ZWwgQVBJIHNlcnZpY2UgdGhhdCBwcm92aWRlcyBhIGNsZWFuIGludGVyZmFjZSBmb3IgdGhlIGFwcGxpY2F0aW9uLlxuICogVXNlcyBhIGRlY291cGxlZCBIdHRwQ2xpZW50IChjdXJyZW50bHkgRmV0Y2gsIGJ1dCBlYXNpbHkgc3dhcHBhYmxlKS5cbiAqL1xuXG5jb25zdCBBUElfQkFTRV9VUkwgPVxuICBpbXBvcnQubWV0YS5lbnYuVklURV9BUElfVVJMIHx8ICdodHRwOi8vbG9jYWxob3N0OjgwODAvYXBpJztcblxuY2xhc3MgQXBpU2VydmljZSB7XG4gIHByaXZhdGUgaHR0cENsaWVudDogSHR0cENsaWVudDtcblxuICBjb25zdHJ1Y3RvcihjbGllbnQ6IEh0dHBDbGllbnQpIHtcbiAgICB0aGlzLmh0dHBDbGllbnQgPSBjbGllbnQ7XG4gIH1cblxuICBwcml2YXRlIGdldFVybChlbmRwb2ludDogc3RyaW5nKTogc3RyaW5nIHtcbiAgICBjb25zdCBjbGVhbkVuZHBvaW50ID0gZW5kcG9pbnQuc3RhcnRzV2l0aCgnLycpID8gZW5kcG9pbnQgOiBgLyR7ZW5kcG9pbnR9YDtcbiAgICByZXR1cm4gYCR7QVBJX0JBU0VfVVJMfSR7Y2xlYW5FbmRwb2ludH1gO1xuICB9XG5cbiAgYXN5bmMgZ2V0PFQ+KGVuZHBvaW50OiBzdHJpbmcsIGNvbmZpZz86IFJlcXVlc3RDb25maWcpOiBQcm9taXNlPFQ+IHtcbiAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IHRoaXMuaHR0cENsaWVudC5nZXQ8VD4oXG4gICAgICB0aGlzLmdldFVybChlbmRwb2ludCksXG4gICAgICBjb25maWdcbiAgICApO1xuICAgIHJldHVybiByZXNwb25zZS5kYXRhO1xuICB9XG5cbiAgYXN5bmMgcG9zdDxUPihcbiAgICBlbmRwb2ludDogc3RyaW5nLFxuICAgIGRhdGE/OiB1bmtub3duLFxuICAgIGNvbmZpZz86IFJlcXVlc3RDb25maWdcbiAgKTogUHJvbWlzZTxUPiB7XG4gICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCB0aGlzLmh0dHBDbGllbnQucG9zdDxUPihcbiAgICAgIHRoaXMuZ2V0VXJsKGVuZHBvaW50KSxcbiAgICAgIGRhdGEsXG4gICAgICBjb25maWdcbiAgICApO1xuICAgIHJldHVybiByZXNwb25zZS5kYXRhO1xuICB9XG5cbiAgYXN5bmMgcHV0PFQ+KFxuICAgIGVuZHBvaW50OiBzdHJpbmcsXG4gICAgZGF0YT86IHVua25vd24sXG4gICAgY29uZmlnPzogUmVxdWVzdENvbmZpZ1xuICApOiBQcm9taXNlPFQ+IHtcbiAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IHRoaXMuaHR0cENsaWVudC5wdXQ8VD4oXG4gICAgICB0aGlzLmdldFVybChlbmRwb2ludCksXG4gICAgICBkYXRhLFxuICAgICAgY29uZmlnXG4gICAgKTtcbiAgICByZXR1cm4gcmVzcG9uc2UuZGF0YTtcbiAgfVxuXG4gIGFzeW5jIHBhdGNoPFQ+KFxuICAgIGVuZHBvaW50OiBzdHJpbmcsXG4gICAgZGF0YT86IHVua25vd24sXG4gICAgY29uZmlnPzogUmVxdWVzdENvbmZpZ1xuICApOiBQcm9taXNlPFQ+IHtcbiAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IHRoaXMuaHR0cENsaWVudC5wYXRjaDxUPihcbiAgICAgIHRoaXMuZ2V0VXJsKGVuZHBvaW50KSxcbiAgICAgIGRhdGEsXG4gICAgICBjb25maWdcbiAgICApO1xuICAgIHJldHVybiByZXNwb25zZS5kYXRhO1xuICB9XG5cbiAgYXN5bmMgZGVsZXRlPFQ+KGVuZHBvaW50OiBzdHJpbmcsIGNvbmZpZz86IFJlcXVlc3RDb25maWcpOiBQcm9taXNlPFQ+IHtcbiAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IHRoaXMuaHR0cENsaWVudC5kZWxldGU8VD4oXG4gICAgICB0aGlzLmdldFVybChlbmRwb2ludCksXG4gICAgICBjb25maWdcbiAgICApO1xuICAgIHJldHVybiByZXNwb25zZS5kYXRhO1xuICB9XG59XG5cbi8vIEluc3RhbnRpYXRlIHRoZSBzZXJ2aWNlIHdpdGggdGhlIGRlZmF1bHQgY2xpZW50XG5leHBvcnQgY29uc3QgYXBpID0gbmV3IEFwaVNlcnZpY2UobmV3IEZldGNoSHR0cENsaWVudCgpKTtcbmV4cG9ydCBkZWZhdWx0IGFwaTtcbiJdLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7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

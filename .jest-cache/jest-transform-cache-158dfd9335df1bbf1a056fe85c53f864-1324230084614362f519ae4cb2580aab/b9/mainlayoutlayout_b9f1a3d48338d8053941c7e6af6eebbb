@@ -1,0 +1,165 @@
+1543f1bcd660595a8570f18070338957
+/* istanbul ignore next */
+function cov_1tz19119tx() {
+  var path = "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/layouts/main-layout/main-layout.layout.tsx";
+  var hash = "329670c16e668239e229125f4fb6a1a145ac8b34";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/layouts/main-layout/main-layout.layout.tsx",
+    statementMap: {
+      "0": {
+        start: {
+          line: 4,
+          column: 4
+        },
+        end: {
+          line: 4,
+          column: 246
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "MainLayout",
+        decl: {
+          start: {
+            line: 3,
+            column: 16
+          },
+          end: {
+            line: 3,
+            column: 26
+          }
+        },
+        loc: {
+          start: {
+            line: 3,
+            column: 60
+          },
+          end: {
+            line: 5,
+            column: 1
+          }
+        },
+        line: 3
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 3,
+            column: 39
+          },
+          end: {
+            line: 3,
+            column: 56
+          }
+        },
+        type: "default-arg",
+        locations: [{
+          start: {
+            line: 3,
+            column: 52
+          },
+          end: {
+            line: 3,
+            column: 56
+          }
+        }],
+        line: 3
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 4,
+            column: 210
+          },
+          end: {
+            line: 4,
+            column: 240
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 4,
+            column: 210
+          },
+          end: {
+            line: 4,
+            column: 220
+          }
+        }, {
+          start: {
+            line: 4,
+            column: 224
+          },
+          end: {
+            line: 4,
+            column: 240
+          }
+        }],
+        line: 4
+      }
+    },
+    s: {
+      "0": 0
+    },
+    f: {
+      "0": 0
+    },
+    b: {
+      "0": [0],
+      "1": [0, 0]
+    },
+    inputSourceMap: {
+      file: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/layouts/main-layout/main-layout.layout.tsx",
+      mappings: ";AACA,OAAO,EAAE,MAAM,EAAE,MAAM,6CAA6C,CAAC;AAOrE,MAAM,UAAU,UAAU,CAAC,EAAE,QAAQ,EAAE,UAAU,GAAG,IAAI,EAAmB;IACzE,OAAO,CACL,eAAK,SAAS,EAAC,mFAAmF,aAChG,eAAM,SAAS,EAAC,yBAAyB,YAAE,QAAQ,GAAQ,EAC1D,UAAU,IAAI,KAAC,MAAM,KAAG,IACrB,CACP,CAAC;AACJ,CAAC",
+      names: [],
+      sources: ["/home/mrpunkdasilva/WebstormProjects/ds4/client/app/layouts/main-layout/main-layout.layout.tsx"],
+      sourcesContent: ["import type { ReactNode } from 'react';\nimport { Footer } from '@/components/common/footer/footer.component';\n\ninterface MainLayoutProps {\n  children: ReactNode;\n  showFooter?: boolean;\n}\n\nexport function MainLayout({ children, showFooter = true }: MainLayoutProps) {\n  return (\n    <div className=\"flex flex-col min-h-screen bg-background transition-colors duration-300 font-sans\">\n      <main className=\"flex-grow flex flex-col\">{children}</main>\n      {showFooter && <Footer />}\n    </div>\n  );\n}\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "329670c16e668239e229125f4fb6a1a145ac8b34"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_1tz19119tx = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_1tz19119tx();
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Footer } from '@/components/common/footer/footer.component';
+export function MainLayout({
+  children,
+  showFooter =
+  /* istanbul ignore next */
+  (cov_1tz19119tx().b[0][0]++, true)
+}) {
+  /* istanbul ignore next */
+  cov_1tz19119tx().f[0]++;
+  cov_1tz19119tx().s[0]++;
+  return _jsxs("div", {
+    className: "flex flex-col min-h-screen bg-background transition-colors duration-300 font-sans",
+    children: [_jsx("main", {
+      className: "flex-grow flex flex-col",
+      children: children
+    }), 
+    /* istanbul ignore next */
+    (cov_1tz19119tx().b[1][0]++, showFooter) &&
+    /* istanbul ignore next */
+    (cov_1tz19119tx().b[1][1]++, _jsx(Footer, {}))]
+  });
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJGb290ZXIiLCJNYWluTGF5b3V0IiwiY2hpbGRyZW4iLCJzaG93Rm9vdGVyIiwiY292XzF0ejE5MTE5dHgiLCJiIiwiZiIsInMiLCJfanN4cyIsImNsYXNzTmFtZSIsIl9qc3giXSwic291cmNlcyI6WyIvaG9tZS9tcnB1bmtkYXNpbHZhL1dlYnN0b3JtUHJvamVjdHMvZHM0L2NsaWVudC9hcHAvbGF5b3V0cy9tYWluLWxheW91dC9tYWluLWxheW91dC5sYXlvdXQudHN4Il0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB0eXBlIHsgUmVhY3ROb2RlIH0gZnJvbSAncmVhY3QnO1xuaW1wb3J0IHsgRm9vdGVyIH0gZnJvbSAnQC9jb21wb25lbnRzL2NvbW1vbi9mb290ZXIvZm9vdGVyLmNvbXBvbmVudCc7XG5cbmludGVyZmFjZSBNYWluTGF5b3V0UHJvcHMge1xuICBjaGlsZHJlbjogUmVhY3ROb2RlO1xuICBzaG93Rm9vdGVyPzogYm9vbGVhbjtcbn1cblxuZXhwb3J0IGZ1bmN0aW9uIE1haW5MYXlvdXQoeyBjaGlsZHJlbiwgc2hvd0Zvb3RlciA9IHRydWUgfTogTWFpbkxheW91dFByb3BzKSB7XG4gIHJldHVybiAoXG4gICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGZsZXgtY29sIG1pbi1oLXNjcmVlbiBiZy1iYWNrZ3JvdW5kIHRyYW5zaXRpb24tY29sb3JzIGR1cmF0aW9uLTMwMCBmb250LXNhbnNcIj5cbiAgICAgIDxtYWluIGNsYXNzTmFtZT1cImZsZXgtZ3JvdyBmbGV4IGZsZXgtY29sXCI+e2NoaWxkcmVufTwvbWFpbj5cbiAgICAgIHtzaG93Rm9vdGVyICYmIDxGb290ZXIgLz59XG4gICAgPC9kaXY+XG4gICk7XG59XG4iXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OztBQUNBLFNBQVNBLE1BQU0sUUFBUSw2Q0FBNkM7QUFPcEUsT0FBTSxTQUFVQyxVQUFVQSxDQUFDO0VBQUVDLFFBQVE7RUFBRUMsVUFBVTtFQUFBO0VBQUEsQ0FBQUMsY0FBQSxHQUFBQyxDQUFBLFVBQUcsSUFBSTtBQUFBLENBQW1CO0VBQUE7RUFBQUQsY0FBQSxHQUFBRSxDQUFBO0VBQUFGLGNBQUEsR0FBQUcsQ0FBQTtFQUN6RSxPQUNFQyxLQUFBO0lBQUtDLFNBQVMsRUFBQyxtRkFBbUY7SUFBQVAsUUFBQSxHQUNoR1EsSUFBQTtNQUFNRCxTQUFTLEVBQUMseUJBQXlCO01BQUFQLFFBQUEsRUFBRUE7SUFBUSxFQUFRO0lBQzFEO0lBQUEsQ0FBQUUsY0FBQSxHQUFBQyxDQUFBLFVBQUFGLFVBQVU7SUFBQTtJQUFBLENBQUFDLGNBQUEsR0FBQUMsQ0FBQSxVQUFJSyxJQUFBLENBQUNWLE1BQU0sS0FBRztFQUFBLEVBQ3JCO0FBRVYiLCJpZ25vcmVMaXN0IjpbXX0=

@@ -1,0 +1,127 @@
+d8179aa015db960bcf0eb14adbf8d9f3
+/* istanbul ignore next */
+function cov_14d2am4lsi() {
+  var path = "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/features/marketplace/components/service-card-skeleton.component.tsx";
+  var hash = "4c2231dd6664fa21701d6e87182808e45e3174e7";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/features/marketplace/components/service-card-skeleton.component.tsx",
+    statementMap: {
+      "0": {
+        start: {
+          line: 4,
+          column: 4
+        },
+        end: {
+          line: 4,
+          column: 1013
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "ServiceCardSkeleton",
+        decl: {
+          start: {
+            line: 3,
+            column: 16
+          },
+          end: {
+            line: 3,
+            column: 35
+          }
+        },
+        loc: {
+          start: {
+            line: 3,
+            column: 38
+          },
+          end: {
+            line: 5,
+            column: 1
+          }
+        },
+        line: 3
+      }
+    },
+    branchMap: {},
+    s: {
+      "0": 0
+    },
+    f: {
+      "0": 0
+    },
+    b: {},
+    inputSourceMap: {
+      file: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/features/marketplace/components/service-card-skeleton.component.tsx",
+      mappings: ";AAAA,OAAO,EAAE,QAAQ,EAAE,MAAM,iDAAiD,CAAC;AAE3E,MAAM,UAAU,mBAAmB;IACjC,OAAO,CACL,eAAK,SAAS,EAAC,qGAAqG,aAElH,KAAC,QAAQ,IAAC,SAAS,EAAC,mBAAmB,GAAG,EAG1C,eAAK,SAAS,EAAC,+BAA+B,aAE5C,eAAK,SAAS,EAAC,2BAA2B,aACxC,KAAC,QAAQ,IAAC,SAAS,EAAC,2DAA2D,GAAG,EAClF,eAAK,SAAS,EAAC,gBAAgB,aAC7B,KAAC,QAAQ,IAAC,SAAS,EAAC,UAAU,GAAG,EACjC,KAAC,QAAQ,IAAC,SAAS,EAAC,UAAU,GAAG,IAC7B,IACF,EAGN,KAAC,QAAQ,IAAC,SAAS,EAAC,iBAAiB,GAAG,EACxC,eAAK,SAAS,EAAC,gBAAgB,aAC7B,KAAC,QAAQ,IAAC,SAAS,EAAC,YAAY,GAAG,EACnC,KAAC,QAAQ,IAAC,SAAS,EAAC,WAAW,GAAG,IAC9B,EAGN,eAAK,SAAS,EAAC,wCAAwC,aACrD,KAAC,QAAQ,IAAC,SAAS,EAAC,UAAU,GAAG,EACjC,KAAC,QAAQ,IAAC,SAAS,EAAC,UAAU,GAAG,IAC7B,EAGN,KAAC,QAAQ,IAAC,SAAS,EAAC,wBAAwB,GAAG,IAC3C,IACF,CACP,CAAC;AACJ,CAAC",
+      names: [],
+      sources: ["/home/mrpunkdasilva/WebstormProjects/ds4/client/app/features/marketplace/components/service-card-skeleton.component.tsx"],
+      sourcesContent: ["import { Skeleton } from '@/components/common/skeleton/skeleton.component';\n\nexport function ServiceCardSkeleton() {\n  return (\n    <div className=\"bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden flex flex-col h-full\">\n      {/* Header Skeleton */}\n      <Skeleton className=\"h-32 rounded-none\" />\n\n      {/* Content Skeleton */}\n      <div className=\"p-6 pt-0 -mt-10 relative z-10\">\n        {/* Seller Info Skeleton */}\n        <div className=\"flex items-end gap-3 mb-4\">\n          <Skeleton className=\"w-16 h-16 rounded-2xl border-4 border-secondary shadow-xl\" />\n          <div className=\"pb-1 space-y-2\">\n            <Skeleton className=\"w-24 h-4\" />\n            <Skeleton className=\"w-16 h-3\" />\n          </div>\n        </div>\n\n        {/* Listing Info Skeleton */}\n        <Skeleton className=\"w-full h-6 mb-2\" />\n        <div className=\"space-y-2 mb-6\">\n          <Skeleton className=\"w-full h-3\" />\n          <Skeleton className=\"w-4/5 h-3\" />\n        </div>\n\n        {/* Footer Info Skeleton */}\n        <div className=\"flex items-center justify-between mb-6\">\n          <Skeleton className=\"w-20 h-3\" />\n          <Skeleton className=\"w-16 h-5\" />\n        </div>\n\n        {/* Button Skeleton */}\n        <Skeleton className=\"w-full h-12 rounded-xl\" />\n      </div>\n    </div>\n  );\n}\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "4c2231dd6664fa21701d6e87182808e45e3174e7"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_14d2am4lsi = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_14d2am4lsi();
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Skeleton } from '@/components/common/skeleton/skeleton.component';
+export function ServiceCardSkeleton() {
+  /* istanbul ignore next */
+  cov_14d2am4lsi().f[0]++;
+  cov_14d2am4lsi().s[0]++;
+  return _jsxs("div", {
+    className: "bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden flex flex-col h-full",
+    children: [_jsx(Skeleton, {
+      className: "h-32 rounded-none"
+    }), _jsxs("div", {
+      className: "p-6 pt-0 -mt-10 relative z-10",
+      children: [_jsxs("div", {
+        className: "flex items-end gap-3 mb-4",
+        children: [_jsx(Skeleton, {
+          className: "w-16 h-16 rounded-2xl border-4 border-secondary shadow-xl"
+        }), _jsxs("div", {
+          className: "pb-1 space-y-2",
+          children: [_jsx(Skeleton, {
+            className: "w-24 h-4"
+          }), _jsx(Skeleton, {
+            className: "w-16 h-3"
+          })]
+        })]
+      }), _jsx(Skeleton, {
+        className: "w-full h-6 mb-2"
+      }), _jsxs("div", {
+        className: "space-y-2 mb-6",
+        children: [_jsx(Skeleton, {
+          className: "w-full h-3"
+        }), _jsx(Skeleton, {
+          className: "w-4/5 h-3"
+        })]
+      }), _jsxs("div", {
+        className: "flex items-center justify-between mb-6",
+        children: [_jsx(Skeleton, {
+          className: "w-20 h-3"
+        }), _jsx(Skeleton, {
+          className: "w-16 h-5"
+        })]
+      }), _jsx(Skeleton, {
+        className: "w-full h-12 rounded-xl"
+      })]
+    })]
+  });
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJTa2VsZXRvbiIsIlNlcnZpY2VDYXJkU2tlbGV0b24iLCJjb3ZfMTRkMmFtNGxzaSIsImYiLCJzIiwiX2pzeHMiLCJjbGFzc05hbWUiLCJjaGlsZHJlbiIsIl9qc3giXSwic291cmNlcyI6WyIvaG9tZS9tcnB1bmtkYXNpbHZhL1dlYnN0b3JtUHJvamVjdHMvZHM0L2NsaWVudC9hcHAvZmVhdHVyZXMvbWFya2V0cGxhY2UvY29tcG9uZW50cy9zZXJ2aWNlLWNhcmQtc2tlbGV0b24uY29tcG9uZW50LnRzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyBTa2VsZXRvbiB9IGZyb20gJ0AvY29tcG9uZW50cy9jb21tb24vc2tlbGV0b24vc2tlbGV0b24uY29tcG9uZW50JztcblxuZXhwb3J0IGZ1bmN0aW9uIFNlcnZpY2VDYXJkU2tlbGV0b24oKSB7XG4gIHJldHVybiAoXG4gICAgPGRpdiBjbGFzc05hbWU9XCJiZy13aGl0ZS81IGJhY2tkcm9wLWJsdXIteGwgYm9yZGVyIGJvcmRlci13aGl0ZS8xMCByb3VuZGVkLTN4bCBvdmVyZmxvdy1oaWRkZW4gZmxleCBmbGV4LWNvbCBoLWZ1bGxcIj5cbiAgICAgIHsvKiBIZWFkZXIgU2tlbGV0b24gKi99XG4gICAgICA8U2tlbGV0b24gY2xhc3NOYW1lPVwiaC0zMiByb3VuZGVkLW5vbmVcIiAvPlxuXG4gICAgICB7LyogQ29udGVudCBTa2VsZXRvbiAqL31cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwicC02IHB0LTAgLW10LTEwIHJlbGF0aXZlIHotMTBcIj5cbiAgICAgICAgey8qIFNlbGxlciBJbmZvIFNrZWxldG9uICovfVxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggaXRlbXMtZW5kIGdhcC0zIG1iLTRcIj5cbiAgICAgICAgICA8U2tlbGV0b24gY2xhc3NOYW1lPVwidy0xNiBoLTE2IHJvdW5kZWQtMnhsIGJvcmRlci00IGJvcmRlci1zZWNvbmRhcnkgc2hhZG93LXhsXCIgLz5cbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInBiLTEgc3BhY2UteS0yXCI+XG4gICAgICAgICAgICA8U2tlbGV0b24gY2xhc3NOYW1lPVwidy0yNCBoLTRcIiAvPlxuICAgICAgICAgICAgPFNrZWxldG9uIGNsYXNzTmFtZT1cInctMTYgaC0zXCIgLz5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgey8qIExpc3RpbmcgSW5mbyBTa2VsZXRvbiAqL31cbiAgICAgICAgPFNrZWxldG9uIGNsYXNzTmFtZT1cInctZnVsbCBoLTYgbWItMlwiIC8+XG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwic3BhY2UteS0yIG1iLTZcIj5cbiAgICAgICAgICA8U2tlbGV0b24gY2xhc3NOYW1lPVwidy1mdWxsIGgtM1wiIC8+XG4gICAgICAgICAgPFNrZWxldG9uIGNsYXNzTmFtZT1cInctNC81IGgtM1wiIC8+XG4gICAgICAgIDwvZGl2PlxuXG4gICAgICAgIHsvKiBGb290ZXIgSW5mbyBTa2VsZXRvbiAqL31cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gbWItNlwiPlxuICAgICAgICAgIDxTa2VsZXRvbiBjbGFzc05hbWU9XCJ3LTIwIGgtM1wiIC8+XG4gICAgICAgICAgPFNrZWxldG9uIGNsYXNzTmFtZT1cInctMTYgaC01XCIgLz5cbiAgICAgICAgPC9kaXY+XG5cbiAgICAgICAgey8qIEJ1dHRvbiBTa2VsZXRvbiAqL31cbiAgICAgICAgPFNrZWxldG9uIGNsYXNzTmFtZT1cInctZnVsbCBoLTEyIHJvdW5kZWQteGxcIiAvPlxuICAgICAgPC9kaXY+XG4gICAgPC9kaXY+XG4gICk7XG59XG4iXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBQUEsU0FBU0EsUUFBUSxRQUFRLGlEQUFpRDtBQUUxRSxPQUFNLFNBQVVDLG1CQUFtQkEsQ0FBQTtFQUFBO0VBQUFDLGNBQUEsR0FBQUMsQ0FBQTtFQUFBRCxjQUFBLEdBQUFFLENBQUE7RUFDakMsT0FDRUMsS0FBQTtJQUFLQyxTQUFTLEVBQUMscUdBQXFHO0lBQUFDLFFBQUEsR0FFbEhDLElBQUEsQ0FBQ1IsUUFBUTtNQUFDTSxTQUFTLEVBQUM7SUFBbUIsRUFBRyxFQUcxQ0QsS0FBQTtNQUFLQyxTQUFTLEVBQUMsK0JBQStCO01BQUFDLFFBQUEsR0FFNUNGLEtBQUE7UUFBS0MsU0FBUyxFQUFDLDJCQUEyQjtRQUFBQyxRQUFBLEdBQ3hDQyxJQUFBLENBQUNSLFFBQVE7VUFBQ00sU0FBUyxFQUFDO1FBQTJELEVBQUcsRUFDbEZELEtBQUE7VUFBS0MsU0FBUyxFQUFDLGdCQUFnQjtVQUFBQyxRQUFBLEdBQzdCQyxJQUFBLENBQUNSLFFBQVE7WUFBQ00sU0FBUyxFQUFDO1VBQVUsRUFBRyxFQUNqQ0UsSUFBQSxDQUFDUixRQUFRO1lBQUNNLFNBQVMsRUFBQztVQUFVLEVBQUc7UUFBQSxFQUM3QjtNQUFBLEVBQ0YsRUFHTkUsSUFBQSxDQUFDUixRQUFRO1FBQUNNLFNBQVMsRUFBQztNQUFpQixFQUFHLEVBQ3hDRCxLQUFBO1FBQUtDLFNBQVMsRUFBQyxnQkFBZ0I7UUFBQUMsUUFBQSxHQUM3QkMsSUFBQSxDQUFDUixRQUFRO1VBQUNNLFNBQVMsRUFBQztRQUFZLEVBQUcsRUFDbkNFLElBQUEsQ0FBQ1IsUUFBUTtVQUFDTSxTQUFTLEVBQUM7UUFBVyxFQUFHO01BQUEsRUFDOUIsRUFHTkQsS0FBQTtRQUFLQyxTQUFTLEVBQUMsd0NBQXdDO1FBQUFDLFFBQUEsR0FDckRDLElBQUEsQ0FBQ1IsUUFBUTtVQUFDTSxTQUFTLEVBQUM7UUFBVSxFQUFHLEVBQ2pDRSxJQUFBLENBQUNSLFFBQVE7VUFBQ00sU0FBUyxFQUFDO1FBQVUsRUFBRztNQUFBLEVBQzdCLEVBR05FLElBQUEsQ0FBQ1IsUUFBUTtRQUFDTSxTQUFTLEVBQUM7TUFBd0IsRUFBRztJQUFBLEVBQzNDO0VBQUEsRUFDRjtBQUVWIiwiaWdub3JlTGlzdCI6W119

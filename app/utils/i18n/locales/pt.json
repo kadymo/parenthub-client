@@ -69,5 +69,82 @@
       "cookies": "Cookies",
       "copyright": "© {{year}} ParentHub. Feito com  para conectar gerações."
     }
+  },
+  "login": {
+    "visual_title": "Protegendo o que é <1>importante</1>.",
+    "visual_subtitle": "O ParentHub ajuda você a manter a conexão e a segurança de quem você mais ama.",
+    "welcome": "Bem-vindo ao Parent<1>Hub</1>",
+    "description": "Seu pai foi comprar cigarro e não voltou? ParentHub chegou!",
+    "button": "Entrar / Registrar",
+    "button_loading": "Conectando...",
+    "security_badge": "Segurança de nível empresarial",
+    "legal_prefix": "Ao entrar, você concorda com nossos",
+    "legal_and": "e",
+    "terms": "Termos de Uso",
+    "privacy": "Privacidade",
+    "copyright": "© {{year}} ParentHub. Todos os direitos reservados."
+  },
+  "error": {
+    "generic_title": "Algo deu errado",
+    "generic_description": "Ocorreu um erro inesperado em nosso sistema.",
+    "not_found_title": "Página não encontrada",
+    "not_found_description": "A página que você está procurando não existe ou foi movida.",
+    "request_error_title": "Erro na requisição",
+    "button_home": "Voltar ao Início",
+    "button_retry": "Tentar Novamente",
+    "support_message": "Se o problema persistir, entre em contato com o suporte.",
+    "stack_trace": "Stack Trace"
+  },
+  "dashboard": {
+    "welcome_user": "Olá, <1>{{name}}</1>!",
+    "subtitle": "É bom ter você de volta na nossa família.",
+    "menu": {
+      "home": "Início",
+      "explore": "Explorar Mentores",
+      "sessions": "Minhas Sessões",
+      "messages": "Mensagens",
+      "settings": "Configurações",
+      "logout": "Sair"
+    },
+    "role": {
+      "parent": "Mentor (Pai/Mãe)",
+      "child": "Aprendiz (Filho/a)"
+    },
+    "stats": {
+      "next_session": "Próxima Sessão",
+      "messages": "Mensagens",
+      "rating": "Avaliação"
+    },
+    "promo": {
+      "title": "Pronto para aprender algo novo?",
+      "description": "Nossos mentores estão prontos para compartilhar sabedoria real, desde mecânica básica até conselhos de vida.",
+      "cta": "Explorar Habilidades"
+    }
+  },
+  "marketplace": {
+    "title": "Mercado de Presença",
+    "subtitle": "Encontre a figura parental ideal para o que você precisa.",
+    "search_placeholder": "O que você quer aprender ou resolver hoje?",
+    "filter_all": "Todos",
+    "categories": {
+      "MENTORSHIP": "Mentoria",
+      "ACCOMPANIMENT": "Acompanhamento",
+      "EMOTIONAL_SUPPORT": "Apoio Emocional",
+      "ADVICE": "Conselhos",
+      "PRACTICAL_SKILLS": "Habilidades Práticas"
+    },
+    "listing": {
+      "price_per_hour": "R$ {{price}}/h",
+      "online": "Online",
+      "in_person": "Presencial",
+      "hire": "Contratar",
+      "view_details": "Ver Detalhes",
+      "rating": "{{rating}} ({{count}} avaliações)"
+    },
+    "seller": {
+      "become_seller": "Seja um Mentor",
+      "create_listing": "Criar Anúncio",
+      "my_listings": "Meus Serviços"
+    }
   }
 }

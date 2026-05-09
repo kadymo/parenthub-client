@@ -1,6 +1,8 @@
 import { HomeView } from './view/home.view';
 import type { MetaFunction } from 'react-router';
 import i18n from '@/utils/i18n/i18n';
+import { useAuth } from '@/context/auth/auth.context';
+import { Navigate } from 'react-router';
 
 export const meta: MetaFunction = () => {
   return [
@@ -13,5 +15,11 @@ export const meta: MetaFunction = () => {
 };
 
 export default function HomePage() {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isAuthenticated && !isLoading) {
+    return <Navigate to="/marketplace" replace />;
+  }
+
   return <HomeView />;
 }

@@ -1,0 +1,1 @@
+{"version":3,"names":[],"sources":["/home/mrpunkdasilva/WebstormProjects/ds4/client/app/pages/home/types/home.types.ts"],"sourcesContent":["export interface Resource {\n  href: string;\n  text: string;\n  icon: React.ReactNode;\n}\n"],"mappings":"","ignoreList":[]}
