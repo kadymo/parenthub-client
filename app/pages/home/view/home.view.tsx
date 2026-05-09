@@ -15,15 +15,22 @@ export function HomeView() {
             alt="ParentHub Logo"
             className="h-8 object-contain"
           />
-          <Link
-            to="/profile"
-            id="profile-link"
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-[#292929] transition-colors duration-200"
-          >
-            <span className="text-sm font-medium text-[#808080] hover:text-[#ffa31a] transition-colors">
-              {user?.name ?? 'Usuário'}
-            </span>
-          </Link>
+          <div className="flex items-center gap-4">
+            {user?.role === 'SELLER' && (
+              <Link to="/dashboard" className="text-sm font-medium text-[#808080] hover:text-[#ffa31a] transition-colors">
+                Dashboard
+              </Link>
+            )}
+            <Link
+              to="/profile"
+              id="profile-link"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-[#292929] transition-colors duration-200"
+            >
+              <span className="text-sm font-medium text-[#808080] hover:text-[#ffa31a] transition-colors">
+                {user?.name ?? 'Usuário'}
+              </span>
+            </Link>
+          </div>
         </div>
       </header>
 
