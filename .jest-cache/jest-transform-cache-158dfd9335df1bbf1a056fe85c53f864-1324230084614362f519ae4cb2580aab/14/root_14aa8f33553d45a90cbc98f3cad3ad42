@@ -1,0 +1,275 @@
+7dc3b10ecf5fe04c078c490480809c7c
+/* istanbul ignore next */
+function cov_19nylbwuwu() {
+  var path = "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/root.tsx";
+  var hash = "4f39c5cdff4a9379c75258919b4190b09f6d6a7d";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/root.tsx",
+    statementMap: {
+      "0": {
+        start: {
+          line: 5,
+          column: 21
+        },
+        end: {
+          line: 17,
+          column: 1
+        }
+      },
+      "1": {
+        start: {
+          line: 5,
+          column: 27
+        },
+        end: {
+          line: 17,
+          column: 1
+        }
+      },
+      "2": {
+        start: {
+          line: 19,
+          column: 4
+        },
+        end: {
+          line: 19,
+          column: 328
+        }
+      },
+      "3": {
+        start: {
+          line: 24,
+          column: 4
+        },
+        end: {
+          line: 27,
+          column: 76
+        }
+      },
+      "4": {
+        start: {
+          line: 31,
+          column: 4
+        },
+        end: {
+          line: 31,
+          column: 58
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 5,
+            column: 21
+          },
+          end: {
+            line: 5,
+            column: 22
+          }
+        },
+        loc: {
+          start: {
+            line: 5,
+            column: 27
+          },
+          end: {
+            line: 17,
+            column: 1
+          }
+        },
+        line: 5
+      },
+      "1": {
+        name: "Layout",
+        decl: {
+          start: {
+            line: 18,
+            column: 16
+          },
+          end: {
+            line: 18,
+            column: 22
+          }
+        },
+        loc: {
+          start: {
+            line: 18,
+            column: 37
+          },
+          end: {
+            line: 20,
+            column: 1
+          }
+        },
+        line: 18
+      },
+      "2": {
+        name: "App",
+        decl: {
+          start: {
+            line: 23,
+            column: 24
+          },
+          end: {
+            line: 23,
+            column: 27
+          }
+        },
+        loc: {
+          start: {
+            line: 23,
+            column: 30
+          },
+          end: {
+            line: 28,
+            column: 1
+          }
+        },
+        line: 23
+      },
+      "3": {
+        name: "ErrorBoundary",
+        decl: {
+          start: {
+            line: 30,
+            column: 16
+          },
+          end: {
+            line: 30,
+            column: 29
+          }
+        },
+        loc: {
+          start: {
+            line: 30,
+            column: 41
+          },
+          end: {
+            line: 32,
+            column: 1
+          }
+        },
+        line: 30
+      }
+    },
+    branchMap: {},
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    b: {},
+    inputSourceMap: {
+      file: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/root.tsx",
+      mappings: ";AAAA,OAAO,EAAE,KAAK,EAAE,IAAI,EAAE,MAAM,EAAE,OAAO,EAAE,iBAAiB,EAAE,MAAM,cAAc,CAAC;AAG/E,OAAO,WAAW,CAAC;AACnB,OAAO,mBAAmB,CAAC;AAE3B,MAAM,CAAC,MAAM,KAAK,GAAwB,GAAG,EAAE,CAAC;IAC9C,EAAE,GAAG,EAAE,MAAM,EAAE,IAAI,EAAE,gBAAgB,EAAE,IAAI,EAAE,eAAe,EAAE;IAC9D,EAAE,GAAG,EAAE,YAAY,EAAE,IAAI,EAAE,8BAA8B,EAAE;IAC3D;QACE,GAAG,EAAE,YAAY;QACjB,IAAI,EAAE,2BAA2B;QACjC,WAAW,EAAE,WAAW;KACzB;IACD;QACE,GAAG,EAAE,YAAY;QACjB,IAAI,EAAE,wFAAwF;KAC/F;CACF,CAAC;AAEF,MAAM,UAAU,MAAM,CAAC,EAAE,QAAQ,EAAiC;IAChE,OAAO,CACL,gBAAM,IAAI,EAAC,IAAI,aACb,2BACE,eAAM,OAAO,EAAC,OAAO,GAAG,EACxB,eAAM,IAAI,EAAC,UAAU,EAAC,OAAO,EAAC,qCAAqC,GAAG,EACtE,KAAC,IAAI,KAAG,EACR,KAAC,KAAK,KAAG,IACJ,EACP,2BACG,QAAQ,EACT,KAAC,iBAAiB,KAAG,EACrB,KAAC,OAAO,KAAG,IACN,IACF,CACR,CAAC;AACJ,CAAC;AAED,OAAO,EAAE,YAAY,EAAE,MAAM,6BAA6B,CAAC;AAC3D,OAAO,EAAE,aAAa,EAAE,MAAM,oBAAoB,CAAC;AAEnD,MAAM,CAAC,OAAO,UAAU,GAAG;IACzB,OAAO,CACL,KAAC,aAAa,IACZ,MAAM,EAAE,MAAM,CAAC,IAAI,CAAC,GAAG,CAAC,iBAAiB,EACzC,QAAQ,EAAE,MAAM,CAAC,IAAI,CAAC,GAAG,CAAC,oBAAoB,EAC9C,mBAAmB,EAAE;YACnB,YAAY,EAAE,MAAM,CAAC,IAAI,CAAC,GAAG,CAAC,uBAAuB;YACrD,QAAQ,EAAE,MAAM,CAAC,IAAI,CAAC,GAAG,CAAC,mBAAmB;SAC9C,YAED,KAAC,YAAY,cACX,KAAC,MAAM,KAAG,GACG,GACD,CACjB,CAAC;AACJ,CAAC;AAED,OAAO,EAAE,sBAAsB,EAAE,MAAM,6DAA6D,CAAC;AAErG,MAAM,UAAU,aAAa,CAAC,EAAE,KAAK,EAA4B;IAC/D,OAAO,KAAC,sBAAsB,IAAC,KAAK,EAAE,KAAK,GAAI,CAAC;AAClD,CAAC",
+      names: [],
+      sources: ["/home/mrpunkdasilva/WebstormProjects/ds4/client/app/root.tsx"],
+      sourcesContent: ["import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';\n\nimport type { Route } from './+types/root';\nimport './app.css';\nimport './utils/i18n/i18n';\n\nexport const links: Route.LinksFunction = () => [\n  { rel: 'icon', href: '/ParentHub.svg', type: 'image/svg+xml' },\n  { rel: 'preconnect', href: 'https://fonts.googleapis.com' },\n  {\n    rel: 'preconnect',\n    href: 'https://fonts.gstatic.com',\n    crossOrigin: 'anonymous',\n  },\n  {\n    rel: 'stylesheet',\n    href: 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap',\n  },\n];\n\nexport function Layout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\">\n      <head>\n        <meta charSet=\"utf-8\" />\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n        <Meta />\n        <Links />\n      </head>\n      <body>\n        {children}\n        <ScrollRestoration />\n        <Scripts />\n      </body>\n    </html>\n  );\n}\n\nimport { AuthProvider } from '@/context/auth/auth.context';\nimport { Auth0Provider } from '@auth0/auth0-react';\n\nexport default function App() {\n  return (\n    <Auth0Provider\n      domain={import.meta.env.VITE_AUTH0_DOMAIN}\n      clientId={import.meta.env.VITE_AUTH0_CLIENT_ID}\n      authorizationParams={{\n        redirect_uri: import.meta.env.VITE_AUTH0_CALLBACK_URL,\n        audience: import.meta.env.VITE_AUTH0_AUDIENCE,\n      }}\n    >\n      <AuthProvider>\n        <Outlet />\n      </AuthProvider>\n    </Auth0Provider>\n  );\n}\n\nimport { ErrorBoundaryComponent } from '@/components/common/error-boundary/error-boundary.component';\n\nexport function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {\n  return <ErrorBoundaryComponent error={error} />;\n}\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "4f39c5cdff4a9379c75258919b4190b09f6d6a7d"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_19nylbwuwu = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_19nylbwuwu();
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
+import './app.css';
+import './utils/i18n/i18n';
+/* istanbul ignore next */
+cov_19nylbwuwu().s[0]++;
+export const links = () => {
+  /* istanbul ignore next */
+  cov_19nylbwuwu().f[0]++;
+  cov_19nylbwuwu().s[1]++;
+  return [{
+    rel: 'icon',
+    href: '/ParentHub.svg',
+    type: 'image/svg+xml'
+  }, {
+    rel: 'preconnect',
+    href: 'https://fonts.googleapis.com'
+  }, {
+    rel: 'preconnect',
+    href: 'https://fonts.gstatic.com',
+    crossOrigin: 'anonymous'
+  }, {
+    rel: 'stylesheet',
+    href: 'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'
+  }];
+};
+export function Layout({
+  children
+}) {
+  /* istanbul ignore next */
+  cov_19nylbwuwu().f[1]++;
+  cov_19nylbwuwu().s[2]++;
+  return _jsxs("html", {
+    lang: "en",
+    children: [_jsxs("head", {
+      children: [_jsx("meta", {
+        charSet: "utf-8"
+      }), _jsx("meta", {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1"
+      }), _jsx(Meta, {}), _jsx(Links, {})]
+    }), _jsxs("body", {
+      children: [children, _jsx(ScrollRestoration, {}), _jsx(Scripts, {})]
+    })]
+  });
+}
+import { AuthProvider } from '@/context/auth/auth.context';
+import { Auth0Provider } from '@auth0/auth0-react';
+export default function App() {
+  /* istanbul ignore next */
+  cov_19nylbwuwu().f[2]++;
+  cov_19nylbwuwu().s[3]++;
+  return _jsx(Auth0Provider, {
+    domain: import.meta.env.VITE_AUTH0_DOMAIN,
+    clientId: import.meta.env.VITE_AUTH0_CLIENT_ID,
+    authorizationParams: {
+      redirect_uri: import.meta.env.VITE_AUTH0_CALLBACK_URL,
+      audience: import.meta.env.VITE_AUTH0_AUDIENCE
+    },
+    children: _jsx(AuthProvider, {
+      children: _jsx(Outlet, {})
+    })
+  });
+}
+import { ErrorBoundaryComponent } from '@/components/common/error-boundary/error-boundary.component';
+export function ErrorBoundary({
+  error
+}) {
+  /* istanbul ignore next */
+  cov_19nylbwuwu().f[3]++;
+  cov_19nylbwuwu().s[4]++;
+  return _jsx(ErrorBoundaryComponent, {
+    error: error
+  });
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJjb3ZfMTlueWxid3V3dSIsImFjdHVhbENvdmVyYWdlIiwiTGlua3MiLCJNZXRhIiwiT3V0bGV0IiwiU2NyaXB0cyIsIlNjcm9sbFJlc3RvcmF0aW9uIiwicyIsImxpbmtzIiwiZiIsInJlbCIsImhyZWYiLCJ0eXBlIiwiY3Jvc3NPcmlnaW4iLCJMYXlvdXQiLCJjaGlsZHJlbiIsIl9qc3hzIiwibGFuZyIsIl9qc3giLCJjaGFyU2V0IiwibmFtZSIsImNvbnRlbnQiLCJBdXRoUHJvdmlkZXIiLCJBdXRoMFByb3ZpZGVyIiwiQXBwIiwiZG9tYWluIiwiaW1wb3J0IiwibWV0YSIsImVudiIsIlZJVEVfQVVUSDBfRE9NQUlOIiwiY2xpZW50SWQiLCJWSVRFX0FVVEgwX0NMSUVOVF9JRCIsImF1dGhvcml6YXRpb25QYXJhbXMiLCJyZWRpcmVjdF91cmkiLCJWSVRFX0FVVEgwX0NBTExCQUNLX1VSTCIsImF1ZGllbmNlIiwiVklURV9BVVRIMF9BVURJRU5DRSIsIkVycm9yQm91bmRhcnlDb21wb25lbnQiLCJFcnJvckJvdW5kYXJ5IiwiZXJyb3IiXSwic291cmNlcyI6WyIvaG9tZS9tcnB1bmtkYXNpbHZhL1dlYnN0b3JtUHJvamVjdHMvZHM0L2NsaWVudC9hcHAvcm9vdC50c3giXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgTGlua3MsIE1ldGEsIE91dGxldCwgU2NyaXB0cywgU2Nyb2xsUmVzdG9yYXRpb24gfSBmcm9tICdyZWFjdC1yb3V0ZXInO1xuXG5pbXBvcnQgdHlwZSB7IFJvdXRlIH0gZnJvbSAnLi8rdHlwZXMvcm9vdCc7XG5pbXBvcnQgJy4vYXBwLmNzcyc7XG5pbXBvcnQgJy4vdXRpbHMvaTE4bi9pMThuJztcblxuZXhwb3J0IGNvbnN0IGxpbmtzOiBSb3V0ZS5MaW5rc0Z1bmN0aW9uID0gKCkgPT4gW1xuICB7IHJlbDogJ2ljb24nLCBocmVmOiAnL1BhcmVudEh1Yi5zdmcnLCB0eXBlOiAnaW1hZ2Uvc3ZnK3htbCcgfSxcbiAgeyByZWw6ICdwcmVjb25uZWN0JywgaHJlZjogJ2h0dHBzOi8vZm9udHMuZ29vZ2xlYXBpcy5jb20nIH0sXG4gIHtcbiAgICByZWw6ICdwcmVjb25uZWN0JyxcbiAgICBocmVmOiAnaHR0cHM6Ly9mb250cy5nc3RhdGljLmNvbScsXG4gICAgY3Jvc3NPcmlnaW46ICdhbm9ueW1vdXMnLFxuICB9LFxuICB7XG4gICAgcmVsOiAnc3R5bGVzaGVldCcsXG4gICAgaHJlZjogJ2h0dHBzOi8vZm9udHMuZ29vZ2xlYXBpcy5jb20vY3NzMj9mYW1pbHk9UG9wcGluczp3Z2h0QDMwMDs0MDA7NTAwOzYwMDs3MDAmZGlzcGxheT1zd2FwJyxcbiAgfSxcbl07XG5cbmV4cG9ydCBmdW5jdGlvbiBMYXlvdXQoeyBjaGlsZHJlbiB9OiB7IGNoaWxkcmVuOiBSZWFjdC5SZWFjdE5vZGUgfSkge1xuICByZXR1cm4gKFxuICAgIDxodG1sIGxhbmc9XCJlblwiPlxuICAgICAgPGhlYWQ+XG4gICAgICAgIDxtZXRhIGNoYXJTZXQ9XCJ1dGYtOFwiIC8+XG4gICAgICAgIDxtZXRhIG5hbWU9XCJ2aWV3cG9ydFwiIGNvbnRlbnQ9XCJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MVwiIC8+XG4gICAgICAgIDxNZXRhIC8+XG4gICAgICAgIDxMaW5rcyAvPlxuICAgICAgPC9oZWFkPlxuICAgICAgPGJvZHk+XG4gICAgICAgIHtjaGlsZHJlbn1cbiAgICAgICAgPFNjcm9sbFJlc3RvcmF0aW9uIC8+XG4gICAgICAgIDxTY3JpcHRzIC8+XG4gICAgICA8L2JvZHk+XG4gICAgPC9odG1sPlxuICApO1xufVxuXG5pbXBvcnQgeyBBdXRoUHJvdmlkZXIgfSBmcm9tICdAL2NvbnRleHQvYXV0aC9hdXRoLmNvbnRleHQnO1xuaW1wb3J0IHsgQXV0aDBQcm92aWRlciB9IGZyb20gJ0BhdXRoMC9hdXRoMC1yZWFjdCc7XG5cbmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEFwcCgpIHtcbiAgcmV0dXJuIChcbiAgICA8QXV0aDBQcm92aWRlclxuICAgICAgZG9tYWluPXtpbXBvcnQubWV0YS5lbnYuVklURV9BVVRIMF9ET01BSU59XG4gICAgICBjbGllbnRJZD17aW1wb3J0Lm1ldGEuZW52LlZJVEVfQVVUSDBfQ0xJRU5UX0lEfVxuICAgICAgYXV0aG9yaXphdGlvblBhcmFtcz17e1xuICAgICAgICByZWRpcmVjdF91cmk6IGltcG9ydC5tZXRhLmVudi5WSVRFX0FVVEgwX0NBTExCQUNLX1VSTCxcbiAgICAgICAgYXVkaWVuY2U6IGltcG9ydC5tZXRhLmVudi5WSVRFX0FVVEgwX0FVRElFTkNFLFxuICAgICAgfX1cbiAgICA+XG4gICAgICA8QXV0aFByb3ZpZGVyPlxuICAgICAgICA8T3V0bGV0IC8+XG4gICAgICA8L0F1dGhQcm92aWRlcj5cbiAgICA8L0F1dGgwUHJvdmlkZXI+XG4gICk7XG59XG5cbmltcG9ydCB7IEVycm9yQm91bmRhcnlDb21wb25lbnQgfSBmcm9tICdAL2NvbXBvbmVudHMvY29tbW9uL2Vycm9yLWJvdW5kYXJ5L2Vycm9yLWJvdW5kYXJ5LmNvbXBvbmVudCc7XG5cbmV4cG9ydCBmdW5jdGlvbiBFcnJvckJvdW5kYXJ5KHsgZXJyb3IgfTogUm91dGUuRXJyb3JCb3VuZGFyeVByb3BzKSB7XG4gIHJldHVybiA8RXJyb3JCb3VuZGFyeUNvbXBvbmVudCBlcnJvcj17ZXJyb3J9IC8+O1xufVxuIl0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0lBaUJHO0lBQUFBLGNBQUEsWUFBQUEsQ0FBQTtNQUFBLE9BQUFDLGNBQUE7SUFBQTtFQUFBO0VBQUEsT0FBQUEsY0FBQTtBQUFBO0FBQUFELGNBQUE7O0FBakJILFNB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

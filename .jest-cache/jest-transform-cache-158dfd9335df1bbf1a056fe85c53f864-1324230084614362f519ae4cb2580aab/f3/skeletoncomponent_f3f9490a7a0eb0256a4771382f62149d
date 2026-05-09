@@ -1,0 +1,93 @@
+c58e4d9f916b713445bffbac96af7b14
+/* istanbul ignore next */
+function cov_2c82aqa0ho() {
+  var path = "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/components/common/skeleton/skeleton.component.tsx";
+  var hash = "ea3d34626a3bd16f2eb1df62b5a05175ab246428";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/components/common/skeleton/skeleton.component.tsx",
+    statementMap: {
+      "0": {
+        start: {
+          line: 4,
+          column: 4
+        },
+        end: {
+          line: 4,
+          column: 94
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "Skeleton",
+        decl: {
+          start: {
+            line: 3,
+            column: 16
+          },
+          end: {
+            line: 3,
+            column: 24
+          }
+        },
+        loc: {
+          start: {
+            line: 3,
+            column: 40
+          },
+          end: {
+            line: 5,
+            column: 1
+          }
+        },
+        line: 3
+      }
+    },
+    branchMap: {},
+    s: {
+      "0": 0
+    },
+    f: {
+      "0": 0
+    },
+    b: {},
+    inputSourceMap: {
+      file: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/components/common/skeleton/skeleton.component.tsx",
+      mappings: ";AAAA,OAAO,EAAE,EAAE,EAAE,MAAM,YAAY,CAAC;AAMhC,MAAM,UAAU,QAAQ,CAAC,EAAE,SAAS,EAAiB;IACnD,OAAO,CACL,cAAK,SAAS,EAAE,EAAE,CAAC,qCAAqC,EAAE,SAAS,CAAC,GAAI,CACzE,CAAC;AACJ,CAAC",
+      names: [],
+      sources: ["/home/mrpunkdasilva/WebstormProjects/ds4/client/app/components/common/skeleton/skeleton.component.tsx"],
+      sourcesContent: ["import { cn } from '@/utils/cn';\n\ninterface SkeletonProps {\n  className?: string;\n}\n\nexport function Skeleton({ className }: SkeletonProps) {\n  return (\n    <div className={cn('animate-pulse rounded-md bg-white/5', className)} />\n  );\n}\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "ea3d34626a3bd16f2eb1df62b5a05175ab246428"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_2c82aqa0ho = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_2c82aqa0ho();
+import { jsx as _jsx } from "react/jsx-runtime";
+import { cn } from '@/utils/cn';
+export function Skeleton({
+  className
+}) {
+  /* istanbul ignore next */
+  cov_2c82aqa0ho().f[0]++;
+  cov_2c82aqa0ho().s[0]++;
+  return _jsx("div", {
+    className: cn('animate-pulse rounded-md bg-white/5', className)
+  });
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJjbiIsIlNrZWxldG9uIiwiY2xhc3NOYW1lIiwiY292XzJjODJhcWEwaG8iLCJmIiwicyIsIl9qc3giXSwic291cmNlcyI6WyIvaG9tZS9tcnB1bmtkYXNpbHZhL1dlYnN0b3JtUHJvamVjdHMvZHM0L2NsaWVudC9hcHAvY29tcG9uZW50cy9jb21tb24vc2tlbGV0b24vc2tlbGV0b24uY29tcG9uZW50LnRzeCJdLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgeyBjbiB9IGZyb20gJ0AvdXRpbHMvY24nO1xuXG5pbnRlcmZhY2UgU2tlbGV0b25Qcm9wcyB7XG4gIGNsYXNzTmFtZT86IHN0cmluZztcbn1cblxuZXhwb3J0IGZ1bmN0aW9uIFNrZWxldG9uKHsgY2xhc3NOYW1lIH06IFNrZWxldG9uUHJvcHMpIHtcbiAgcmV0dXJuIChcbiAgICA8ZGl2IGNsYXNzTmFtZT17Y24oJ2FuaW1hdGUtcHVsc2Ugcm91bmRlZC1tZCBiZy13aGl0ZS81JywgY2xhc3NOYW1lKX0gLz5cbiAgKTtcbn1cbiJdLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFBQSxTQUFTQSxFQUFFLFFBQVEsWUFBWTtBQU0vQixPQUFNLFNBQVVDLFFBQVFBLENBQUM7RUFBRUM7QUFBUyxDQUFpQjtFQUFBO0VBQUFDLGNBQUEsR0FBQUMsQ0FBQTtFQUFBRCxjQUFBLEdBQUFFLENBQUE7RUFDbkQsT0FDRUMsSUFBQTtJQUFLSixTQUFTLEVBQUVGLEVBQUUsQ0FBQyxxQ0FBcUMsRUFBRUUsU0FBUztFQUFDLEVBQUk7QUFFNUUiLCJpZ25vcmVMaXN0IjpbXX0=

@@ -1,0 +1,193 @@
+626e10c992198ab5aea9247857eb2b04
+/* istanbul ignore next */
+function cov_qwt1ogmim() {
+  var path = "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/components/common/logo/logo.component.tsx";
+  var hash = "486500128846b9b4e8752a822d582d37fa98d279";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/components/common/logo/logo.component.tsx",
+    statementMap: {
+      "0": {
+        start: {
+          line: 3,
+          column: 24
+        },
+        end: {
+          line: 7,
+          column: 5
+        }
+      },
+      "1": {
+        start: {
+          line: 8,
+          column: 27
+        },
+        end: {
+          line: 12,
+          column: 5
+        }
+      },
+      "2": {
+        start: {
+          line: 13,
+          column: 4
+        },
+        end: {
+          line: 13,
+          column: 310
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "Logo",
+        decl: {
+          start: {
+            line: 2,
+            column: 16
+          },
+          end: {
+            line: 2,
+            column: 20
+          }
+        },
+        loc: {
+          start: {
+            line: 2,
+            column: 54
+          },
+          end: {
+            line: 14,
+            column: 1
+          }
+        },
+        line: 2
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 2,
+            column: 23
+          },
+          end: {
+            line: 2,
+            column: 37
+          }
+        },
+        type: "default-arg",
+        locations: [{
+          start: {
+            line: 2,
+            column: 35
+          },
+          end: {
+            line: 2,
+            column: 37
+          }
+        }],
+        line: 2
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 2,
+            column: 39
+          },
+          end: {
+            line: 2,
+            column: 50
+          }
+        },
+        type: "default-arg",
+        locations: [{
+          start: {
+            line: 2,
+            column: 46
+          },
+          end: {
+            line: 2,
+            column: 50
+          }
+        }],
+        line: 2
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0
+    },
+    f: {
+      "0": 0
+    },
+    b: {
+      "0": [0],
+      "1": [0]
+    },
+    inputSourceMap: {
+      file: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/components/common/logo/logo.component.tsx",
+      mappings: ";AAKA,MAAM,UAAU,IAAI,CAAC,EAAE,SAAS,GAAG,EAAE,EAAE,IAAI,GAAG,IAAI,EAAa;IAC7D,MAAM,WAAW,GAAG;QAClB,EAAE,EAAE,SAAS;QACb,EAAE,EAAE,UAAU;QACd,EAAE,EAAE,UAAU;KACf,CAAC;IAEF,MAAM,cAAc,GAAG;QACrB,EAAE,EAAE,iCAAiC;QACrC,EAAE,EAAE,2BAA2B;QAC/B,EAAE,EAAE,+BAA+B;KACpC,CAAC;IAEF,OAAO,CACL,eACE,SAAS,EAAE,6DAA6D,WAAW,CAAC,IAAI,CAAC,IAAI,SAAS,EAAE,aAExG,eAAM,SAAS,EAAC,YAAY,uBAAc,EAC1C,eAAM,SAAS,EAAE,6BAA6B,cAAc,CAAC,IAAI,CAAC,EAAE,oBAE7D,IACH,CACP,CAAC;AACJ,CAAC",
+      names: [],
+      sources: ["/home/mrpunkdasilva/WebstormProjects/ds4/client/app/components/common/logo/logo.component.tsx"],
+      sourcesContent: ["interface LogoProps {\n  className?: string;\n  size?: 'sm' | 'md' | 'lg';\n}\n\nexport function Logo({ className = '', size = 'md' }: LogoProps) {\n  const sizeClasses = {\n    sm: 'text-xl',\n    md: 'text-3xl',\n    lg: 'text-5xl',\n  };\n\n  const paddingClasses = {\n    sm: 'px-1.5 py-0.5 rounded-md ml-0.5',\n    md: 'px-2 py-1 rounded-lg ml-1',\n    lg: 'px-3 py-1.5 rounded-xl ml-1.5',\n  };\n\n  return (\n    <div\n      className={`flex items-center font-black tracking-tighter select-none ${sizeClasses[size]} ${className}`}\n    >\n      <span className=\"text-white\">Parent</span>\n      <span className={`bg-primary text-secondary ${paddingClasses[size]}`}>\n        Hub\n      </span>\n    </div>\n  );\n}\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "486500128846b9b4e8752a822d582d37fa98d279"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_qwt1ogmim = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_qwt1ogmim();
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+export function Logo({
+  className =
+  /* istanbul ignore next */
+  (cov_qwt1ogmim().b[0][0]++, ''),
+  size =
+  /* istanbul ignore next */
+  (cov_qwt1ogmim().b[1][0]++, 'md')
+}) {
+  /* istanbul ignore next */
+  cov_qwt1ogmim().f[0]++;
+  const sizeClasses =
+  /* istanbul ignore next */
+  (cov_qwt1ogmim().s[0]++, {
+    sm: 'text-xl',
+    md: 'text-3xl',
+    lg: 'text-5xl'
+  });
+  const paddingClasses =
+  /* istanbul ignore next */
+  (cov_qwt1ogmim().s[1]++, {
+    sm: 'px-1.5 py-0.5 rounded-md ml-0.5',
+    md: 'px-2 py-1 rounded-lg ml-1',
+    lg: 'px-3 py-1.5 rounded-xl ml-1.5'
+  });
+  /* istanbul ignore next */
+  cov_qwt1ogmim().s[2]++;
+  return _jsxs("div", {
+    className: `flex items-center font-black tracking-tighter select-none ${sizeClasses[size]} ${className}`,
+    children: [_jsx("span", {
+      className: "text-white",
+      children: "Parent"
+    }), _jsx("span", {
+      className: `bg-primary text-secondary ${paddingClasses[size]}`,
+      children: "Hub"
+    })]
+  });
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJMb2dvIiwiY2xhc3NOYW1lIiwiY292X3F3dDFvZ21pbSIsImIiLCJzaXplIiwiZiIsInNpemVDbGFzc2VzIiwicyIsInNtIiwibWQiLCJsZyIsInBhZGRpbmdDbGFzc2VzIiwiX2pzeHMiLCJjaGlsZHJlbiIsIl9qc3giXSwic291cmNlcyI6WyIvaG9tZS9tcnB1bmtkYXNpbHZhL1dlYnN0b3JtUHJvamVjdHMvZHM0L2NsaWVudC9hcHAvY29tcG9uZW50cy9jb21tb24vbG9nby9sb2dvLmNvbXBvbmVudC50c3giXSwic291cmNlc0NvbnRlbnQiOlsiaW50ZXJmYWNlIExvZ29Qcm9wcyB7XG4gIGNsYXNzTmFtZT86IHN0cmluZztcbiAgc2l6ZT86ICdzbScgfCAnbWQnIHwgJ2xnJztcbn1cblxuZXhwb3J0IGZ1bmN0aW9uIExvZ28oeyBjbGFzc05hbWUgPSAnJywgc2l6ZSA9ICdtZCcgfTogTG9nb1Byb3BzKSB7XG4gIGNvbnN0IHNpemVDbGFzc2VzID0ge1xuICAgIHNtOiAndGV4dC14bCcsXG4gICAgbWQ6ICd0ZXh0LTN4bCcsXG4gICAgbGc6ICd0ZXh0LTV4bCcsXG4gIH07XG5cbiAgY29uc3QgcGFkZGluZ0NsYXNzZXMgPSB7XG4gICAgc206ICdweC0xLjUgcHktMC41IHJvdW5kZWQtbWQgbWwtMC41JyxcbiAgICBtZDogJ3B4LTIgcHktMSByb3VuZGVkLWxnIG1sLTEnLFxuICAgIGxnOiAncHgtMyBweS0xLjUgcm91bmRlZC14bCBtbC0xLjUnLFxuICB9O1xuXG4gIHJldHVybiAoXG4gICAgPGRpdlxuICAgICAgY2xhc3NOYW1lPXtgZmxleCBpdGVtcy1jZW50ZXIgZm9udC1ibGFjayB0cmFja2luZy10aWdodGVyIHNlbGVjdC1ub25lICR7c2l6ZUNsYXNzZXNbc2l6ZV19ICR7Y2xhc3NOYW1lfWB9XG4gICAgPlxuICAgICAgPHNwYW4gY2xhc3NOYW1lPVwidGV4dC13aGl0ZVwiPlBhcmVudDwvc3Bhbj5cbiAgICAgIDxzcGFuIGNsYXNzTmFtZT17YGJnLXByaW1hcnkgdGV4dC1zZWNvbmRhcnkgJHtwYWRkaW5nQ2xhc3Nlc1tzaXplXX1gfT5cbiAgICAgICAgSHViXG4gICAgICA8L3NwYW4+XG4gICAgPC9kaXY+XG4gICk7XG59XG4iXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFLQSxPQUFNLFNBQVVBLElBQUlBLENBQUM7RUFBRUMsU0FBUztFQUFBO0VBQUEsQ0FBQUMsYUFBQSxHQUFBQyxDQUFBLFVBQUcsRUFBRTtFQUFFQyxJQUFJO0VBQUE7RUFBQSxDQUFBRixhQUFBLEdBQUFDLENBQUEsVUFBRyxJQUFJO0FBQUEsQ0FBYTtFQUFBO0VBQUFELGFBQUEsR0FBQUcsQ0FBQTtFQUM3RCxNQUFNQyxXQUFXO0VBQUE7RUFBQSxDQUFBSixhQUFBLEdBQUFLLENBQUEsT0FBRztJQUNsQkMsRUFBRSxFQUFFLFNBQVM7SUFDYkMsRUFBRSxFQUFFLFVBQVU7SUFDZEMsRUFBRSxFQUFFO0dBQ0w7RUFFRCxNQUFNQyxjQUFjO0VBQUE7RUFBQSxDQUFBVCxhQUFBLEdBQUFLLENBQUEsT0FBRztJQUNyQkMsRUFBRSxFQUFFLGlDQUFpQztJQUNyQ0MsRUFBRSxFQUFFLDJCQUEyQjtJQUMvQkMsRUFBRSxFQUFFO0dBQ0w7RUFBQztFQUFBUixhQUFBLEdBQUFLLENBQUE7RUFFRixPQUNFSyxLQUFBO0lBQ0VYLFNBQVMsRUFBRSw2REFBNkRLLFdBQVcsQ0FBQ0YsSUFBSSxDQUFDLElBQUlILFNBQVMsRUFBRTtJQUFBWSxRQUFBLEdBRXhHQyxJQUFBO01BQU1iLFNBQVMsRUFBQyxZQUFZO01BQUFZLFFBQUE7SUFBQSxFQUFjLEVBQzFDQyxJQUFBO01BQU1iLFNBQVMsRUFBRSw2QkFBNkJVLGNBQWMsQ0FBQ1AsSUFBSSxDQUFDLEVBQUU7TUFBQVMsUUFBQTtJQUFBLEVBRTdEO0VBQUEsRUFDSDtBQUVWIiwiaWdub3JlTGlzdCI6W119

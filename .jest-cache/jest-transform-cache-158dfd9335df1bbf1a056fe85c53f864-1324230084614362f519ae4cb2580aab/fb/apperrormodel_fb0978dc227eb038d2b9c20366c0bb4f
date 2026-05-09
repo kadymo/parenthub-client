@@ -1,0 +1,310 @@
+f2bbaf9812ad28877e1ca59173aa76e4
+/* istanbul ignore next */
+function cov_1f9nzub40k() {
+  var path = "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/errors/app-error/app-error.model.ts";
+  var hash = "4ec5e118e852282edbf8a800b22d118ea3961719";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/errors/app-error/app-error.model.ts",
+    statementMap: {
+      "0": {
+        start: {
+          line: 11,
+          column: 8
+        },
+        end: {
+          line: 11,
+          column: 23
+        }
+      },
+      "1": {
+        start: {
+          line: 12,
+          column: 8
+        },
+        end: {
+          line: 12,
+          column: 31
+        }
+      },
+      "2": {
+        start: {
+          line: 13,
+          column: 8
+        },
+        end: {
+          line: 13,
+          column: 37
+        }
+      },
+      "3": {
+        start: {
+          line: 14,
+          column: 8
+        },
+        end: {
+          line: 14,
+          column: 33
+        }
+      },
+      "4": {
+        start: {
+          line: 15,
+          column: 8
+        },
+        end: {
+          line: 15,
+          column: 39
+        }
+      },
+      "5": {
+        start: {
+          line: 16,
+          column: 8
+        },
+        end: {
+          line: 16,
+          column: 51
+        }
+      },
+      "6": {
+        start: {
+          line: 18,
+          column: 8
+        },
+        end: {
+          line: 20,
+          column: 9
+        }
+      },
+      "7": {
+        start: {
+          line: 19,
+          column: 12
+        },
+        end: {
+          line: 19,
+          column: 52
+        }
+      },
+      "8": {
+        start: {
+          line: 26,
+          column: 8
+        },
+        end: {
+          line: 26,
+          column: 41
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 10,
+            column: 4
+          },
+          end: {
+            line: 10,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 10,
+            column: 39
+          },
+          end: {
+            line: 21,
+            column: 5
+          }
+        },
+        line: 10
+      },
+      "1": {
+        name: "(anonymous_1)",
+        decl: {
+          start: {
+            line: 25,
+            column: 4
+          },
+          end: {
+            line: 25,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 25,
+            column: 29
+          },
+          end: {
+            line: 27,
+            column: 5
+          }
+        },
+        line: 25
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 10,
+            column: 25
+          },
+          end: {
+            line: 10,
+            column: 37
+          }
+        },
+        type: "default-arg",
+        locations: [{
+          start: {
+            line: 10,
+            column: 35
+          },
+          end: {
+            line: 10,
+            column: 37
+          }
+        }],
+        line: 10
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 18,
+            column: 8
+          },
+          end: {
+            line: 20,
+            column: 9
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 18,
+            column: 8
+          },
+          end: {
+            line: 20,
+            column: 9
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 18
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0
+    },
+    b: {
+      "0": [0],
+      "1": [0, 0]
+    },
+    inputSourceMap: {
+      file: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/errors/app-error/app-error.model.ts",
+      mappings: "AAAA;;;GAGG;AAMH,MAAM,OAAO,QAAS,SAAQ,KAAK;IACjB,MAAM,CAAU;IAChB,IAAI,CAAU;IACd,OAAO,CAAgB;IACvB,aAAa,CAAW;IAExC,YACE,OAAe,EACf,UAKI,EAAE;QAEN,KAAK,CAAC,OAAO,CAAC,CAAC;QACf,IAAI,CAAC,IAAI,GAAG,UAAU,CAAC;QACvB,IAAI,CAAC,MAAM,GAAG,OAAO,CAAC,MAAM,CAAC;QAC7B,IAAI,CAAC,IAAI,GAAG,OAAO,CAAC,IAAI,CAAC;QACzB,IAAI,CAAC,OAAO,GAAG,OAAO,CAAC,OAAO,CAAC;QAC/B,IAAI,CAAC,aAAa,GAAG,OAAO,CAAC,aAAa,CAAC;QAE3C,qDAAqD;QACrD,IAAI,KAAK,CAAC,iBAAiB,EAAE,CAAC;YAC5B,KAAK,CAAC,iBAAiB,CAAC,IAAI,EAAE,QAAQ,CAAC,CAAC;QAC1C,CAAC;IACH,CAAC;IAED;;OAEG;IACI,MAAM,CAAC,UAAU,CAAC,KAAc;QACrC,OAAO,KAAK,YAAY,QAAQ,CAAC;IACnC,CAAC;CACF",
+      names: [],
+      sources: ["/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/errors/app-error/app-error.model.ts"],
+      sourcesContent: ["/**\n * Custom application error class to handle API and domain errors\n * with consistent metadata and context.\n */\n\nexport interface ErrorContext {\n  [key: string]: unknown;\n}\n\nexport class AppError extends Error {\n  public readonly status?: number;\n  public readonly code?: string;\n  public readonly context?: ErrorContext;\n  public readonly originalError?: unknown;\n\n  constructor(\n    message: string,\n    options: {\n      status?: number;\n      code?: string;\n      context?: ErrorContext;\n      originalError?: unknown;\n    } = {}\n  ) {\n    super(message);\n    this.name = 'AppError';\n    this.status = options.status;\n    this.code = options.code;\n    this.context = options.context;\n    this.originalError = options.originalError;\n\n    // Maintain proper stack trace (only available on V8)\n    if (Error.captureStackTrace) {\n      Error.captureStackTrace(this, AppError);\n    }\n  }\n\n  /**\n   * Helper to check if an error is an AppError\n   */\n  public static isAppError(error: unknown): error is AppError {\n    return error instanceof AppError;\n  }\n}\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "4ec5e118e852282edbf8a800b22d118ea3961719"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_1f9nzub40k = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_1f9nzub40k();
+/**
+ * Custom application error class to handle API and domain errors
+ * with consistent metadata and context.
+ */
+export class AppError extends Error {
+  status;
+  code;
+  context;
+  originalError;
+  constructor(message, options =
+  /* istanbul ignore next */
+  (cov_1f9nzub40k().b[0][0]++, {})) {
+    /* istanbul ignore next */
+    cov_1f9nzub40k().f[0]++;
+    cov_1f9nzub40k().s[0]++;
+    super(message);
+    /* istanbul ignore next */
+    cov_1f9nzub40k().s[1]++;
+    this.name = 'AppError';
+    /* istanbul ignore next */
+    cov_1f9nzub40k().s[2]++;
+    this.status = options.status;
+    /* istanbul ignore next */
+    cov_1f9nzub40k().s[3]++;
+    this.code = options.code;
+    /* istanbul ignore next */
+    cov_1f9nzub40k().s[4]++;
+    this.context = options.context;
+    /* istanbul ignore next */
+    cov_1f9nzub40k().s[5]++;
+    this.originalError = options.originalError;
+    // Maintain proper stack trace (only available on V8)
+    /* istanbul ignore next */
+    cov_1f9nzub40k().s[6]++;
+    if (Error.captureStackTrace) {
+      /* istanbul ignore next */
+      cov_1f9nzub40k().b[1][0]++;
+      cov_1f9nzub40k().s[7]++;
+      Error.captureStackTrace(this, AppError);
+    } else
+    /* istanbul ignore next */
+    {
+      cov_1f9nzub40k().b[1][1]++;
+    }
+  }
+  /**
+   * Helper to check if an error is an AppError
+   */
+  static isAppError(error) {
+    /* istanbul ignore next */
+    cov_1f9nzub40k().f[1]++;
+    cov_1f9nzub40k().s[8]++;
+    return error instanceof AppError;
+  }
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJjb3ZfMWY5bnp1YjQwayIsImFjdHVhbENvdmVyYWdlIiwiQXBwRXJyb3IiLCJFcnJvciIsInN0YXR1cyIsImNvZGUiLCJjb250ZXh0Iiwib3JpZ2luYWxFcnJvciIsImNvbnN0cnVjdG9yIiwibWVzc2FnZSIsIm9wdGlvbnMiLCJiIiwiZiIsInMiLCJuYW1lIiwiY2FwdHVyZVN0YWNrVHJhY2UiLCJpc0FwcEVycm9yIiwiZXJyb3IiXSwic291cmNlcyI6WyIvaG9tZS9tcnB1bmtkYXNpbHZhL1dlYnN0b3JtUHJvamVjdHMvZHM0L2NsaWVudC9hcHAvc2VydmljZXMvZXJyb3JzL2FwcC1lcnJvci9hcHAtZXJyb3IubW9kZWwudHMiXSwic291cmNlc0NvbnRlbnQiOlsiLyoqXG4gKiBDdXN0b20gYXBwbGljYXRpb24gZXJyb3IgY2xhc3MgdG8gaGFuZGxlIEFQSSBhbmQgZG9tYWluIGVycm9yc1xuICogd2l0aCBjb25zaXN0ZW50IG1ldGFkYXRhIGFuZCBjb250ZXh0LlxuICovXG5cbmV4cG9ydCBpbnRlcmZhY2UgRXJyb3JDb250ZXh0IHtcbiAgW2tleTogc3RyaW5nXTogdW5rbm93bjtcbn1cblxuZXhwb3J0IGNsYXNzIEFwcEVycm9yIGV4dGVuZHMgRXJyb3Ige1xuICBwdWJsaWMgcmVhZG9ubHkgc3RhdHVzPzogbnVtYmVyO1xuICBwdWJsaWMgcmVhZG9ubHkgY29kZT86IHN0cmluZztcbiAgcHVibGljIHJlYWRvbmx5IGNvbnRleHQ/OiBFcnJvckNvbnRleHQ7XG4gIHB1YmxpYyByZWFkb25seSBvcmlnaW5hbEVycm9yPzogdW5rbm93bjtcblxuICBjb25zdHJ1Y3RvcihcbiAgICBtZXNzYWdlOiBzdHJpbmcsXG4gICAgb3B0aW9uczoge1xuICAgICAgc3RhdHVzPzogbnVtYmVyO1xuICAgICAgY29kZT86IHN0cmluZztcbiAgICAgIGNvbnRleHQ/OiBFcnJvckNvbnRleHQ7XG4gICAgICBvcmlnaW5hbEVycm9yPzogdW5rbm93bjtcbiAgICB9ID0ge31cbiAgKSB7XG4gICAgc3VwZXIobWVzc2FnZSk7XG4gICAgdGhpcy5uYW1lID0gJ0FwcEVycm9yJztcbiAgICB0aGlzLnN0YXR1cyA9IG9wdGlvbnMuc3RhdHVzO1xuICAgIHRoaXMuY29kZSA9IG9wdGlvbnMuY29kZTtcbiAgICB0aGlzLmNvbnRleHQgPSBvcHRpb25zLmNvbnRleHQ7XG4gICAgdGhpcy5vcmlnaW5hbEVycm9yID0gb3B0aW9ucy5vcmlnaW5hbEVycm9yO1xuXG4gICAgLy8gTWFpbnRhaW4gcHJvcGVyIHN0YWNrIHRyYWNlIChvbmx5IGF2YWlsYWJsZSBvbiBWOClcbiAgICBpZiAoRXJyb3IuY2FwdHVyZVN0YWNrVHJhY2UpIHtcbiAgICAgIEVycm9yLmNhcHR1cmVTdGFja1RyYWNlKHRoaXMsIEFwcEVycm9yKTtcbiAgICB9XG4gIH1cblxuICAvKipcbiAgICogSGVscGVyIHRvIGNoZWNrIGlmIGFuIGVycm9yIGlzIGFuIEFwcEVycm9yXG4gICAqL1xuICBwdWJsaWMgc3RhdGljIGlzQXBwRXJyb3IoZXJyb3I6IHVua25vd24pOiBlcnJvciBpcyBBcHBFcnJvciB7XG4gICAgcmV0dXJuIGVycm9yIGluc3RhbmNlb2YgQXBwRXJyb3I7XG4gIH1cbn1cbiJdLCJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7SUE2QlE7SUFBQUEsY0FBQSxZQUFBQSxDQUFBO01BQUEsT0FBQUMsY0FBQTtJQUFBO0VBQUE7RUFBQSxPQUFBQSxjQUFBO0FBQUE7QUFBQUQsY0FBQTtBQTdCUjs7OztBQVNBLE9BQU0sTUFBT0UsUUFBUyxTQUFRQyxLQUFLO0VBQ2pCQyxNQUFNO0VBQ05DLElBQUk7RUFDSkMsT0FBTztFQUNQQyxhQUFhO0VBRTdCQyxZQUNFQyxPQUFlLEVBQ2ZDLE9BQUE7RUFBQTtFQUFBLENBQUFWLGNBQUEsR0FBQVcsQ0FBQSxVQUtJLEVBQUU7SUFBQTtJQUFBWCxjQUFBLEdBQUFZLENBQUE7SUFBQVosY0FBQSxHQUFBYSxDQUFBO0lBRU4sS0FBSyxDQUFDSixPQUFPLENBQUM7SUFBQztJQUFBVCxjQUFBLEdBQUFhLENBQUE7SUFDZixJQUFJLENBQUNDLElBQUksR0FBRyxVQUFVO0lBQUM7SUFBQWQsY0FBQSxHQUFBYSxDQUFBO0lBQ3ZCLElBQUksQ0FBQ1QsTUFBTSxHQUFHTSxPQUFPLENBQUNOLE1BQU07SUFBQztJQUFBSixjQUFBLEdBQUFhLENBQUE7SUFDN0IsSUFBSSxDQUFDUixJQUFJLEdBQUdLLE9BQU8sQ0FBQ0wsSUFBSTtJQUFDO0lBQUFMLGNBQUEsR0FBQWEsQ0FBQTtJQUN6QixJQUFJLENBQUNQLE9BQU8sR0FBR0ksT0FBTyxDQUFDSixPQUFPO0lBQUM7SUFBQU4sY0FBQSxHQUFBYSxDQUFBO0lBQy9CLElBQUksQ0FBQ04sYUFBYSxHQUFHRyxPQUFPLENBQUNILGFBQWE7SUFFMUM7SUFBQTtJQUFBUCxjQUFBLEdBQUFhLENBQUE7SUFDQSxJQUFJVixLQUFLLENBQUNZLGlCQUFpQixFQUFFO01BQUE7TUFBQWYsY0FBQSxHQUFBVyxDQUFBO01BQUFYLGNBQUEsR0FBQWEsQ0FBQTtNQUMzQlYsS0FBSyxDQUFDWSxpQkFBaUIsQ0FBQyxJQUFJLEVBQUViLFFBQVEsQ0FBQztJQUN6QyxDQUFDO0lBQUE7SUFBQTtNQUFBRixjQUFBLEdBQUFXLENBQUE7SUFBQTtFQUNIO0VBRUE7OztFQUdPLE9BQU9LLFVBQVVBLENBQUNDLEtBQWM7SUFBQTtJQUFBakIsY0FBQSxHQUFBWSxDQUFBO0lBQUFaLGNBQUEsR0FBQWEsQ0FBQTtJQUNyQyxPQUFPSSxLQUFLLFlBQVlmLFFBQVE7RUFDbEMiLCJpZ25vcmVMaXN0IjpbXX0=

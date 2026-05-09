@@ -1,0 +1,1006 @@
+c5f84f5f349157986c2cf4eb7488d611
+/* istanbul ignore next */
+function cov_15j0ourf0p() {
+  var path = "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/http/fetch-http-client/fetch-http-client.service.ts";
+  var hash = "5ae48ee58eeeee0fa59c69bbba858b482b84a180";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/http/fetch-http-client/fetch-http-client.service.ts",
+    statementMap: {
+      "0": {
+        start: {
+          line: 8,
+          column: 50
+        },
+        end: {
+          line: 8,
+          column: 56
+        }
+      },
+      "1": {
+        start: {
+          line: 10,
+          column: 23
+        },
+        end: {
+          line: 10,
+          column: 26
+        }
+      },
+      "2": {
+        start: {
+          line: 11,
+          column: 8
+        },
+        end: {
+          line: 14,
+          column: 9
+        }
+      },
+      "3": {
+        start: {
+          line: 12,
+          column: 33
+        },
+        end: {
+          line: 12,
+          column: 60
+        }
+      },
+      "4": {
+        start: {
+          line: 13,
+          column: 12
+        },
+        end: {
+          line: 13,
+          column: 59
+        }
+      },
+      "5": {
+        start: {
+          line: 15,
+          column: 24
+        },
+        end: {
+          line: 18,
+          column: 10
+        }
+      },
+      "6": {
+        start: {
+          line: 19,
+          column: 21
+        },
+        end: {
+          line: 22,
+          column: 9
+        }
+      },
+      "7": {
+        start: {
+          line: 23,
+          column: 8
+        },
+        end: {
+          line: 25,
+          column: 9
+        }
+      },
+      "8": {
+        start: {
+          line: 24,
+          column: 12
+        },
+        end: {
+          line: 24,
+          column: 45
+        }
+      },
+      "9": {
+        start: {
+          line: 26,
+          column: 26
+        },
+        end: {
+          line: 26,
+          column: 43
+        }
+      },
+      "10": {
+        start: {
+          line: 27,
+          column: 8
+        },
+        end: {
+          line: 27,
+          column: 75
+        }
+      },
+      "11": {
+        start: {
+          line: 28,
+          column: 8
+        },
+        end: {
+          line: 65,
+          column: 9
+        }
+      },
+      "12": {
+        start: {
+          line: 29,
+          column: 29
+        },
+        end: {
+          line: 29,
+          column: 56
+        }
+      },
+      "13": {
+        start: {
+          line: 30,
+          column: 28
+        },
+        end: {
+          line: 30,
+          column: 45
+        }
+      },
+      "14": {
+        start: {
+          line: 31,
+          column: 29
+        },
+        end: {
+          line: 31,
+          column: 48
+        }
+      },
+      "15": {
+        start: {
+          line: 32,
+          column: 12
+        },
+        end: {
+          line: 43,
+          column: 13
+        }
+      },
+      "16": {
+        start: {
+          line: 33,
+          column: 34
+        },
+        end: {
+          line: 33,
+          column: 73
+        }
+      },
+      "17": {
+        start: {
+          line: 33,
+          column: 69
+        },
+        end: {
+          line: 33,
+          column: 71
+        }
+      },
+      "18": {
+        start: {
+          line: 34,
+          column: 32
+        },
+        end: {
+          line: 34,
+          column: 85
+        }
+      },
+      "19": {
+        start: {
+          line: 35,
+          column: 16
+        },
+        end: {
+          line: 38,
+          column: 30
+        }
+      },
+      "20": {
+        start: {
+          line: 39,
+          column: 16
+        },
+        end: {
+          line: 42,
+          column: 19
+        }
+      },
+      "21": {
+        start: {
+          line: 44,
+          column: 12
+        },
+        end: {
+          line: 47,
+          column: 15
+        }
+      },
+      "22": {
+        start: {
+          line: 49,
+          column: 31
+        },
+        end: {
+          line: 49,
+          column: 83
+        }
+      },
+      "23": {
+        start: {
+          line: 50,
+          column: 12
+        },
+        end: {
+          line: 55,
+          column: 14
+        }
+      },
+      "24": {
+        start: {
+          line: 58,
+          column: 12
+        },
+        end: {
+          line: 59,
+          column: 28
+        }
+      },
+      "25": {
+        start: {
+          line: 59,
+          column: 16
+        },
+        end: {
+          line: 59,
+          column: 28
+        }
+      },
+      "26": {
+        start: {
+          line: 60,
+          column: 12
+        },
+        end: {
+          line: 60,
+          column: 86
+        }
+      },
+      "27": {
+        start: {
+          line: 61,
+          column: 12
+        },
+        end: {
+          line: 64,
+          column: 15
+        }
+      },
+      "28": {
+        start: {
+          line: 68,
+          column: 8
+        },
+        end: {
+          line: 68,
+          column: 63
+        }
+      },
+      "29": {
+        start: {
+          line: 71,
+          column: 8
+        },
+        end: {
+          line: 71,
+          column: 70
+        }
+      },
+      "30": {
+        start: {
+          line: 74,
+          column: 8
+        },
+        end: {
+          line: 74,
+          column: 69
+        }
+      },
+      "31": {
+        start: {
+          line: 77,
+          column: 8
+        },
+        end: {
+          line: 77,
+          column: 71
+        }
+      },
+      "32": {
+        start: {
+          line: 80,
+          column: 8
+        },
+        end: {
+          line: 80,
+          column: 66
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "(anonymous_0)",
+        decl: {
+          start: {
+            line: 7,
+            column: 4
+          },
+          end: {
+            line: 7,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 7,
+            column: 31
+          },
+          end: {
+            line: 66,
+            column: 5
+          }
+        },
+        line: 7
+      },
+      "1": {
+        name: "(anonymous_1)",
+        decl: {
+          start: {
+            line: 33,
+            column: 62
+          },
+          end: {
+            line: 33,
+            column: 63
+          }
+        },
+        loc: {
+          start: {
+            line: 33,
+            column: 69
+          },
+          end: {
+            line: 33,
+            column: 71
+          }
+        },
+        line: 33
+      },
+      "2": {
+        name: "(anonymous_2)",
+        decl: {
+          start: {
+            line: 67,
+            column: 4
+          },
+          end: {
+            line: 67,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 67,
+            column: 21
+          },
+          end: {
+            line: 69,
+            column: 5
+          }
+        },
+        line: 67
+      },
+      "3": {
+        name: "(anonymous_3)",
+        decl: {
+          start: {
+            line: 70,
+            column: 4
+          },
+          end: {
+            line: 70,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 70,
+            column: 28
+          },
+          end: {
+            line: 72,
+            column: 5
+          }
+        },
+        line: 70
+      },
+      "4": {
+        name: "(anonymous_4)",
+        decl: {
+          start: {
+            line: 73,
+            column: 4
+          },
+          end: {
+            line: 73,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 73,
+            column: 27
+          },
+          end: {
+            line: 75,
+            column: 5
+          }
+        },
+        line: 73
+      },
+      "5": {
+        name: "(anonymous_5)",
+        decl: {
+          start: {
+            line: 76,
+            column: 4
+          },
+          end: {
+            line: 76,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 76,
+            column: 29
+          },
+          end: {
+            line: 78,
+            column: 5
+          }
+        },
+        line: 76
+      },
+      "6": {
+        name: "(anonymous_6)",
+        decl: {
+          start: {
+            line: 79,
+            column: 4
+          },
+          end: {
+            line: 79,
+            column: 5
+          }
+        },
+        loc: {
+          start: {
+            line: 79,
+            column: 24
+          },
+          end: {
+            line: 81,
+            column: 5
+          }
+        },
+        line: 79
+      }
+    },
+    branchMap: {
+      "0": {
+        loc: {
+          start: {
+            line: 11,
+            column: 8
+          },
+          end: {
+            line: 14,
+            column: 9
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 11,
+            column: 8
+          },
+          end: {
+            line: 14,
+            column: 9
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 11
+      },
+      "1": {
+        loc: {
+          start: {
+            line: 23,
+            column: 8
+          },
+          end: {
+            line: 25,
+            column: 9
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 23,
+            column: 8
+          },
+          end: {
+            line: 25,
+            column: 9
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 23
+      },
+      "2": {
+        loc: {
+          start: {
+            line: 32,
+            column: 12
+          },
+          end: {
+            line: 43,
+            column: 13
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 32,
+            column: 12
+          },
+          end: {
+            line: 43,
+            column: 13
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 32
+      },
+      "3": {
+        loc: {
+          start: {
+            line: 34,
+            column: 32
+          },
+          end: {
+            line: 34,
+            column: 85
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 34,
+            column: 32
+          },
+          end: {
+            line: 34,
+            column: 49
+          }
+        }, {
+          start: {
+            line: 34,
+            column: 53
+          },
+          end: {
+            line: 34,
+            column: 85
+          }
+        }],
+        line: 34
+      },
+      "4": {
+        loc: {
+          start: {
+            line: 49,
+            column: 31
+          },
+          end: {
+            line: 49,
+            column: 83
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 49,
+            column: 57
+          },
+          end: {
+            line: 49,
+            column: 59
+          }
+        }, {
+          start: {
+            line: 49,
+            column: 62
+          },
+          end: {
+            line: 49,
+            column: 83
+          }
+        }],
+        line: 49
+      },
+      "5": {
+        loc: {
+          start: {
+            line: 58,
+            column: 12
+          },
+          end: {
+            line: 59,
+            column: 28
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 58,
+            column: 12
+          },
+          end: {
+            line: 59,
+            column: 28
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 58
+      }
+    },
+    s: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0,
+      "24": 0,
+      "25": 0,
+      "26": 0,
+      "27": 0,
+      "28": 0,
+      "29": 0,
+      "30": 0,
+      "31": 0,
+      "32": 0
+    },
+    f: {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    b: {
+      "0": [0, 0],
+      "1": [0, 0],
+      "2": [0, 0],
+      "3": [0, 0],
+      "4": [0, 0],
+      "5": [0, 0]
+    },
+    inputSourceMap: {
+      file: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/http/fetch-http-client/fetch-http-client.service.ts",
+      mappings: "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",
+      names: [],
+      sources: ["/home/mrpunkdasilva/WebstormProjects/ds4/client/app/services/http/fetch-http-client/fetch-http-client.service.ts"],
+      sourcesContent: ["import type {\n  HttpClient,\n  HttpResponse,\n  RequestConfig,\n} from '../http-client/http-client.interface';\nimport { AppError } from '../../errors/app-error/app-error.model';\nimport { logger } from '../../monitoring/logger/logger.service';\n\n/**\n * Concrete implementation of HttpClient using the native browser Fetch API.\n */\nexport class FetchHttpClient implements HttpClient {\n  private async request<T>(\n    url: string,\n    config: RequestConfig\n  ): Promise<HttpResponse<T>> {\n    const { params, data, ...customConfig } = config;\n\n    // Add query parameters to URL\n    let finalUrl = url;\n    if (params) {\n      const searchParams = new URLSearchParams(params);\n      finalUrl = `${url}?${searchParams.toString()}`;\n    }\n\n    const headers = new Headers({\n      'Content-Type': 'application/json',\n      ...customConfig.headers,\n    });\n\n    const init: RequestInit = {\n      ...customConfig,\n      headers,\n    };\n\n    if (data) {\n      init.body = JSON.stringify(data);\n    }\n\n    const startTime = performance.now();\n    logger.debug(`HTTP Request: ${init.method} ${finalUrl}`, { data });\n\n    try {\n      const response = await fetch(finalUrl, init);\n      const endTime = performance.now();\n      const duration = endTime - startTime;\n\n      if (!response.ok) {\n        const errorData = await response.json().catch(() => ({}));\n        const message = errorData.message || `HTTP Error: ${response.status}`;\n\n        logger.error(\n          `HTTP Failure: ${init.method} ${finalUrl}`,\n          {\n            status: response.status,\n            duration: `${duration.toFixed(2)}ms`,\n          },\n          errorData\n        );\n\n        throw new AppError(message, {\n          status: response.status,\n          context: { url: finalUrl, method: init.method, errorData },\n        });\n      }\n\n      logger.info(`HTTP Success: ${init.method} ${finalUrl}`, {\n        status: response.status,\n        duration: `${duration.toFixed(2)}ms`,\n      });\n\n      // Handle 204 No Content\n      const resultData =\n        response.status === 204 ? ({} as T) : await response.json();\n\n      return {\n        data: resultData,\n        status: response.status,\n        statusText: response.statusText,\n        headers: response.headers,\n      };\n    } catch (error) {\n      if (error instanceof AppError) throw error;\n\n      logger.error(`HTTP Network Error: ${init.method} ${finalUrl}`, {}, error);\n      throw new AppError('Erro de conex\xE3o com o servidor.', {\n        originalError: error,\n        context: { url: finalUrl, method: init.method },\n      });\n    }\n  }\n\n  get<T>(url: string, config?: RequestConfig): Promise<HttpResponse<T>> {\n    return this.request<T>(url, { ...config, method: 'GET' });\n  }\n\n  post<T>(\n    url: string,\n    data?: unknown,\n    config?: RequestConfig\n  ): Promise<HttpResponse<T>> {\n    return this.request<T>(url, { ...config, method: 'POST', data });\n  }\n\n  put<T>(\n    url: string,\n    data?: unknown,\n    config?: RequestConfig\n  ): Promise<HttpResponse<T>> {\n    return this.request<T>(url, { ...config, method: 'PUT', data });\n  }\n\n  patch<T>(\n    url: string,\n    data?: unknown,\n    config?: RequestConfig\n  ): Promise<HttpResponse<T>> {\n    return this.request<T>(url, { ...config, method: 'PATCH', data });\n  }\n\n  delete<T>(url: string, config?: RequestConfig): Promise<HttpResponse<T>> {\n    return this.request<T>(url, { ...config, method: 'DELETE' });\n  }\n}\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "5ae48ee58eeeee0fa59c69bbba858b482b84a180"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_15j0ourf0p = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_15j0ourf0p();
+import { AppError } from '../../errors/app-error/app-error.model';
+import { logger } from '../../monitoring/logger/logger.service';
+/**
+ * Concrete implementation of HttpClient using the native browser Fetch API.
+ */
+export class FetchHttpClient {
+  async request(url, config) {
+    /* istanbul ignore next */
+    cov_15j0ourf0p().f[0]++;
+    const {
+      params,
+      data,
+      ...customConfig
+    } =
+    /* istanbul ignore next */
+    (cov_15j0ourf0p().s[0]++, config);
+    // Add query parameters to URL
+    let finalUrl =
+    /* istanbul ignore next */
+    (cov_15j0ourf0p().s[1]++, url);
+    /* istanbul ignore next */
+    cov_15j0ourf0p().s[2]++;
+    if (params) {
+      /* istanbul ignore next */
+      cov_15j0ourf0p().b[0][0]++;
+      const searchParams =
+      /* istanbul ignore next */
+      (cov_15j0ourf0p().s[3]++, new URLSearchParams(params));
+      /* istanbul ignore next */
+      cov_15j0ourf0p().s[4]++;
+      finalUrl = `${url}?${searchParams.toString()}`;
+    } else
+    /* istanbul ignore next */
+    {
+      cov_15j0ourf0p().b[0][1]++;
+    }
+    const headers =
+    /* istanbul ignore next */
+    (cov_15j0ourf0p().s[5]++, new Headers({
+      'Content-Type': 'application/json',
+      ...customConfig.headers
+    }));
+    const init =
+    /* istanbul ignore next */
+    (cov_15j0ourf0p().s[6]++, {
+      ...customConfig,
+      headers
+    });
+    /* istanbul ignore next */
+    cov_15j0ourf0p().s[7]++;
+    if (data) {
+      /* istanbul ignore next */
+      cov_15j0ourf0p().b[1][0]++;
+      cov_15j0ourf0p().s[8]++;
+      init.body = JSON.stringify(data);
+    } else
+    /* istanbul ignore next */
+    {
+      cov_15j0ourf0p().b[1][1]++;
+    }
+    const startTime =
+    /* istanbul ignore next */
+    (cov_15j0ourf0p().s[9]++, performance.now());
+    /* istanbul ignore next */
+    cov_15j0ourf0p().s[10]++;
+    logger.debug(`HTTP Request: ${init.method} ${finalUrl}`, {
+      data
+    });
+    /* istanbul ignore next */
+    cov_15j0ourf0p().s[11]++;
+    try {
+      const response =
+      /* istanbul ignore next */
+      (cov_15j0ourf0p().s[12]++, await fetch(finalUrl, init));
+      const endTime =
+      /* istanbul ignore next */
+      (cov_15j0ourf0p().s[13]++, performance.now());
+      const duration =
+      /* istanbul ignore next */
+      (cov_15j0ourf0p().s[14]++, endTime - startTime);
+      /* istanbul ignore next */
+      cov_15j0ourf0p().s[15]++;
+      if (!response.ok) {
+        /* istanbul ignore next */
+        cov_15j0ourf0p().b[2][0]++;
+        const errorData =
+        /* istanbul ignore next */
+        (cov_15j0ourf0p().s[16]++, await response.json().catch(() => {
+          /* istanbul ignore next */
+          cov_15j0ourf0p().f[1]++;
+          cov_15j0ourf0p().s[17]++;
+          return {};
+        }));
+        const message =
+        /* istanbul ignore next */
+        (cov_15j0ourf0p().s[18]++, 
+        /* istanbul ignore next */
+        (cov_15j0ourf0p().b[3][0]++, errorData.message) ||
+        /* istanbul ignore next */
+        (cov_15j0ourf0p().b[3][1]++, `HTTP Error: ${response.status}`));
+        /* istanbul ignore next */
+        cov_15j0ourf0p().s[19]++;
+        logger.error(`HTTP Failure: ${init.method} ${finalUrl}`, {
+          status: response.status,
+          duration: `${duration.toFixed(2)}ms`
+        }, errorData);
+        /* istanbul ignore next */
+        cov_15j0ourf0p().s[20]++;
+        throw new AppError(message, {
+          status: response.status,
+          context: {
+            url: finalUrl,
+            method: init.method,
+            errorData
+          }
+        });
+      } else
+      /* istanbul ignore next */
+      {
+        cov_15j0ourf0p().b[2][1]++;
+      }
+      cov_15j0ourf0p().s[21]++;
+      logger.info(`HTTP Success: ${init.method} ${finalUrl}`, {
+        status: response.status,
+        duration: `${duration.toFixed(2)}ms`
+      });
+      // Handle 204 No Content
+      const resultData =
+      /* istanbul ignore next */
+      (cov_15j0ourf0p().s[22]++, response.status === 204 ?
+      /* istanbul ignore next */
+      (cov_15j0ourf0p().b[4][0]++, {}) :
+      /* istanbul ignore next */
+      (cov_15j0ourf0p().b[4][1]++, await response.json()));
+      /* istanbul ignore next */
+      cov_15j0ourf0p().s[23]++;
+      return {
+        data: resultData,
+        status: response.status,
+        statusText: response.statusText,
+        headers: response.headers
+      };
+    } catch (error) {
+      /* istanbul ignore next */
+      cov_15j0ourf0p().s[24]++;
+      if (error instanceof AppError) {
+        /* istanbul ignore next */
+        cov_15j0ourf0p().b[5][0]++;
+        cov_15j0ourf0p().s[25]++;
+        throw error;
+      } else
+      /* istanbul ignore next */
+      {
+        cov_15j0ourf0p().b[5][1]++;
+      }
+      cov_15j0ourf0p().s[26]++;
+      logger.error(`HTTP Network Error: ${init.method} ${finalUrl}`, {}, error);
+      /* istanbul ignore next */
+      cov_15j0ourf0p().s[27]++;
+      throw new AppError('Erro de conexão com o servidor.', {
+        originalError: error,
+        context: {
+          url: finalUrl,
+          method: init.method
+        }
+      });
+    }
+  }
+  get(url, config) {
+    /* istanbul ignore next */
+    cov_15j0ourf0p().f[2]++;
+    cov_15j0ourf0p().s[28]++;
+    return this.request(url, {
+      ...config,
+      method: 'GET'
+    });
+  }
+  post(url, data, config) {
+    /* istanbul ignore next */
+    cov_15j0ourf0p().f[3]++;
+    cov_15j0ourf0p().s[29]++;
+    return this.request(url, {
+      ...config,
+      method: 'POST',
+      data
+    });
+  }
+  put(url, data, config) {
+    /* istanbul ignore next */
+    cov_15j0ourf0p().f[4]++;
+    cov_15j0ourf0p().s[30]++;
+    return this.request(url, {
+      ...config,
+      method: 'PUT',
+      data
+    });
+  }
+  patch(url, data, config) {
+    /* istanbul ignore next */
+    cov_15j0ourf0p().f[5]++;
+    cov_15j0ourf0p().s[31]++;
+    return this.request(url, {
+      ...config,
+      method: 'PATCH',
+      data
+    });
+  }
+  delete(url, config) {
+    /* istanbul ignore next */
+    cov_15j0ourf0p().f[6]++;
+    cov_15j0ourf0p().s[32]++;
+    return this.request(url, {
+      ...config,
+      method: 'DELETE'
+    });
+  }
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJjb3ZfMTVqMG91cmYwcCIsImFjdHVhbENvdmVyYWdlIiwiQXBwRXJyb3IiLCJsb2dnZXIiLCJGZXRjaEh0dHBDbGllbnQiLCJyZXF1ZXN0IiwidXJsIiwiY29uZmlnIiwiZiIsInBhcmFtcyIsImRhdGEiLCJjdXN0b21Db25maWciLCJzIiwiZmluYWxVcmwiLCJiIiwic2VhcmNoUGFyYW1zIiwiVVJMU2VhcmNoUGFyYW1zIiwidG9TdHJpbmciLCJoZWFkZXJzIiwiSGVhZGVycyIsImluaXQiLCJib2R5IiwiSlNPTiIsInN0cmluZ2lmeSIsInN0YXJ0VGltZSIsInBlcmZvcm1hbmNlIiwibm93IiwiZGVidWciLCJtZXRob2QiLCJyZXNwb25zZSIsImZldGNoIiwiZW5kVGltZSIsImR1cmF0aW9uIiwib2siLCJlcnJvckRhdGEiLCJqc29uIiwiY2F0Y2giLCJtZXNzYWdlIiwic3RhdHVzIiwiZXJyb3IiLCJ0b0ZpeGVkIiwiY29udGV4dCIsImluZm8iLCJyZXN1bHREYXRhIiwic3RhdHVzVGV4dCIsIm9yaWdpbmFsRXJyb3IiLCJnZXQiLCJwb3N0IiwicHV0IiwicGF0Y2giLCJkZWxldGUiXSwic291cmNlcyI6WyIvaG9tZS9tcnB1bmtkYXNpbHZhL1dlYnN0b3JtUHJvamVjdHMvZHM0L2NsaWVudC9hcHAvc2VydmljZXMvaHR0cC9mZXRjaC1odHRwLWNsaWVudC9mZXRjaC1odHRwLWNsaWVudC5zZXJ2aWNlLnRzIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB0eXBlIHtcbiAgSHR0cENsaWVudCxcbiAgSHR0cFJlc3BvbnNlLFxuICBSZXF1ZXN0Q29uZmlnLFxufSBmcm9tICcuLi9odHRwLWNsaWVudC9odHRwLWNsaWVudC5pbnRlcmZhY2UnO1xuaW1wb3J0IHsgQXBwRXJyb3IgfSBmcm9tICcuLi8uLi9lcnJvcnMvYXBwLWVycm9yL2FwcC1lcnJvci5tb2RlbCc7XG5pbXBvcnQgeyBsb2dnZXIgfSBmcm9tICcuLi8uLi9tb25pdG9yaW5nL2xvZ2dlci9sb2dnZXIuc2VydmljZSc7XG5cbi8qKlxuICogQ29uY3JldGUgaW1wbGVtZW50YXRpb24gb2YgSHR0cENsaWVudCB1c2luZyB0aGUgbmF0aXZlIGJyb3dzZXIgRmV0Y2ggQVBJLlxuICovXG5leHBvcnQgY2xhc3MgRmV0Y2hIdHRwQ2xpZW50IGltcGxlbWVudHMgSHR0cENsaWVudCB7XG4gIHByaXZhdGUgYXN5bmMgcmVxdWVzdDxUPihcbiAgICB1cmw6IHN0cmluZyxcbiAgICBjb25maWc6IFJlcXVlc3RDb25maWdcbiAgKTogUHJvbWlzZTxIdHRwUmVzcG9uc2U8VD4+IHtcbiAgICBjb25zdCB7IHBhcmFtcywgZGF0YSwgLi4uY3VzdG9tQ29uZmlnIH0gPSBjb25maWc7XG5cbiAgICAvLyBBZGQgcXVlcnkgcGFyYW1ldGVycyB0byBVUkxcbiAgICBsZXQgZmluYWxVcmwgPSB1cmw7XG4gICAgaWYgKHBhcmFtcykge1xuICAgICAgY29uc3Qgc2VhcmNoUGFyYW1zID0gbmV3IFVSTFNlYXJjaFBhcmFtcyhwYXJhbXMpO1xuICAgICAgZmluYWxVcmwgPSBgJHt1cmx9PyR7c2VhcmNoUGFyYW1zLnRvU3RyaW5nKCl9YDtcbiAgICB9XG5cbiAgICBjb25zdCBoZWFkZXJzID0gbmV3IEhlYWRlcnMoe1xuICAgICAgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJyxcbiAgICAgIC4uLmN1c3RvbUNvbmZpZy5oZWFkZXJzLFxuICAgIH0pO1xuXG4gICAgY29uc3QgaW5pdDogUmVxdWVzdEluaXQgPSB7XG4gICAgICAuLi5jdXN0b21Db25maWcsXG4gICAgICBoZWFkZXJzLFxuICAgIH07XG5cbiAgICBpZiAoZGF0YSkge1xuICAgICAgaW5pdC5ib2R5ID0gSlNPTi5zdHJpbmdpZnkoZGF0YSk7XG4gICAgfVxuXG4gICAgY29uc3Qgc3RhcnRUaW1lID0gcGVyZm9ybWFuY2Uubm93KCk7XG4gICAgbG9nZ2VyLmRlYnVnKGBIVFRQIFJlcXVlc3Q6ICR7aW5pdC5tZXRob2R9ICR7ZmluYWxVcmx9YCwgeyBkYXRhIH0pO1xuXG4gICAgdHJ5IHtcbiAgICAgIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgZmV0Y2goZmluYWxVcmwsIGluaXQpO1xuICAgICAgY29uc3QgZW5kVGltZSA9IHBlcmZvcm1hbmNlLm5vdygpO1xuICAgICAgY29uc3QgZHVyYXRpb24gPSBlbmRUaW1lIC0gc3RhcnRUaW1lO1xuXG4gICAgICBpZiAoIXJlc3BvbnNlLm9rKSB7XG4gICAgICAgIGNvbnN0IGVycm9yRGF0YSA9IGF3YWl0IHJlc3BvbnNlLmpzb24oKS5jYXRjaCgoKSA9PiAoe30pKTtcbiAgICAgICAgY29uc3QgbWVzc2FnZSA9IGVycm9yRGF0YS5tZXNzYWdlIHx8IGBIVFRQIEVycm9yOiAke3Jlc3BvbnNlLnN0YXR1c31gO1xuXG4gICAgICAgIGxvZ2dlci5lcnJvcihcbiAgICAgICAgICBgSFRUUCBGYWlsdXJlOiAke2luaXQubWV0aG9kfSAke2ZpbmFsVXJsfWAsXG4gICAgICAgICAge1xuICAgICAgICAgICAgc3RhdHVzOiByZXNwb25zZS5zdGF0dXMsXG4gICAgICAgICAgICBkdXJhdGlvbjogYCR7ZHVyYXRpb24udG9GaXhlZCgyKX1tc2AsXG4gICAgICAgICAgfSxcbiAgICAgICAgICBlcnJvckRhdGFcbiAgICAgICAgKTtcblxuICAgICAgICB0aHJvdyBuZXcgQXBwRXJyb3IobWVzc2FnZSwge1xuICAgICAgICAgIHN0YXR1czogcmVzcG9uc2Uuc3RhdHVzLFxuICAgICAgICAgIGNvbnRleHQ6IHsgdXJsOiBmaW5hbFVybCwgbWV0aG9kOiBpbml0Lm1ldGhvZCwgZXJyb3JEYXRhIH0sXG4gICAgICAgIH0pO1xuICAgICAgfVxuXG4gICAgICBsb2dnZXIuaW5mbyhgSFRUUCBTdWNjZXNzOiAke2luaXQubWV0aG9kfSAke2ZpbmFsVXJsfWAsIHtcbiAgICAgICAgc3RhdHVzOiByZXNwb25zZS5zdGF0dXMsXG4gICAgICAgIGR1cmF0aW9uOiBgJHtkdXJhdGlvbi50b0ZpeGVkKDIpfW1zYCxcbiAgICAgIH0pO1xuXG4gICAgICAvLyBIYW5kbGUgMjA0IE5vIENvbnRlbnRcbiAgICAgIGNvbnN0IHJlc3VsdERhdGEgPVxuICAgICAgICByZXNwb25zZS5zdGF0dXMgPT09IDIwNCA/ICh7fSBhcyBUKSA6IGF3YWl0IHJlc3BvbnNlLmpzb24oKTtcblxuICAgICAgcmV0dXJuIHtcbiAgICAgICAgZGF0YTogcmVzdWx0RGF0YSxcbiAgICAgICAgc3RhdHVzOiByZXNwb25zZS5zdGF0dXMsXG4gICAgICAgIHN0YXR1c1RleHQ6IHJlc3BvbnNlLnN0YXR1c1RleHQsXG4gICAgICAgIGhlYWRlcnM6IHJlc3BvbnNlLmhlYWRlcnMsXG4gICAgICB9O1xuICAgIH0gY2F0Y2ggKGVycm9yKSB7XG4gICAgICBpZiAoZXJyb3IgaW5zdGFuY2VvZiBBcHBFcnJvcikgdGhyb3cgZXJyb3I7XG5cbiAgICAgIGxvZ2dlci5lcnJvcihgSFRUUCBOZXR3b3JrIEVycm9yOiAke2luaXQubWV0aG9kfSAke2ZpbmFsVXJsfWAsIHt9LCBlcnJvcik7XG4gICAgICB0aHJvdyBuZXcgQXBwRXJyb3IoJ0Vycm8gZGUgY29uZXjDo28gY29tIG8gc2Vydmlkb3IuJywge1xuICAgICAgICBvcmlnaW5hbEVycm9yOiBlcnJvcixcbiAgICAgICAgY29udGV4dDogeyB1cmw6IGZpbmFsVXJsLCBtZXRob2Q6IGluaXQubWV0aG9kIH0sXG4gICAgICB9KTtcbiAgICB9XG4gIH1cblxuICBnZXQ8VD4odXJsOiBzdHJpbmcsIGNvbmZpZz86IFJlcXVlc3RDb25maWcpOiBQcm9taXNlPEh0dHBSZXNwb25zZTxUPj4ge1xuICAgIHJldHVybiB0aGlzLnJlcXVlc3Q8VD4odXJsLCB7IC4uLmNvbmZpZywgbWV0aG9kOiAnR0VUJyB9KTtcbiAgfVxuXG4gIHBvc3Q8VD4oXG4gICAgdXJsOiBzdHJpbmcsXG4gICAgZGF0YT86IHVua25vd24sXG4gICAgY29uZmlnPzogUmVxdWVzdENvbmZpZ1xuICApOiBQcm9taXNlPEh0dHBSZXNwb25zZTxUPj4ge1xuICAgIHJldHVybiB0aGlzLnJlcXVlc3Q8VD4odXJsLCB7IC4uLmNvbmZpZywgbWV0aG9kOiAnUE9TVCcsIGRhdGEgfSk7XG4gIH1cblxuICBwdXQ8VD4oXG4gICAgdXJsOiBzdHJpbmcsXG4gICAgZGF0YT86IHVua25vd24sXG4gICAgY29uZmlnPzogUmVxdWVzdENvbmZpZ1xuICApOiBQcm9taXNlPEh0dHBSZXNwb25zZTxUPj4ge1xuICAgIHJldHVybiB0aGlzLnJlcXVlc3Q8VD4odXJsLCB7IC4uLmNvbmZpZywgbWV0aG9kOiAnUFVUJywgZGF0YSB9KTtcbiAgfVxuXG4gIHBhdGNoPFQ+KFxuICAgIHVybDogc3RyaW5nLFxuICAgIGRhdGE/OiB1bmtub3duLFxuICAgIGNvbmZpZz86IFJlcXVlc3RDb25maWdcbiAgKTogUHJvbWlzZTxIdHRwUmVzcG9uc2U8VD4+IHtcbiAgICByZXR1cm4gdGhpcy5yZXF1ZXN0PFQ+KHVybCwgeyAuLi5jb25maWcsIG1ldGhvZDogJ1BBVENIJywgZGF0YSB9KTtcbiAgfVxuXG4gIGRlbGV0ZTxUPih1cmw6IHN0cmluZywgY29uZmlnPzogUmVxdWVzdENvbmZpZyk6IFByb21pc2U8SHR0cFJlc3BvbnNlPFQ+PiB7XG4gICAgcmV0dXJuIHRoaXMucmVxdWVzdDxUPih1cmwsIHsgLi4uY29uZmlnLCBtZXRob2Q6ICdERUxFVEUnIH0pO1xuICB9XG59XG4iXSwibWFwcGluZ3MiOiI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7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

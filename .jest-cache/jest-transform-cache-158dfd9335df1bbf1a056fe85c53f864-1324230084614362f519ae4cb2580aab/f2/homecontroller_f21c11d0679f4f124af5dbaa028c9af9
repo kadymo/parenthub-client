@@ -1,0 +1,112 @@
+a8ef47ef4a46b5f1d69abba4dab4fdce
+/* istanbul ignore next */
+function cov_1n5ffx5mib() {
+  var path = "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/pages/home/controller/home.controller.ts";
+  var hash = "ca92ee254515b2babfdc5996890d4ed3d7f587ed";
+  var global = new Function("return this")();
+  var gcv = "__coverage__";
+  var coverageData = {
+    path: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/pages/home/controller/home.controller.ts",
+    statementMap: {
+      "0": {
+        start: {
+          line: 2,
+          column: 22
+        },
+        end: {
+          line: 13,
+          column: 5
+        }
+      },
+      "1": {
+        start: {
+          line: 14,
+          column: 4
+        },
+        end: {
+          line: 16,
+          column: 6
+        }
+      }
+    },
+    fnMap: {
+      "0": {
+        name: "useHomeController",
+        decl: {
+          start: {
+            line: 1,
+            column: 16
+          },
+          end: {
+            line: 1,
+            column: 33
+          }
+        },
+        loc: {
+          start: {
+            line: 1,
+            column: 36
+          },
+          end: {
+            line: 17,
+            column: 1
+          }
+        },
+        line: 1
+      }
+    },
+    branchMap: {},
+    s: {
+      "0": 0,
+      "1": 0
+    },
+    f: {
+      "0": 0
+    },
+    b: {},
+    inputSourceMap: {
+      file: "/home/mrpunkdasilva/WebstormProjects/ds4/client/app/pages/home/controller/home.controller.ts",
+      mappings: "AAEA,MAAM,UAAU,iBAAiB;IAC/B,MAAM,SAAS,GAAe;QAC5B;YACE,IAAI,EAAE,8BAA8B;YACpC,IAAI,EAAE,mBAAmB;YACzB,IAAI,EAAE,IAAI,EAAE,iCAAiC;SAC9C;QACD;YACE,IAAI,EAAE,wBAAwB;YAC9B,IAAI,EAAE,cAAc;YACpB,IAAI,EAAE,IAAI;SACX;KACF,CAAC;IAEF,OAAO;QACL,SAAS;KACV,CAAC;AACJ,CAAC",
+      names: [],
+      sources: ["/home/mrpunkdasilva/WebstormProjects/ds4/client/app/pages/home/controller/home.controller.ts"],
+      sourcesContent: ["import type { Resource } from '../types/home.types';\n\nexport function useHomeController() {\n  const resources: Resource[] = [\n    {\n      href: 'https://reactrouter.com/docs',\n      text: 'React Router Docs',\n      icon: '\uD83D\uDCDA', // Simplified for now, can be svg\n    },\n    {\n      href: 'https://rmx.as/discord',\n      text: 'Join Discord',\n      icon: '\uD83D\uDCAC',\n    },\n  ];\n\n  return {\n    resources,\n  };\n}\n"],
+      version: 3
+    },
+    _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
+    hash: "ca92ee254515b2babfdc5996890d4ed3d7f587ed"
+  };
+  var coverage = global[gcv] || (global[gcv] = {});
+  if (!coverage[path] || coverage[path].hash !== hash) {
+    coverage[path] = coverageData;
+  }
+  var actualCoverage = coverage[path];
+  {
+    // @ts-ignore
+    cov_1n5ffx5mib = function () {
+      return actualCoverage;
+    };
+  }
+  return actualCoverage;
+}
+cov_1n5ffx5mib();
+export function useHomeController() {
+  /* istanbul ignore next */
+  cov_1n5ffx5mib().f[0]++;
+  const resources =
+  /* istanbul ignore next */
+  (cov_1n5ffx5mib().s[0]++, [{
+    href: 'https://reactrouter.com/docs',
+    text: 'React Router Docs',
+    icon: '📚' // Simplified for now, can be svg
+  }, {
+    href: 'https://rmx.as/discord',
+    text: 'Join Discord',
+    icon: '💬'
+  }]);
+  /* istanbul ignore next */
+  cov_1n5ffx5mib().s[1]++;
+  return {
+    resources
+  };
+}
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJuYW1lcyI6WyJjb3ZfMW41ZmZ4NW1pYiIsImFjdHVhbENvdmVyYWdlIiwidXNlSG9tZUNvbnRyb2xsZXIiLCJmIiwicmVzb3VyY2VzIiwicyIsImhyZWYiLCJ0ZXh0IiwiaWNvbiJdLCJzb3VyY2VzIjpbIi9ob21lL21ycHVua2Rhc2lsdmEvV2Vic3Rvcm1Qcm9qZWN0cy9kczQvY2xpZW50L2FwcC9wYWdlcy9ob21lL2NvbnRyb2xsZXIvaG9tZS5jb250cm9sbGVyLnRzIl0sInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB0eXBlIHsgUmVzb3VyY2UgfSBmcm9tICcuLi90eXBlcy9ob21lLnR5cGVzJztcblxuZXhwb3J0IGZ1bmN0aW9uIHVzZUhvbWVDb250cm9sbGVyKCkge1xuICBjb25zdCByZXNvdXJjZXM6IFJlc291cmNlW10gPSBbXG4gICAge1xuICAgICAgaHJlZjogJ2h0dHBzOi8vcmVhY3Ryb3V0ZXIuY29tL2RvY3MnLFxuICAgICAgdGV4dDogJ1JlYWN0IFJvdXRlciBEb2NzJyxcbiAgICAgIGljb246ICfwn5OaJywgLy8gU2ltcGxpZmllZCBmb3Igbm93LCBjYW4gYmUgc3ZnXG4gICAgfSxcbiAgICB7XG4gICAgICBocmVmOiAnaHR0cHM6Ly9ybXguYXMvZGlzY29yZCcsXG4gICAgICB0ZXh0OiAnSm9pbiBEaXNjb3JkJyxcbiAgICAgIGljb246ICfwn5KsJyxcbiAgICB9LFxuICBdO1xuXG4gIHJldHVybiB7XG4gICAgcmVzb3VyY2VzLFxuICB9O1xufVxuIl0sIm1hcHBpbmdzIjoiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0lBa0JJO0lBQUFBLGNBQUEsWUFBQUEsQ0FBQTtNQUFBLE9BQUFDLGNBQUE7SUFBQTtFQUFBO0VBQUEsT0FBQUEsY0FBQTtBQUFBO0FBQUFELGNBQUE7QUFoQkosT0FBTSxTQUFVRSxpQkFBaUJBLENBQUE7RUFBQTtFQUFBRixjQUFBLEdBQUFHLENBQUE7RUFDL0IsTUFBTUMsU0FBUztFQUFBO0VBQUEsQ0FBQUosY0FBQSxHQUFBSyxDQUFBLE9BQWUsQ0FDNUI7SUFDRUMsSUFBSSxFQUFFLDhCQUE4QjtJQUNwQ0MsSUFBSSxFQUFFLG1CQUFtQjtJQUN6QkMsSUFBSSxFQUFFLElBQUksQ0FBRTtHQUNiLEVBQ0Q7SUFDRUYsSUFBSSxFQUFFLHdCQUF3QjtJQUM5QkMsSUFBSSxFQUFFLGNBQWM7SUFDcEJDLElBQUksRUFBRTtHQUNQLENBQ0Y7RUFBQztFQUFBUixjQUFBLEdBQUFLLENBQUE7RUFFRixPQUFPO0lBQ0xEO0dBQ0Q7QUFDSCIsImlnbm9yZUxpc3QiOltdfQ==
