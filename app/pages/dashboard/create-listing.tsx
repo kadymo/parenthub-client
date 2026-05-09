@@ -2,8 +2,11 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
 import { Link, useNavigate } from 'react-router';
 import { ProtectedRoute } from '../../components/common/protected-route/protected-route.component';
+import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
+import { Logo } from '@/components/common/logo/logo.component';
 import listingService from '../../services/listing/listing.service';
 import type { CategoryResponse } from '../../services/listing/listing.service';
+import { FiArrowLeft, FiUploadCloud, FiX } from 'react-icons/fi';
 
 function CreateListingContent() {
   const { getAccessTokenSilently } = useAuth0();
@@ -46,8 +49,8 @@ function CreateListingContent() {
         setErrorMsg('Maximum 5 images allowed.');
         return;
       }
-      
-      const validFiles = selectedFiles.filter(file => {
+
+      const validFiles = selectedFiles.filter((file) => {
         if (file.size > 5 * 1024 * 1024) {
           setErrorMsg('One or more images exceed 5MB limit.');
           return false;
@@ -57,8 +60,8 @@ function CreateListingContent() {
 
       const newImages = [...images, ...validFiles].slice(0, 5);
       setImages(newImages);
-      
-      const urls = newImages.map(file => URL.createObjectURL(file));
+
+      const urls = newImages.map((file) => URL.createObjectURL(file));
       setPreviewUrls(urls);
       setErrorMsg('');
     }
@@ -68,7 +71,7 @@ function CreateListingContent() {
     const newImages = [...images];
     newImages.splice(index, 1);
     setImages(newImages);
-    
+
     const newUrls = [...previewUrls];
     URL.revokeObjectURL(newUrls[index]);
     newUrls.splice(index, 1);
@@ -80,9 +83,12 @@ function CreateListingContent() {
     setErrorMsg('');
     setSuccessMsg('');
 
-    if (title.length > 100) return setErrorMsg('Title must be under 100 characters');
-    if (description.length > 5000) return setErrorMsg('Description must be under 5000 characters');
-    if (parseFloat(price) <= 0) return setErrorMsg('Price must be greater than zero');
+    if (title.length > 100)
+      return setErrorMsg('Title must be under 100 characters');
+    if (description.length > 5000)
+      return setErrorMsg('Description must be under 5000 characters');
+    if (parseFloat(price) <= 0)
+      return setErrorMsg('Price must be greater than zero');
     if (!categoryId) return setErrorMsg('Please select a category');
 
     setSubmitting(true);
@@ -93,159 +99,204 @@ function CreateListingContent() {
       formData.append('description', description);
       formData.append('price', price);
       formData.append('categoryId', categoryId);
-      
-      images.forEach(img => formData.append('images', img));
+
+      images.forEach((img) => formData.append('images', img));
 
       await listingService.createListing(formData, token);
       setSuccessMsg('Listing created successfully! Redirecting...');
       setTimeout(() => navigate('/dashboard'), 2000);
-    } catch (err: any) {
-      setErrorMsg(err.message || 'Failed to create listing. Ensure you are an authenticated seller.');
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Failed to create listing. Ensure you are an authenticated seller.';
+      setErrorMsg(message);
     } finally {
       setSubmitting(false);
     }
   };
 
-  // No full page blocking load
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#1b1b1b] text-white">
-      <header className="w-full border-b border-[#808080]/10 bg-[#1b1b1b]/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/">
-            <img src="/ParentHub.svg" alt="ParentHub Logo" className="h-8 object-contain" />
-          </Link>
-          <Link to="/dashboard" className="text-sm font-medium text-[#808080] hover:text-[#ffa31a] transition-colors">
-            Back to Dashboard
-          </Link>
-        </div>
-      </header>
-      <main className="flex-1 max-w-4xl w-full mx-auto p-6 mt-8">
-        <h1 className="text-3xl font-bold text-[#ffa31a] mb-8">Create New Listing</h1>
-
-        {errorMsg && <div className="bg-red-500/20 border border-red-500 text-red-300 p-4 rounded mb-6">{errorMsg}</div>}
-        {successMsg && <div className="bg-green-500/20 border border-green-500 text-green-300 p-4 rounded mb-6">{successMsg}</div>}
-
-        <form onSubmit={handleSubmit} className="bg-[#292929] p-8 rounded-xl shadow-2xl border border-gray-800">
-          
-          <div className="mb-6">
-            <label className="block text-gray-300 font-semibold mb-2">Title</label>
-            <input 
-              type="text" 
-              required 
-              maxLength={100}
-              value={title}
-              onChange={e => setTitle(e.target.value)}
-              className="w-full px-4 py-3 bg-[#1b1b1b] border border-gray-700 rounded-lg focus:outline-none focus:border-[#ffa31a] transition-colors"
-              placeholder="E.g. Vintage Leather Jacket"
-            />
-            <p className="text-xs text-gray-500 mt-1">{title.length}/100 characters</p>
-          </div>
-
-          <div className="mb-6">
-            <label className="block text-gray-300 font-semibold mb-2">Category</label>
-            <select 
-              required
-              value={categoryId}
-              onChange={e => setCategoryId(e.target.value)}
-              disabled={pageLoading}
-              className="w-full px-4 py-3 bg-[#1b1b1b] border border-gray-700 rounded-lg focus:outline-none focus:border-[#ffa31a] transition-colors appearance-none"
+    <MainLayout>
+      <div className="min-h-[calc(100vh-80px)] bg-secondary text-white">
+        {/* Header */}
+        <header className="w-full border-b border-white/5 bg-surface-950/80 backdrop-blur-md">
+          <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <Link to="/">
+              <Logo size="sm" />
+            </Link>
+            <Link
+              to="/dashboard"
+              className="flex items-center gap-2 text-sm font-medium text-surface-400 hover:text-primary transition-colors"
             >
-              <option value="" disabled>{pageLoading ? "Carregando..." : "Selecione uma categoria"}</option>
-              {categories.map(c => (
-                <option key={c.id} value={c.id}>{c.name}</option>
-              ))}
-            </select>
+              <FiArrowLeft />
+              Back to Dashboard
+            </Link>
           </div>
+        </header>
 
-          <div className="mb-6">
-            <label className="block text-gray-300 font-semibold mb-2">Price ($)</label>
-            <input 
-              type="number" 
-              required 
-              step="0.01"
-              min="0.01"
-              max="999999.99"
-              value={price}
-              onChange={e => setPrice(e.target.value)}
-              className="w-full px-4 py-3 bg-[#1b1b1b] border border-gray-700 rounded-lg focus:outline-none focus:border-[#ffa31a] transition-colors"
-              placeholder="0.00"
-            />
-          </div>
+        <main className="flex-1 max-w-4xl w-full mx-auto p-6 md:p-10 mt-8">
+          <h1 className="text-3xl font-bold text-white mb-8">
+            Criar novo <span className="text-primary">anúncio</span>
+          </h1>
 
-          <div className="mb-6">
-            <label className="block text-gray-300 font-semibold mb-2">Description</label>
-            <textarea 
-              required 
-              maxLength={5000}
-              rows={5}
-              value={description}
-              onChange={e => setDescription(e.target.value)}
-              className="w-full px-4 py-3 bg-[#1b1b1b] border border-gray-700 rounded-lg focus:outline-none focus:border-[#ffa31a] transition-colors resize-none"
-              placeholder="Describe your product in detail..."
-            />
-            <p className="text-xs text-gray-500 mt-1">{description.length}/5000 characters</p>
-          </div>
+          {errorMsg && (
+            <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-4 rounded-xl mb-6">
+              {errorMsg}
+            </div>
+          )}
+          {successMsg && (
+            <div className="bg-green-500/10 border border-green-500/30 text-green-400 p-4 rounded-xl mb-6">
+              {successMsg}
+            </div>
+          )}
 
-          <div className="mb-8">
-            <label className="block text-gray-300 font-semibold mb-2">Images (Max 5, 5MB each)</label>
-            <div 
-              className="border-2 border-dashed border-gray-700 rounded-xl p-8 text-center cursor-pointer hover:border-[#ffa31a] transition-colors"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <p className="text-gray-400">Click to upload images</p>
-              <input 
-                type="file" 
-                multiple 
-                accept="image/jpeg, image/png, image/webp"
-                className="hidden" 
-                ref={fileInputRef}
-                onChange={handleImageChange}
+          <form
+            onSubmit={handleSubmit}
+            className="bg-white/5 backdrop-blur-xl p-8 rounded-3xl border border-white/10"
+          >
+            <div className="mb-6">
+              <label className="block text-surface-300 font-semibold mb-2">
+                Title
+              </label>
+              <input
+                type="text"
+                required
+                maxLength={100}
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder-surface-500"
+                placeholder="E.g. Vintage Leather Jacket"
+              />
+              <p className="text-xs text-surface-500 mt-1">
+                {title.length}/100 characters
+              </p>
+            </div>
+
+            <div className="mb-6">
+              <label className="block text-surface-300 font-semibold mb-2">
+                Category
+              </label>
+              <select
+                required
+                value={categoryId}
+                onChange={(e) => setCategoryId(e.target.value)}
+                disabled={pageLoading}
+                className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors appearance-none text-white cursor-pointer"
+              >
+                <option value="" disabled>
+                  {pageLoading ? 'Carregando...' : 'Selecione uma categoria'}
+                </option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="mb-6">
+              <label className="block text-surface-300 font-semibold mb-2">
+                Price ($)
+              </label>
+              <input
+                type="number"
+                required
+                step="0.01"
+                min="0.01"
+                max="999999.99"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+                className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder-surface-500"
+                placeholder="0.00"
               />
             </div>
-            
-            {previewUrls.length > 0 && (
-              <div className="flex gap-4 mt-4 overflow-x-auto pb-2">
-                {previewUrls.map((url, i) => (
-                  <div key={i} className="relative w-24 h-24 flex-shrink-0 group rounded-lg overflow-hidden border border-gray-700">
-                    <img src={url} alt={`Preview ${i}`} className="w-full h-full object-cover" />
-                    <button 
-                      type="button"
-                      onClick={() => removeImage(i)}
-                      className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-red-400 hover:text-red-300 font-bold"
-                    >
-                      Remove
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
 
-          <div className="flex gap-4">
-            <button 
-              type="button"
-              onClick={() => navigate('/dashboard')}
-              className="flex-1 py-4 bg-[#292929] text-[#808080] rounded-xl font-bold border border-[#808080]/30 hover:text-white hover:border-[#808080] hover:bg-[#1b1b1b] transition-colors"
-            >
-              Cancel
-            </button>
-            <button 
-              type="submit" 
-              disabled={submitting}
-              className={`flex-[2] py-4 rounded-xl font-bold text-lg transition-colors ${
-                submitting ? 'bg-gray-600 text-gray-400 cursor-not-allowed' : 'bg-[#ffa31a] text-black hover:bg-yellow-500 shadow-lg shadow-[#ffa31a]/20'
-              }`}
-            >
-              {submitting ? 'Saving Draft...' : 'Save Draft Listing'}
-            </button>
-          </div>
-        </form>
-      </main>
-      <footer className="w-full border-t border-[#808080]/10 mt-12 py-6 text-center text-[#808080] text-sm">
-        <p>&copy; {new Date().getFullYear()} ParentHub. All rights reserved.</p>
-      </footer>
-    </div>
+            <div className="mb-6">
+              <label className="block text-surface-300 font-semibold mb-2">
+                Description
+              </label>
+              <textarea
+                required
+                maxLength={5000}
+                rows={5}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors resize-none text-white placeholder-surface-500"
+                placeholder="Describe your product in detail..."
+              />
+              <p className="text-xs text-surface-500 mt-1">
+                {description.length}/5000 characters
+              </p>
+            </div>
+
+            <div className="mb-8">
+              <label className="block text-surface-300 font-semibold mb-2">
+                Images (Max 5, 5MB each)
+              </label>
+              <div
+                className="border-2 border-dashed border-white/10 rounded-2xl p-8 text-center cursor-pointer hover:border-primary/50 transition-colors group"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <FiUploadCloud className="text-4xl text-surface-500 mx-auto mb-2 group-hover:text-primary transition-colors" />
+                <p className="text-surface-400">Click to upload images</p>
+                <input
+                  type="file"
+                  multiple
+                  accept="image/jpeg, image/png, image/webp"
+                  className="hidden"
+                  ref={fileInputRef}
+                  onChange={handleImageChange}
+                />
+              </div>
+
+              {previewUrls.length > 0 && (
+                <div className="flex gap-4 mt-4 overflow-x-auto pb-2">
+                  {previewUrls.map((url, i) => (
+                    <div
+                      key={i}
+                      className="relative w-24 h-24 flex-shrink-0 group rounded-xl overflow-hidden border border-white/10"
+                    >
+                      <img
+                        src={url}
+                        alt={`Preview ${i}`}
+                        className="w-full h-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeImage(i)}
+                        className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                      >
+                        <FiX className="text-red-400 text-xl" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="flex gap-4">
+              <button
+                type="button"
+                onClick={() => navigate('/dashboard')}
+                className="btn-secondary flex-1 py-4 rounded-xl font-bold border-2"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={submitting}
+                className={`btn-primary flex-[2] py-4 rounded-xl font-bold text-lg ${
+                  submitting ? 'opacity-50 cursor-not-allowed' : ''
+                }`}
+              >
+                {submitting ? 'Saving Draft...' : 'Save Draft Listing'}
+              </button>
+            </div>
+          </form>
+        </main>
+      </div>
+    </MainLayout>
   );
 }
 
