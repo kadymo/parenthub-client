@@ -8,6 +8,7 @@ export interface ListingResponse {
   status: string;
   categoryId: string;
   categoryName: string;
+  sellerName: string;
   imageUrls: string[];
 }
 
@@ -17,46 +18,92 @@ export interface CategoryResponse {
   description: string;
 }
 
+export interface PaginatedResponse<T> {
+  content: T[];
+  totalPages: number;
+  totalElements: number;
+  number: number;
+  size: number;
+}
+
+export interface SearchListingsParams {
+  title?: string;
+  categoryId?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  page?: number;
+  size?: number;
+}
+
 class ListingService {
-  async createListing(formData: FormData, token: string): Promise<ListingResponse> {
+  async createListing(
+    formData: FormData,
+    token: string
+  ): Promise<ListingResponse> {
     return api.post<ListingResponse>('/listings', formData, {
       headers: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
   }
 
   async getSellerDrafts(token: string): Promise<ListingResponse[]> {
     return api.get<ListingResponse[]>('/listings/drafts', {
       headers: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
   }
 
   async getListingById(id: string, token?: string): Promise<ListingResponse> {
-    const config = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    const config = token
+      ? { headers: { Authorization: `Bearer ${token}` } }
+      : {};
     return api.get<ListingResponse>(`/listings/${id}`, config);
   }
 
   async getSellerListings(token: string): Promise<ListingResponse[]> {
     return api.get<ListingResponse[]>('/listings/me', {
       headers: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
   }
 
-  async updateListing(id: string, data: any, token: string): Promise<ListingResponse> {
+  async updateListing(
+    id: string,
+    data: Record<string, unknown>,
+    token: string
+  ): Promise<ListingResponse> {
     return api.put<ListingResponse>(`/listings/${id}`, data, {
       headers: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
   }
 
   async getCategories(): Promise<CategoryResponse[]> {
     return api.get<CategoryResponse[]>('/categories');
+  }
+
+  async searchListings(
+    params: SearchListingsParams
+  ): Promise<PaginatedResponse<ListingResponse>> {
+    const queryParams = new URLSearchParams();
+    if (params.title) queryParams.append('title', params.title);
+    if (params.categoryId) queryParams.append('categoryId', params.categoryId);
+    if (params.minPrice)
+      queryParams.append('minPrice', params.minPrice.toString());
+    if (params.maxPrice)
+      queryParams.append('maxPrice', params.maxPrice.toString());
+    if (params.page !== undefined)
+      queryParams.append('page', params.page.toString());
+    if (params.size !== undefined)
+      queryParams.append('size', params.size.toString());
+
+    return api.get<PaginatedResponse<ListingResponse>>(
+      `/listings/search?${queryParams.toString()}`
+    );
   }
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useTranslation, Trans } from 'react-i18next';
 import { useAuth } from '@/context/auth/auth.context';
 import { Logo } from '@/components/common/logo/logo.component';
@@ -24,6 +24,7 @@ export function DashboardView() {
   const { user, logout } = useAuth();
   const { getAccessTokenSilently } = useAuth0();
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const isSeller = user?.role === 'SELLER';
 
@@ -53,8 +54,18 @@ export function DashboardView() {
   }, [statusFilter, listings]);
 
   const menuItems = [
-    { icon: FiHome, label: t('dashboard.menu.home'), active: true },
-    { icon: FiSearch, label: t('dashboard.menu.explore'), active: false },
+    {
+      icon: FiHome,
+      label: t('dashboard.menu.home'),
+      active: true,
+      path: '/dashboard',
+    },
+    {
+      icon: FiSearch,
+      label: t('dashboard.menu.explore'),
+      active: false,
+      path: '/explore',
+    },
   ];
 
   const statusBadge = (status: string) => {
@@ -108,6 +119,7 @@ export function DashboardView() {
             {menuItems.map((item) => (
               <button
                 key={item.label}
+                onClick={() => navigate(item.path)}
                 className={cn(
                   'w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 group',
                   item.active
