@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: ausent_postgres
+    environment:
+      POSTGRES_DB: ausent_database
+      POSTGRES_USER: ausent_user
+      POSTGRES_PASSWORD: ausent123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ausent_user -d ausent_database" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    image: matheusvict/ausent_daddy_api
+    container_name: ausent_api
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ausent_database
+      SPRING_DATASOURCE_USERNAME: ausent_user
+      SPRING_DATASOURCE_PASSWORD: ausent123
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUDIENCE: "https://ausent-daddy.com"
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: "https://dev-46pllhcx5jfm6v52.us.auth0.com/"
+
+      CORS_ALLOWED_ORIGINS: "http://localhost:5173,http://localhost:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: on-failure
+  app:
+    build: .
+    container_name: ausent_app
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_AUTH0_DOMAIN: user_api
+      VITE_AUTH0_CLIENT_ID: id
+      VITE_AUTH0_CALLBACK_URL: http://localhost:5173
+      VITE_AUTH0_AUDIENCE: 123
+      VITE_API_URL: http://localhost:8080
+      VITE_FEATURE_MARKETPLACE_VIDEO: false
+      VITE_FEATURE_MARKETPLACE_IMAGE: false
+      VITE_FEATURE_MARKETPLACE_CREATE: false
+
+
+    depends_on:
+      - api
+    restart: on-failure
+
+volumes:
+  postgres_data:
