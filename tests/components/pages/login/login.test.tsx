@@ -5,6 +5,8 @@ import React from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { AuthContext } from '@/context/auth/auth.context';
 import LoginPage from '@pages/login/index';
+import { I18nextProvider } from 'react-i18next';
+import i18n from '@utils/i18n/i18n';
 
 type AuthContextValue = NonNullable<React.ContextType<typeof AuthContext>>;
 
@@ -25,6 +27,7 @@ function createAuthContextValue(
 describe('LoginPage', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    i18n.changeLanguage('pt');
   });
 
   it('should render the login card correctly', () => {
@@ -32,9 +35,11 @@ describe('LoginPage', () => {
 
     render(
       <MemoryRouter>
-        <AuthContext.Provider value={mockValue}>
-          <LoginPage />
-        </AuthContext.Provider>
+        <I18nextProvider i18n={i18n}>
+          <AuthContext.Provider value={mockValue}>
+            <LoginPage />
+          </AuthContext.Provider>
+        </I18nextProvider>
       </MemoryRouter>
     );
 
@@ -53,9 +58,11 @@ describe('LoginPage', () => {
 
     render(
       <MemoryRouter>
-        <AuthContext.Provider value={mockValue}>
-          <LoginPage />
-        </AuthContext.Provider>
+        <I18nextProvider i18n={i18n}>
+          <AuthContext.Provider value={mockValue}>
+            <LoginPage />
+          </AuthContext.Provider>
+        </I18nextProvider>
       </MemoryRouter>
     );
 
@@ -71,15 +78,18 @@ describe('LoginPage', () => {
 
     render(
       <MemoryRouter>
-        <AuthContext.Provider value={mockValue}>
-          <LoginPage />
-        </AuthContext.Provider>
+        <I18nextProvider i18n={i18n}>
+          <AuthContext.Provider value={mockValue}>
+            <LoginPage />
+          </AuthContext.Provider>
+        </I18nextProvider>
       </MemoryRouter>
     );
 
     expect(
       screen
-        .getByRole('button', { name: /Carregando/i })
+        .getByRole('button', { name: /Conectando/i })
+
         .hasAttribute('disabled')
     ).toBe(true);
   });
@@ -98,15 +108,20 @@ describe('LoginPage', () => {
 
     render(
       <MemoryRouter initialEntries={['/login']}>
-        <AuthContext.Provider value={mockValue}>
-          <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/" element={<div>Home Page</div>} />
-          </Routes>
-        </AuthContext.Provider>
+        <I18nextProvider i18n={i18n}>
+          <AuthContext.Provider value={mockValue}>
+            <Routes>
+              <Route path="/login" element={<LoginPage />} />
+              <Route
+                path="/marketplace"
+                element={<div>Marketplace Page</div>}
+              />
+            </Routes>
+          </AuthContext.Provider>
+        </I18nextProvider>
       </MemoryRouter>
     );
 
-    expect(screen.getByText('Home Page')).toBeDefined();
+    expect(screen.getByText('Marketplace Page')).toBeDefined();
   });
 });
