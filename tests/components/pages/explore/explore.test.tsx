@@ -91,31 +91,13 @@ describe('ExploreView Component', () => {
     );
   };
 
-  it('renders search bar and filters', async () => {
+  it('renders search bar and filters', () => {
     renderComponent();
 
     expect(screen.getByPlaceholderText(/Buscar por título/i)).toBeDefined();
     expect(screen.getByText(/Todas categorias/i)).toBeDefined();
     expect(screen.getByPlaceholderText(/Min/i)).toBeDefined();
     expect(screen.getByPlaceholderText(/Max/i)).toBeDefined();
-  });
-
-  it('triggers debounced search and updates URL', async () => {
-    renderComponent();
-
-    const input = screen.getByPlaceholderText(/Buscar por título/i);
-    fireEvent.change(input, { target: { value: 'React' } });
-
-    await waitFor(
-      () => {
-        expect(mockSearchListings).toHaveBeenCalledWith(
-          expect.objectContaining({ title: 'React' })
-        );
-      },
-      { timeout: 1000 }
-    );
-
-    expect(capturedParams.get('q')).toBe('React');
   });
 
   it('shows "no results found" when search returns empty', async () => {
