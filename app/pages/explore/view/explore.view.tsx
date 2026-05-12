@@ -20,13 +20,14 @@ import {
   FiUser,
   FiX,
 } from 'react-icons/fi';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { cn } from '@/utils/cn';
 
 export function ExploreView() {
   const { user, logout } = useAuth();
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [listings, setListings] = useState<ListingResponse[]>([]);
   const [categories, setCategories] = useState<CategoryResponse[]>([]);
@@ -35,7 +36,7 @@ export function ExploreView() {
   const [currentPage, setCurrentPage] = useState(0);
 
   // Filter states
-  const [searchTitle, setSearchTitle] = useState('');
+  const [searchTitle, setSearchTitle] = useState(searchParams.get('q') || '');
   const [selectedCategoryId, setSelectedCategoryId] = useState('');
   const [minPrice, setMinPrice] = useState<number | ''>('');
   const [maxPrice, setMaxPrice] = useState<number | ''>('');
@@ -74,9 +75,19 @@ export function ExploreView() {
   useEffect(() => {
     const delay = setTimeout(() => {
       fetchListings(0);
+      const currentQ = searchParams.get('q') || '';
+      if (searchTitle !== currentQ) {
+        if (searchTitle) {
+          setSearchParams({ q: searchTitle }, { replace: true });
+        } else {
+          const params = new URLSearchParams(searchParams);
+          params.delete('q');
+          setSearchParams(params, { replace: true });
+        }
+      }
     }, 400);
     return () => clearTimeout(delay);
-  }, [fetchListings]);
+  }, [fetchListings, searchTitle, setSearchParams, searchParams]);
 
   const menuItems = [
     {
