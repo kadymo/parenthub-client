@@ -133,6 +133,7 @@ describe('CreateListingPage', () => {
       status: 'DRAFT',
       categoryId: 'cat-1',
       categoryName: 'Category 1',
+      sellerName: 'Seller User',
       imageUrls: [],
     });
     renderPage();

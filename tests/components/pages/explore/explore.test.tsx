@@ -91,8 +91,12 @@ describe('ExploreView Component', () => {
     );
   };
 
-  it('renders search bar and filters', () => {
+  it('renders search bar and filters', async () => {
     renderComponent();
+
+    await waitFor(() => {
+      expect(mockGetCategories).toHaveBeenCalled();
+    });
 
     expect(screen.getByPlaceholderText(/Buscar por título/i)).toBeDefined();
     expect(screen.getByText(/Todas categorias/i)).toBeDefined();
