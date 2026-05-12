@@ -18,40 +18,49 @@ export interface CategoryResponse {
 }
 
 class ListingService {
-  async createListing(formData: FormData, token: string): Promise<ListingResponse> {
+  async createListing(
+    formData: FormData,
+    token: string
+  ): Promise<ListingResponse> {
     return api.post<ListingResponse>('/listings', formData, {
       headers: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
   }
 
   async getSellerDrafts(token: string): Promise<ListingResponse[]> {
     return api.get<ListingResponse[]>('/listings/drafts', {
       headers: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
   }
 
   async getListingById(id: string, token?: string): Promise<ListingResponse> {
-    const config = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    const config = token
+      ? { headers: { Authorization: `Bearer ${token}` } }
+      : {};
     return api.get<ListingResponse>(`/listings/${id}`, config);
   }
 
   async getSellerListings(token: string): Promise<ListingResponse[]> {
     return api.get<ListingResponse[]>('/listings/me', {
       headers: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
   }
 
-  async updateListing(id: string, data: any, token: string): Promise<ListingResponse> {
+  async updateListing(
+    id: string,
+    data: Record<string, unknown>,
+    token: string
+  ): Promise<ListingResponse> {
     return api.put<ListingResponse>(`/listings/${id}`, data, {
       headers: {
-        Authorization: `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
   }
 

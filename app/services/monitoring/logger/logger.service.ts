@@ -25,7 +25,10 @@ export interface Logger {
  * Only logs DEBUG and INFO in development.
  */
 class ConsoleLogger implements Logger {
-  private isDev = import.meta.env.DEV;
+  private isDev =
+    typeof import.meta !== 'undefined' &&
+    import.meta.env &&
+    import.meta.env.DEV;
 
   info(message: string, metadata?: LogMetadata): void {
     if (this.isDev) {

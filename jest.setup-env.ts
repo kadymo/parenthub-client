@@ -2,6 +2,11 @@ import { TextEncoder, TextDecoder } from 'util';
 
 Object.assign(globalThis, { TextEncoder, TextDecoder });
 
+if (typeof window !== 'undefined') {
+  window.URL.createObjectURL = () => 'mock-url';
+  window.URL.revokeObjectURL = () => {};
+}
+
 // @ts-expect-error: import.meta.env is from Vite
 import.meta.env = {
   DEV: true,
