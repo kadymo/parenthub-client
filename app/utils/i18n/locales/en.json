@@ -116,5 +116,31 @@
       "description": "Our mentors are ready to share real wisdom, from basic mechanics to life advice.",
       "cta": "Explore Skills"
     }
+  },
+  "marketplace": {
+    "title": "Presence Marketplace",
+    "subtitle": "Find the perfect parental figure for your needs.",
+    "search_placeholder": "What do you want to learn or solve today?",
+    "filter_all": "All",
+    "categories": {
+      "MENTORSHIP": "Mentorship",
+      "ACCOMPANIMENT": "Accompaniment",
+      "EMOTIONAL_SUPPORT": "Emotional Support",
+      "ADVICE": "Advice",
+      "PRACTICAL_SKILLS": "Practical Skills"
+    },
+    "listing": {
+      "price_per_hour": "${{price}}/h",
+      "online": "Online",
+      "in_person": "In person",
+      "hire": "Hire",
+      "view_details": "View Details",
+      "rating": "{{rating}} ({{count}} reviews)"
+    },
+    "seller": {
+      "become_seller": "Become a Mentor",
+      "create_listing": "Create Listing",
+      "my_listings": "My Services"
+    }
   }
 }

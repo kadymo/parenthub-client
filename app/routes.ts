@@ -7,4 +7,6 @@ export default [
   route('dashboard', 'pages/dashboard/index.tsx'),
   route('dashboard/create-listing', 'pages/dashboard/create-listing.tsx'),
   route('dashboard/edit-listing/:id', 'pages/dashboard/edit-listing.tsx'),
+  route('marketplace', 'pages/marketplace/index.tsx'),
+  route('marketplace/:id', 'pages/marketplace/details/index.tsx'),
 ] satisfies RouteConfig;

@@ -8,6 +8,7 @@ export interface ListingResponse {
   status: string;
   categoryId: string;
   categoryName: string;
+  sellerName: string;
   imageUrls: string[];
 }
 
