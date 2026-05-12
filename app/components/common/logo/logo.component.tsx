@@ -18,6 +18,8 @@ export function Logo({ className = '', size = 'md' }: LogoProps) {
 
   return (
     <div
+      role="img"
+      aria-label="ParentHub Logo"
       className={`flex items-center font-black tracking-tighter select-none ${sizeClasses[size]} ${className}`}
     >
       <span className="text-white">Parent</span>

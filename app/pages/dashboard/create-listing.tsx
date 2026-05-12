@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { useAuth0 } from '@auth0/auth0-react';
+import { useAuth } from '@/context/auth/auth.context';
 import { Link, useNavigate } from 'react-router';
 import { ProtectedRoute } from '../../components/common/protected-route/protected-route.component';
 import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
@@ -9,7 +9,7 @@ import type { CategoryResponse } from '../../services/listing/listing.service';
 import { FiArrowLeft, FiUploadCloud, FiX } from 'react-icons/fi';
 
 function CreateListingContent() {
-  const { getAccessTokenSilently } = useAuth0();
+  const { getToken } = useAuth();
   const navigate = useNavigate();
 
   const [categories, setCategories] = useState<CategoryResponse[]>([]);
@@ -93,7 +93,7 @@ function CreateListingContent() {
 
     setSubmitting(true);
     try {
-      const token = await getAccessTokenSilently();
+      const token = await getToken();
       const formData = new FormData();
       formData.append('title', title);
       formData.append('description', description);

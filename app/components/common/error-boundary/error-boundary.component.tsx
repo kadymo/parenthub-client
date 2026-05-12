@@ -34,7 +34,7 @@ export function ErrorBoundaryComponent({ error }: ErrorBoundaryProps) {
 
       <div className="relative z-10 w-full max-w-lg animate-fade-in">
         <div className="mb-12 flex justify-center">
-          <Logo width={200} height="auto" />
+          <Logo size="lg" />
         </div>
 
         <div className="mb-8 relative inline-block">

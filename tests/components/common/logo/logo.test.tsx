@@ -3,10 +3,14 @@ import { render, screen } from '@testing-library/react';
 import { Logo } from '@components/common/logo/logo.component';
 
 describe('Logo Component', () => {
-  it('should render the logo text', () => {
+  it('should render the logo text and accessible image role', () => {
     render(<Logo />);
+
     expect(screen.getByText('Parent')).toBeDefined();
     expect(screen.getByText('Hub')).toBeDefined();
+
+    const logoImage = screen.getByRole('img', { name: /ParentHub Logo/i });
+    expect(logoImage).toBeDefined();
   });
 
   it('should apply size classes correctly', () => {
