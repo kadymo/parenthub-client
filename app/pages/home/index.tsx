@@ -18,7 +18,7 @@ export default function HomePage() {
   const { isAuthenticated, isLoading } = useAuth();
 
   if (isAuthenticated && !isLoading) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/marketplace" replace />;
   }
 
   return <HomeView />;
