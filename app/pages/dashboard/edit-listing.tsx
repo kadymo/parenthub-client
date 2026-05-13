@@ -149,10 +149,14 @@ function EditListingContent() {
                 </p>
               </div>
               <div>
-                <label className="block text-surface-300 font-semibold mb-2">
+                <label
+                  htmlFor="status-select"
+                  className="block text-surface-300 font-semibold mb-2"
+                >
                   Status
                 </label>
                 <select
+                  id="status-select"
                   required
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
@@ -168,10 +172,14 @@ function EditListingContent() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
               <div>
-                <label className="block text-surface-300 font-semibold mb-2">
+                <label
+                  htmlFor="category-select"
+                  className="block text-surface-300 font-semibold mb-2"
+                >
                   Category
                 </label>
                 <select
+                  id="category-select"
                   required
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
@@ -185,10 +193,14 @@ function EditListingContent() {
                 </select>
               </div>
               <div>
-                <label className="block text-surface-300 font-semibold mb-2">
+                <label
+                  htmlFor="modality-select"
+                  className="block text-surface-300 font-semibold mb-2"
+                >
                   Modalidade
                 </label>
                 <select
+                  id="modality-select"
                   required
                   value={modality}
                   onChange={(e) =>

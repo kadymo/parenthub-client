@@ -75,7 +75,10 @@ describe('CreateListingPage', () => {
                 path="/dashboard/create-listing"
                 element={<CreateListingPage />}
               />
-              <Route path="/dashboard" element={<div>Dashboard Page</div>} />
+              <Route
+                path="/dashboard/listings"
+                element={<div>Dashboard Page</div>}
+              />
             </Routes>
           </AuthContext.Provider>
         </I18nextProvider>
@@ -96,13 +99,16 @@ describe('CreateListingPage', () => {
     expect(
       screen.getByPlaceholderText(/Describe your product in detail.../i)
     ).toBeDefined();
-    expect(screen.getByRole('combobox')).toBeDefined();
+    expect(screen.getByLabelText(/Category/i)).toBeDefined();
+    expect(screen.getByLabelText(/Modalidade/i)).toBeDefined();
   });
 
   it('should show error when title is missing and submitted', async () => {
     renderPage();
 
-    await waitFor(() => expect(screen.getByRole('combobox')).toBeDefined());
+    await waitFor(() =>
+      expect(screen.getByLabelText(/Category/i)).toBeDefined()
+    );
   });
 
   it('should show preview when image is uploaded', async () => {

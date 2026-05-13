@@ -160,10 +160,14 @@ function CreateListingContent() {
             </div>
 
             <div className="mb-6">
-              <label className="block text-surface-300 font-semibold mb-2">
+              <label
+                htmlFor="category-select"
+                className="block text-surface-300 font-semibold mb-2"
+              >
                 Category
               </label>
               <select
+                id="category-select"
                 required
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
@@ -199,10 +203,14 @@ function CreateListingContent() {
                 />
               </div>
               <div>
-                <label className="block text-surface-300 font-semibold mb-2">
+                <label
+                  htmlFor="modality-select"
+                  className="block text-surface-300 font-semibold mb-2"
+                >
                   Modalidade
                 </label>
                 <select
+                  id="modality-select"
                   required
                   value={modality}
                   onChange={(e) =>
