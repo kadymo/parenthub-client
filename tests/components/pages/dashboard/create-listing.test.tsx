@@ -1,5 +1,5 @@
 import { expect, it, describe, beforeEach, jest } from '@jest/globals';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
@@ -8,8 +8,7 @@ import CreateListingPage from '@pages/dashboard/create-listing';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '@utils/i18n/i18n';
 import listingService from '@/services/listing/listing.service';
-
-// No jest.mock for listingService here, will use spyOn below
+import '@testing-library/jest-dom';
 
 // Mock logger
 jest.mock('@/services/monitoring/logger/logger.service', () => ({
@@ -103,12 +102,89 @@ describe('CreateListingPage', () => {
     expect(screen.getByLabelText(/Modalidade/i)).toBeDefined();
   });
 
-  it('should show error when title is missing and submitted', async () => {
+  it('should show browser validation for missing title', async () => {
+    const user = userEvent.setup();
     renderPage();
 
     await waitFor(() =>
       expect(screen.getByLabelText(/Category/i)).toBeDefined()
     );
+
+    const submitButton = screen.getByRole('button', {
+      name: /Save Draft Listing/i,
+    });
+
+    await user.click(submitButton);
+    expect(mockCreateListing).not.toHaveBeenCalled();
+  });
+
+  it('should show error when price is zero', async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await waitFor(() =>
+      expect(screen.getByPlaceholderText(/0.00/i)).toBeDefined()
+    );
+
+    await user.type(
+      screen.getByPlaceholderText(/E.g. Vintage Leather Jacket/i),
+      'Valid Title'
+    );
+    await user.type(
+      screen.getByPlaceholderText(/Describe your product in detail.../i),
+      'Valid Description'
+    );
+    const priceInput = screen.getByPlaceholderText(/0.00/i);
+    await user.clear(priceInput);
+    await user.type(priceInput, '0');
+
+    const form = screen.getByTestId('create-listing-form');
+    fireEvent.submit(form);
+
+    expect(
+      await screen.findByText(/Price must be greater than zero/i)
+    ).toBeDefined();
+    expect(mockCreateListing).not.toHaveBeenCalled();
+  });
+
+  it('should show error when image exceeds 5MB', async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await waitFor(() =>
+      expect(screen.getByText(/Click to upload images/i)).toBeDefined()
+    );
+
+    const largeFile = new File(['a'.repeat(6 * 1024 * 1024)], 'large.png', {
+      type: 'image/png',
+    });
+    const input = screen.getByTestId('file-input');
+
+    await user.upload(input, largeFile);
+
+    expect(
+      await screen.findByText(/One or more images exceed 5MB limit/i)
+    ).toBeDefined();
+  });
+
+  it('should show error when more than 5 images are uploaded', async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await waitFor(() =>
+      expect(screen.getByText(/Click to upload images/i)).toBeDefined()
+    );
+
+    const files = Array.from(
+      { length: 6 },
+      (_, i) => new File(['hello'], `file${i}.png`, { type: 'image/png' })
+    );
+
+    const input = screen.getByTestId('file-input');
+
+    await user.upload(input, files);
+
+    expect(await screen.findByText(/Maximum 5 images allowed/i)).toBeDefined();
   });
 
   it('should show preview when image is uploaded', async () => {
@@ -120,9 +196,7 @@ describe('CreateListingPage', () => {
     );
 
     const file = new File(['hello'], 'hello.png', { type: 'image/png' });
-    const input = screen
-      .getByText(/Click to upload images/i)
-      .parentElement?.querySelector('input[type="file"]') as HTMLInputElement;
+    const input = screen.getByTestId('file-input');
 
     await user.upload(input, file);
 

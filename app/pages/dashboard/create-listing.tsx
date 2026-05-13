@@ -64,7 +64,9 @@ function CreateListingContent() {
 
       const urls = newImages.map((file) => URL.createObjectURL(file));
       setPreviewUrls(urls);
-      setErrorMsg('');
+      if (validFiles.length === selectedFiles.length) {
+        setErrorMsg('');
+      }
     }
   };
 
@@ -140,6 +142,7 @@ function CreateListingContent() {
           <form
             onSubmit={handleSubmit}
             className="bg-white/5 backdrop-blur-xl p-8 rounded-3xl border border-white/10"
+            data-testid="create-listing-form"
           >
             <div className="mb-6">
               <label className="block text-surface-300 font-semibold mb-2">
@@ -259,6 +262,7 @@ function CreateListingContent() {
                   className="hidden"
                   ref={fileInputRef}
                   onChange={handleImageChange}
+                  data-testid="file-input"
                 />
               </div>
 
