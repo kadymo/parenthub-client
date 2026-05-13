@@ -21,6 +21,7 @@ function CreateListingContent() {
   const [description, setDescription] = useState('');
   const [price, setPrice] = useState('');
   const [categoryId, setCategoryId] = useState('');
+  const [modality, setModality] = useState<'ONLINE' | 'IN_PERSON'>('ONLINE');
   const [images, setImages] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [pageLoading, setPageLoading] = useState(true);
@@ -99,6 +100,7 @@ function CreateListingContent() {
       formData.append('description', description);
       formData.append('price', price);
       formData.append('categoryId', categoryId);
+      formData.append('modality', modality);
 
       images.forEach((img) => formData.append('images', img));
 
@@ -195,21 +197,39 @@ function CreateListingContent() {
               </select>
             </div>
 
-            <div className="mb-6">
-              <label className="block text-surface-300 font-semibold mb-2">
-                Price ($)
-              </label>
-              <input
-                type="number"
-                required
-                step="0.01"
-                min="0.01"
-                max="999999.99"
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-                className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder-surface-500"
-                placeholder="0.00"
-              />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label className="block text-surface-300 font-semibold mb-2">
+                  Price ($)
+                </label>
+                <input
+                  type="number"
+                  required
+                  step="0.01"
+                  min="0.01"
+                  max="999999.99"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder-surface-500"
+                  placeholder="0.00"
+                />
+              </div>
+              <div>
+                <label className="block text-surface-300 font-semibold mb-2">
+                  Modalidade
+                </label>
+                <select
+                  required
+                  value={modality}
+                  onChange={(e) =>
+                    setModality(e.target.value as 'ONLINE' | 'IN_PERSON')
+                  }
+                  className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors appearance-none text-white cursor-pointer"
+                >
+                  <option value="ONLINE">Online</option>
+                  <option value="IN_PERSON">Presencial</option>
+                </select>
+              </div>
             </div>
 
             <div className="mb-6">

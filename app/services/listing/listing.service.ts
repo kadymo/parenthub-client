@@ -9,6 +9,8 @@ export interface ListingResponse {
   categoryId: string;
   categoryName: string;
   sellerName: string;
+  sellerPicture: string;
+  modality: 'ONLINE' | 'IN_PERSON';
   imageUrls: string[];
 }
 

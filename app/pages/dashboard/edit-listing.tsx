@@ -23,6 +23,7 @@ function EditListingContent() {
   const [description, setDescription] = useState('');
   const [price, setPrice] = useState('');
   const [categoryId, setCategoryId] = useState('');
+  const [modality, setModality] = useState<'ONLINE' | 'IN_PERSON'>('ONLINE');
   const [status, setStatus] = useState('');
 
   useEffect(() => {
@@ -40,6 +41,7 @@ function EditListingContent() {
         setDescription(listingData.description);
         setPrice(listingData.price.toString());
         setCategoryId(listingData.categoryId);
+        setModality(listingData.modality);
         setStatus(listingData.status);
       } catch (err) {
         console.error('Could not fetch data', err);
@@ -74,6 +76,7 @@ function EditListingContent() {
         description,
         price: parseFloat(price),
         categoryId,
+        modality,
         status,
       };
 
@@ -180,7 +183,7 @@ function EditListingContent() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
               <div>
                 <label className="block text-surface-300 font-semibold mb-2">
                   Category
@@ -196,6 +199,22 @@ function EditListingContent() {
                       {c.name}
                     </option>
                   ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-surface-300 font-semibold mb-2">
+                  Modalidade
+                </label>
+                <select
+                  required
+                  value={modality}
+                  onChange={(e) =>
+                    setModality(e.target.value as 'ONLINE' | 'IN_PERSON')
+                  }
+                  className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors appearance-none text-white cursor-pointer"
+                >
+                  <option value="ONLINE">Online</option>
+                  <option value="IN_PERSON">Presencial</option>
                 </select>
               </div>
               <div>
