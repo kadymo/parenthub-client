@@ -134,6 +134,8 @@ describe('CreateListingPage', () => {
       categoryId: 'cat-1',
       categoryName: 'Category 1',
       sellerName: 'Seller User',
+      sellerPicture: 'seller.png',
+      modality: 'ONLINE',
       imageUrls: [],
     });
     renderPage();
