@@ -18,4 +18,7 @@ import.meta.env = {
   VITE_AUTH0_CLIENT_ID: 'test-client-id',
   VITE_AUTH0_CALLBACK_URL: 'http://localhost:5173',
   VITE_AUTH0_AUDIENCE: 'https://test-api',
+  VITE_FEATURE_MARKETPLACE_VIDEO: 'true',
+  VITE_FEATURE_MARKETPLACE_IMAGE: 'true',
+  VITE_FEATURE_MARKETPLACE_CREATE: 'true',
 };
