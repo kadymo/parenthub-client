@@ -52,7 +52,7 @@ export function HomeView() {
   const testimonials = getTestimonials();
 
   return (
-    <MainLayout>
+    <MainLayout showHeader={false}>
       {/* Hero Section */}
       <section className="relative min-h-[90vh] md:min-h-screen flex flex-col overflow-hidden bg-surface-950">
         <div className="absolute inset-0 pointer-events-none">

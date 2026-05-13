@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { Logo } from '@/components/common/logo/logo.component';
 import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
 import {
-  FiArrowLeft,
   FiClock,
   FiMapPin,
   FiMonitor,
@@ -15,6 +14,7 @@ import {
   FiAward,
   FiEye,
   FiLoader,
+  FiArrowLeft,
 } from 'react-icons/fi';
 import listingService, {
   type ListingResponse,
@@ -105,22 +105,15 @@ export function ListingDetailsView() {
   return (
     <MainLayout showFooter={false} key={id}>
       <div className="flex flex-col min-h-screen bg-secondary selection:bg-primary selection:text-white">
-        {/* Simple Header */}
-        <header className="sticky top-0 z-50 w-full bg-secondary/80 backdrop-blur-xl border-b border-white/5">
-          <div className="max-w-[1400px] mx-auto px-6 h-20 flex items-center justify-between">
-            <button
-              onClick={() => navigate('/marketplace')}
-              className="flex items-center gap-2 text-surface-400 hover:text-white transition-colors group font-bold"
-            >
-              <FiArrowLeft className="text-xl group-hover:-translate-x-1 transition-transform" />
-              Voltar ao Mercado
-            </button>
-            <Logo size="sm" />
-            <div className="w-20" /> {/* Spacer */}
-          </div>
-        </header>
-
         <main className="flex-grow max-w-[1400px] mx-auto w-full px-6 py-10 lg:py-16">
+          <button
+            onClick={() => navigate('/marketplace')}
+            className="flex items-center gap-2 text-surface-400 hover:text-white transition-colors group font-bold mb-8"
+          >
+            <FiArrowLeft className="text-xl group-hover:-translate-x-1 transition-transform" />
+            Voltar ao Mercado
+          </button>
+
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
             {/* Left Content: Service Info */}
             <div className="lg:col-span-2 space-y-12">

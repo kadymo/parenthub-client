@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { ProtectedRoute } from '../../components/common/protected-route/protected-route.component';
 import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
-import { Logo } from '@/components/common/logo/logo.component';
+
 import listingService from '../../services/listing/listing.service';
 import type { CategoryResponse } from '../../services/listing/listing.service';
-import { FiArrowLeft } from 'react-icons/fi';
 
 function EditListingContent() {
   const { getAccessTokenSilently } = useAuth0();
@@ -82,7 +81,7 @@ function EditListingContent() {
 
       await listingService.updateListing(id, updateData, token);
       setSuccessMsg('Listing updated successfully! Redirecting...');
-      setTimeout(() => navigate('/dashboard'), 2000);
+      setTimeout(() => navigate('/dashboard/listings'), 2000);
     } catch (err: unknown) {
       const message =
         err instanceof Error ? err.message : 'Failed to update listing.';
@@ -107,22 +106,6 @@ function EditListingContent() {
   return (
     <MainLayout>
       <div className="min-h-[calc(100vh-80px)] bg-secondary text-white">
-        {/* Header */}
-        <header className="w-full border-b border-white/5 bg-surface-950/80 backdrop-blur-md">
-          <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-            <Link to="/">
-              <Logo size="sm" />
-            </Link>
-            <Link
-              to="/dashboard"
-              className="flex items-center gap-2 text-sm font-medium text-surface-400 hover:text-primary transition-colors"
-            >
-              <FiArrowLeft />
-              Back to Dashboard
-            </Link>
-          </div>
-        </header>
-
         <main className="flex-1 max-w-4xl w-full mx-auto p-6 md:p-10 mt-8">
           <div className="flex items-center gap-4 mb-8">
             <h1 className="text-3xl font-bold text-white">
@@ -254,7 +237,7 @@ function EditListingContent() {
             <div className="flex gap-4">
               <button
                 type="button"
-                onClick={() => navigate('/dashboard')}
+                onClick={() => navigate('/dashboard/listings')}
                 className="btn-secondary flex-1 py-4 rounded-xl font-bold border-2"
               >
                 Cancel
