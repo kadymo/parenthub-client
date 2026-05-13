@@ -23,10 +23,12 @@ export class FetchHttpClient implements HttpClient {
       finalUrl = `${url}?${searchParams.toString()}`;
     }
 
-    const headers = new Headers({
-      'Content-Type': 'application/json',
-      ...customConfig.headers,
-    });
+    const isFormData = data instanceof FormData;
+    const headers = new Headers(customConfig.headers);
+
+    if (!isFormData && !headers.has('Content-Type')) {
+      headers.set('Content-Type', 'application/json');
+    }
 
     const init: RequestInit = {
       ...customConfig,
@@ -34,7 +36,7 @@ export class FetchHttpClient implements HttpClient {
     };
 
     if (data) {
-      init.body = JSON.stringify(data);
+      init.body = isFormData ? (data as unknown as BodyInit) : JSON.stringify(data);
     }
 
     const startTime = performance.now();

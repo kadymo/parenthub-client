@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { FiStar, FiMapPin, FiMonitor } from 'react-icons/fi';
-import type { ServiceListing } from '../types/marketplace.types';
+import { FiMapPin, FiMonitor } from 'react-icons/fi';
+import type { ListingResponse } from '@/services/listing/listing.service';
 
 import { Link } from 'react-router';
 
 interface ServiceCardProps {
-  listing: ServiceListing;
+  listing: ListingResponse;
 }
 
 export function ServiceCard({ listing }: ServiceCardProps) {
@@ -18,10 +18,18 @@ export function ServiceCard({ listing }: ServiceCardProps) {
     >
       {/* Header Image/Pattern */}
       <div className="h-32 bg-surface-900 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--color-primary)_0%,_transparent_70%)] opacity-20" />
+        {listing.imageUrls && listing.imageUrls.length > 0 ? (
+          <img
+            src={listing.imageUrls[0]}
+            alt={listing.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-40"
+          />
+        ) : (
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--color-primary)_0%,_transparent_70%)] opacity-20" />
+        )}
         <div className="absolute top-4 right-4 z-10">
           <span className="px-3 py-1 bg-surface-950/80 backdrop-blur-md rounded-full text-xs font-bold text-primary border border-primary/20">
-            {t(`marketplace.categories.${listing.category}`)}
+            {listing.categoryName}
           </span>
         </div>
       </div>
@@ -39,7 +47,7 @@ export function ServiceCard({ listing }: ServiceCardProps) {
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary font-bold text-xl">
-                {listing.sellerName.charAt(0)}
+                {(listing.sellerName || '?').charAt(0)}
               </div>
             )}
           </div>
@@ -48,9 +56,7 @@ export function ServiceCard({ listing }: ServiceCardProps) {
               {listing.sellerName}
             </h4>
             <div className="flex items-center gap-1 text-xs text-warning">
-              <FiStar className="fill-current" />
-              <span className="font-medium">{listing.rating}</span>
-              <span className="text-surface-500">({listing.reviewsCount})</span>
+              <span className="font-medium text-surface-500">Novo Mentor</span>
             </div>
           </div>
         </div>
@@ -66,7 +72,7 @@ export function ServiceCard({ listing }: ServiceCardProps) {
         {/* Footer info */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-4 text-surface-500 text-xs">
-            {listing.isOnline ? (
+            {listing.modality === 'ONLINE' ? (
               <div className="flex items-center gap-1">
                 <FiMonitor />
                 <span>{t('marketplace.listing.online')}</span>
@@ -74,15 +80,13 @@ export function ServiceCard({ listing }: ServiceCardProps) {
             ) : (
               <div className="flex items-center gap-1">
                 <FiMapPin />
-                <span>{listing.location}</span>
+                <span>Presencial</span>
               </div>
             )}
           </div>
           <div className="text-right">
             <p className="text-primary font-black text-lg leading-none">
-              {t('marketplace.listing.price_per_hour', {
-                price: listing.pricePerHour,
-              })}
+              R$ {listing.price.toFixed(2)}
             </p>
           </div>
         </div>

@@ -6,8 +6,12 @@ RUN npm ci
 FROM node:22-alpine AS production-dependencies-env
 COPY ./package.json package-lock.json /app/
 WORKDIR /app
+<<<<<<< HEAD
+RUN npm ci --omit=dev --ignore-scripts
+=======
 # use ci for deterministic install, production only
 RUN npm ci --only=production
+>>>>>>> 3abbf93abe1c82ef6b4be3d404a4e7702bed0874
 
 FROM node:22-alpine AS build-env
 COPY . /app/

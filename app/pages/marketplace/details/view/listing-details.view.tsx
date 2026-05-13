@@ -1,12 +1,9 @@
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { useEffect } from 'react';
 import { Logo } from '@/components/common/logo/logo.component';
 import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
-import { FEATURE_FLAGS } from '@/utils/feature-flags';
 import {
-  FiArrowLeft,
-  FiStar,
   FiClock,
   FiMapPin,
   FiMonitor,
@@ -16,9 +13,12 @@ import {
   FiZap,
   FiAward,
   FiEye,
-  FiPlay,
+  FiLoader,
+  FiArrowLeft,
 } from 'react-icons/fi';
-import { mockListings } from '@/features/marketplace/mocks/marketplace.mock';
+import listingService, {
+  type ListingResponse,
+} from '@/services/listing/listing.service';
 import { ServiceCard } from '@/features/marketplace/components/service-card.component';
 
 export function ListingDetailsView() {
@@ -26,12 +26,38 @@ export function ListingDetailsView() {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const listing = mockListings.find((l) => l.id === id) || mockListings[0];
-  const relatedListings = mockListings
-    .filter((l) => l.id !== listing.id)
-    .slice(0, 3);
+  const [listing, setListing] = useState<ListingResponse | null>(null);
+  const [relatedListings, setRelatedListings] = useState<ListingResponse[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!id) return;
+
+    const fetchData = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await listingService.getListingById(id);
+        setListing(data);
+
+        // Fetch related listings (same category)
+        const related = await listingService.searchListings({
+          categoryId: data.categoryId,
+          size: 4,
+        });
+        setRelatedListings(
+          related.content.filter((l) => l.id !== id).slice(0, 3)
+        );
+      } catch (err) {
+        console.error('Failed to fetch listing details', err);
+        setError('Não foi possível carregar os detalhes do serviço.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
     window.scrollTo(0, 0);
   }, [id]);
 
@@ -41,62 +67,98 @@ export function ListingDetailsView() {
     );
   };
 
+  if (loading) {
+    return (
+      <MainLayout showFooter={false}>
+        <div className="min-h-screen bg-secondary flex flex-col items-center justify-center text-white">
+          <FiLoader className="text-4xl text-primary animate-spin mb-4" />
+          <p className="text-surface-400 font-bold tracking-widest uppercase text-xs">
+            Carregando Mentoria...
+          </p>
+        </div>
+      </MainLayout>
+    );
+  }
+
+  if (error || !listing) {
+    return (
+      <MainLayout showFooter={false}>
+        <div className="min-h-screen bg-secondary flex flex-col items-center justify-center text-white p-6 text-center">
+          <div className="w-20 h-20 rounded-3xl bg-error/10 flex items-center justify-center text-error mb-6 border border-error/20">
+            <FiShield className="text-3xl" />
+          </div>
+          <h2 className="text-2xl font-bold mb-2">Ops! Ocorreu um erro</h2>
+          <p className="text-surface-400 mb-8 max-w-md">
+            {error || 'Não encontramos as informações desta mentoria.'}
+          </p>
+          <button
+            onClick={() => navigate('/marketplace')}
+            className="btn-primary px-8 py-3 rounded-xl font-bold"
+          >
+            Voltar ao Mercado
+          </button>
+        </div>
+      </MainLayout>
+    );
+  }
+
   return (
     <MainLayout showFooter={false} key={id}>
       <div className="flex flex-col min-h-screen bg-secondary selection:bg-primary selection:text-white">
-        {/* Simple Header */}
-        <header className="sticky top-0 z-50 w-full bg-secondary/80 backdrop-blur-xl border-b border-white/5">
-          <div className="max-w-[1400px] mx-auto px-6 h-20 flex items-center justify-between">
-            <button
-              onClick={() => navigate('/marketplace')}
-              className="flex items-center gap-2 text-surface-400 hover:text-white transition-colors group font-bold"
-            >
-              <FiArrowLeft className="text-xl group-hover:-translate-x-1 transition-transform" />
-              Voltar ao Mercado
-            </button>
-            <Logo size="sm" />
-            <div className="w-20" /> {/* Spacer */}
-          </div>
-        </header>
-
         <main className="flex-grow max-w-[1400px] mx-auto w-full px-6 py-10 lg:py-16">
+          <button
+            onClick={() => navigate('/marketplace')}
+            className="flex items-center gap-2 text-surface-400 hover:text-white transition-colors group font-bold mb-8"
+          >
+            <FiArrowLeft className="text-xl group-hover:-translate-x-1 transition-transform" />
+            Voltar ao Mercado
+          </button>
+
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
             {/* Left Content: Service Info */}
             <div className="lg:col-span-2 space-y-12">
               {/* Media Gallery / Hero Image */}
-              {(FEATURE_FLAGS.MARKETPLACE_VIDEO ||
-                FEATURE_FLAGS.MARKETPLACE_IMAGE) && (
-                <section className="relative rounded-[40px] overflow-hidden bg-surface-950 aspect-video group border border-white/5 animate-fade-in shadow-2xl">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--color-primary)_0%,_transparent_70%)] opacity-10" />
+              <section className="relative rounded-[40px] overflow-hidden bg-surface-950 aspect-video group border border-white/5 animate-fade-in shadow-2xl">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--color-primary)_0%,_transparent_70%)] opacity-10" />
 
-                  {FEATURE_FLAGS.MARKETPLACE_VIDEO && (
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 rounded-full bg-primary/20 backdrop-blur-md flex items-center justify-center text-primary border border-primary/30 group-hover:scale-110 transition-transform cursor-pointer">
-                        <FiPlay className="text-3xl fill-current" />
-                      </div>
-                    </div>
-                  )}
+                {listing.imageUrls && listing.imageUrls.length > 0 ? (
+                  <img
+                    src={listing.imageUrls[0]}
+                    alt={listing.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <Logo size="lg" />
+                  </div>
+                )}
 
-                  {FEATURE_FLAGS.MARKETPLACE_IMAGE && (
-                    <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
-                      <div className="flex gap-2">
-                        <div className="w-16 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20" />
-                        <div className="w-16 h-12 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 opacity-50" />
-                        <div className="w-16 h-12 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 opacity-50" />
+                <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="flex gap-2">
+                    {listing.imageUrls.slice(0, 3).map((url, i) => (
+                      <div
+                        key={i}
+                        className="w-16 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 overflow-hidden"
+                      >
+                        <img
+                          src={url}
+                          alt=""
+                          className="w-full h-full object-cover"
+                        />
                       </div>
-                      <div className="flex items-center gap-2 px-4 py-2 bg-black/60 backdrop-blur-md rounded-full border border-white/10 text-white text-xs font-bold">
-                        <FiEye className="text-primary" />
-                        12 pessoas vendo agora
-                      </div>
-                    </div>
-                  )}
-                </section>
-              )}
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-2 px-4 py-2 bg-black/60 backdrop-blur-md rounded-full border border-white/10 text-white text-xs font-bold">
+                    <FiEye className="text-primary" />
+                    Realmente incrível
+                  </div>
+                </div>
+              </section>
 
               <section className="animate-slide-up">
                 <div className="flex flex-wrap items-center gap-3 mb-6">
                   <div className="px-3 py-1 bg-primary/10 rounded-full text-xs font-bold text-primary border border-primary/20 uppercase tracking-widest">
-                    {t(`marketplace.categories.${listing.category}`)}
+                    {listing.categoryName}
                   </div>
                   <div className="px-3 py-1 bg-tertiary/10 rounded-full text-xs font-bold text-tertiary border border-tertiary/20 uppercase tracking-widest flex items-center gap-1">
                     <FiAward /> Super Mentor
@@ -112,33 +174,18 @@ export function ListingDetailsView() {
 
                 <div className="flex flex-wrap items-center gap-8 text-surface-400 mb-10 border-y border-white/5 py-6">
                   <div className="flex items-center gap-2">
-                    <FiStar className="text-warning fill-current" />
-                    <span className="text-white font-bold">
-                      {listing.rating}
-                    </span>
-                    <span>
-                      (
-                      {
-                        t('marketplace.listing.rating', {
-                          rating: '',
-                          count: listing.reviewsCount,
-                        }).split('(')[1]
-                      }
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
                     <FiClock />
                     <span>60 min</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    {listing.isOnline ? (
+                    {listing.modality === 'ONLINE' ? (
                       <>
                         <FiMonitor />{' '}
                         <span>{t('marketplace.listing.online')}</span>
                       </>
                     ) : (
                       <>
-                        <FiMapPin /> <span>{listing.location}</span>
+                        <FiMapPin /> <span>Presencial</span>
                       </>
                     )}
                   </div>
@@ -161,21 +208,23 @@ export function ListingDetailsView() {
               </section>
 
               {/* Related Services */}
-              <section className="animate-slide-up [animation-delay:600ms]">
-                <h3 className="text-2xl font-bold text-white mb-8 flex items-center gap-3">
-                  Outros Mentores para você
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {relatedListings.map((l) => (
-                    <div
-                      key={l.id}
-                      className="scale-90 origin-top-left -ml-4 -mr-4 first:ml-0 last:mr-0"
-                    >
-                      <ServiceCard listing={l} />
-                    </div>
-                  ))}
-                </div>
-              </section>
+              {relatedListings.length > 0 && (
+                <section className="animate-slide-up [animation-delay:600ms]">
+                  <h3 className="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                    Outros Mentores para você
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {relatedListings.map((l) => (
+                      <div
+                        key={l.id}
+                        className="scale-90 origin-top-left -ml-4 -mr-4 first:ml-0 last:mr-0"
+                      >
+                        <ServiceCard listing={l} />
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
 
             {/* Right Side: Booking Card & Seller Profile */}
@@ -192,9 +241,7 @@ export function ListingDetailsView() {
                       </span>
                       <div className="text-right">
                         <p className="text-4xl font-black text-white">
-                          {t('marketplace.listing.price_per_hour', {
-                            price: listing.pricePerHour,
-                          })}
+                          R${listing.price.toFixed(2)}
                         </p>
                       </div>
                     </div>
@@ -269,49 +316,20 @@ export function ListingDetailsView() {
                         {listing.sellerName}
                       </h4>
                       <p className="text-[10px] font-black text-surface-600 uppercase tracking-tighter">
-                        Mentor há 2 anos
+                        Mentor ParentHub
                       </p>
                     </div>
                   </div>
 
                   <p className="text-surface-500 text-sm mb-6 leading-relaxed">
                     Especialista em transmitir conhecimentos práticos e suporte
-                    emocional.
+                    emocional através do ParentHub.
                   </p>
 
                   <button className="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-bold text-white transition-all flex items-center justify-center gap-2 border border-white/5">
                     <FiMessageCircle /> Falar com{' '}
                     {listing.sellerName.split(' ')[0]}
                   </button>
-                </div>
-
-                {/* Reviews Summary */}
-                <div className="bg-surface-950 border border-white/5 rounded-[40px] p-8">
-                  <div className="flex items-center justify-between mb-6">
-                    <h4 className="font-bold text-white">Avaliações</h4>
-                    <div className="flex items-center gap-1 text-warning">
-                      <FiStar className="fill-current" />
-                      <span className="font-black">{listing.rating}</span>
-                    </div>
-                  </div>
-                  <div className="space-y-4">
-                    {[5, 4, 3, 2, 1].map((star) => (
-                      <div key={star} className="flex items-center gap-3">
-                        <span className="text-[10px] font-bold text-surface-600 w-4">
-                          {star}
-                        </span>
-                        <div className="flex-grow h-1.5 bg-surface-900 rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-primary rounded-full"
-                            style={{
-                              width:
-                                star === 5 ? '85%' : star === 4 ? '12%' : '1%',
-                            }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
                 </div>
               </div>
             </div>

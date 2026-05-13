@@ -23,6 +23,7 @@ interface AuthContextType {
   isLoading: boolean;
   login: () => Promise<void>;
   logout: () => void;
+  getToken: () => Promise<string>;
   error: string | null;
 }
 
@@ -60,15 +61,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
     syncUser();
-  }, [auth0.isAuthenticated, auth0.user, auth0.getAccessTokenSilently]);
+  }, [auth0]);
 
   const value = {
     user,
     isAuthenticated: auth0.isAuthenticated && !!user,
-    isLoading: auth0.isLoading || isSyncing,
+    isLoading:
+      auth0.isLoading ||
+      isSyncing ||
+      (auth0.isAuthenticated && !user && !error),
     login: async () => await auth0.loginWithRedirect(),
     logout: () =>
       auth0.logout({ logoutParams: { returnTo: window.location.origin } }),
+    getToken: async () => await auth0.getAccessTokenSilently(),
     error: error || (auth0.error ? auth0.error.message : null),
   };
 
