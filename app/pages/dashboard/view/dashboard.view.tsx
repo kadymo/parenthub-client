@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { useTranslation, Trans } from 'react-i18next';
 import { useAuth } from '@/context/auth/auth.context';
 import { Logo } from '@/components/common/logo/logo.component';
@@ -12,7 +12,6 @@ import {
   FiSettings,
   FiLogOut,
   FiHome,
-  FiSearch,
   FiPlusCircle,
   FiPackage,
   FiFilter,
@@ -24,13 +23,13 @@ export function DashboardView() {
   const { user, logout } = useAuth();
   const { getAccessTokenSilently } = useAuth0();
   const { t } = useTranslation();
-  const navigate = useNavigate();
 
   const isSeller = user?.role === 'SELLER';
 
   const [listings, setListings] = useState<ListingResponse[]>([]);
   const [loading, setLoading] = useState(isSeller);
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [activeTab, setActiveTab] = useState<'HOME' | 'LISTINGS'>('HOME');
 
   useEffect(() => {
     if (!isSeller) return;
@@ -53,20 +52,27 @@ export function DashboardView() {
     return listings.filter((l) => l.status === statusFilter);
   }, [statusFilter, listings]);
 
-  const menuItems = [
-    {
-      icon: FiHome,
-      label: t('dashboard.menu.home'),
-      active: true,
-      path: '/dashboard',
-    },
-    {
-      icon: FiSearch,
-      label: t('dashboard.menu.explore'),
-      active: false,
-      path: '/explore',
-    },
-  ];
+  const menuItems = useMemo(() => {
+    const items = [
+      {
+        id: 'HOME',
+        icon: FiHome,
+        label: t('dashboard.menu.home'),
+        active: activeTab === 'HOME',
+      },
+    ];
+
+    if (isSeller) {
+      items.push({
+        id: 'LISTINGS',
+        icon: FiPackage,
+        label: t('dashboard.listings.title', { defaultValue: 'Seus anúncios' }),
+        active: activeTab === 'LISTINGS',
+      });
+    }
+
+    return items;
+  }, [isSeller, activeTab, t]);
 
   const statusBadge = (status: string) => {
     switch (status) {
@@ -118,8 +124,8 @@ export function DashboardView() {
           <nav className="flex-grow space-y-2">
             {menuItems.map((item) => (
               <button
-                key={item.label}
-                onClick={() => navigate(item.path)}
+                key={item.id}
+                onClick={() => setActiveTab(item.id as 'HOME' | 'LISTINGS')}
                 className={cn(
                   'w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 group',
                   item.active
@@ -155,62 +161,62 @@ export function DashboardView() {
 
         {/* Main Content */}
         <main className="flex-grow p-6 md:p-10 lg:p-12 overflow-y-auto">
-          {/* Header */}
-          <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 animate-fade-in">
-            <div>
-              <h1 className="text-4xl font-bold text-white mb-2">
-                <Trans
-                  i18nKey="dashboard.welcome_user"
-                  values={{ name: user?.name?.split(' ')[0] || 'User' }}
-                  components={{ 1: <span className="text-primary" /> }}
-                />
-              </h1>
-              <p className="text-surface-400 text-lg">
-                {t('dashboard.subtitle')}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              {isSeller && (
-                <Link
-                  to="/dashboard/create-listing"
-                  className="btn-primary px-6 py-3 rounded-xl font-bold text-base flex items-center gap-2"
-                >
-                  <FiPlusCircle className="text-lg" />
-                  {t('dashboard.cta.create_listing', {
-                    defaultValue: 'Criar anúncio',
-                  })}
-                </Link>
-              )}
-
-              <div className="flex items-center gap-4 bg-white/5 p-2 pr-6 rounded-full border border-white/10">
-                <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/20 bg-surface-800 flex items-center justify-center shrink-0 relative">
-                  {user?.picture ? (
-                    <img
-                      src={user.picture}
-                      alt={user.name}
-                      className="w-full h-full object-cover relative z-10"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).classList.add('hidden');
-                      }}
-                    />
-                  ) : null}
-                  <FiUser className="text-xl text-surface-400 absolute" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-white leading-none truncate">
-                    {user?.name}
-                  </p>
-                  <p className="text-xs text-surface-500 truncate capitalize">
-                    {user?.role?.toLowerCase() || 'Seller'}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </header>
-
-          {isSeller ? (
+          {activeTab === 'LISTINGS' && isSeller ? (
             <>
+              {/* Header */}
+              <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 animate-fade-in">
+                <div>
+                  <h1 className="text-4xl font-bold text-white mb-2">
+                    <Trans
+                      i18nKey="dashboard.welcome_user"
+                      values={{ name: user?.name?.split(' ')[0] || 'User' }}
+                      components={{ 1: <span className="text-primary" /> }}
+                    />
+                  </h1>
+                  <p className="text-surface-400 text-lg">
+                    {t('dashboard.subtitle')}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <Link
+                    to="/dashboard/create-listing"
+                    className="btn-primary px-6 py-3 rounded-xl font-bold text-base flex items-center gap-2"
+                  >
+                    <FiPlusCircle className="text-lg" />
+                    {t('dashboard.cta.create_listing', {
+                      defaultValue: 'Criar anúncio',
+                    })}
+                  </Link>
+
+                  <div className="flex items-center gap-4 bg-white/5 p-2 pr-6 rounded-full border border-white/10">
+                    <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/20 bg-surface-800 flex items-center justify-center shrink-0 relative">
+                      {user?.picture ? (
+                        <img
+                          src={user.picture}
+                          alt={user.name}
+                          className="w-full h-full object-cover relative z-10"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).classList.add(
+                              'hidden'
+                            );
+                          }}
+                        />
+                      ) : null}
+                      <FiUser className="text-xl text-surface-400 absolute" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-white leading-none truncate">
+                        {user?.name}
+                      </p>
+                      <p className="text-xs text-surface-500 truncate capitalize">
+                        {user?.role?.toLowerCase() || 'Seller'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </header>
+
               {/* Quick Stats */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 animate-slide-up [animation-delay:200ms]">
                 {stats.map((stat) => (
@@ -357,10 +363,9 @@ export function DashboardView() {
               )}
             </>
           ) : (
-            /* Non-seller */
-            <div className="flex flex-col items-center justify-center py-32 animate-fade-in">
+            <div className="flex flex-col items-center justify-center h-full min-h-[400px] animate-fade-in">
               <Logo size="lg" />
-              <p className="text-surface-400 text-lg mt-6">
+              <p className="text-surface-400 text-lg mt-8 font-medium">
                 {t('dashboard.buyer_welcome', {
                   defaultValue: 'Bem-vindo ao ParentHub!',
                 })}

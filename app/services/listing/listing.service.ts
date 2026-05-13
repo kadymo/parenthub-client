@@ -87,7 +87,8 @@ class ListingService {
   }
 
   async searchListings(
-    params: SearchListingsParams
+    params: SearchListingsParams,
+    token?: string
   ): Promise<PaginatedResponse<ListingResponse>> {
     const queryParams = new URLSearchParams();
     if (params.title) queryParams.append('title', params.title);
@@ -101,8 +102,13 @@ class ListingService {
     if (params.size !== undefined)
       queryParams.append('size', params.size.toString());
 
+    const config = token
+      ? { headers: { Authorization: `Bearer ${token}` } }
+      : {};
+
     return api.get<PaginatedResponse<ListingResponse>>(
-      `/listings/search?${queryParams.toString()}`
+      `/listings/search?${queryParams.toString()}`,
+      config
     );
   }
 }
