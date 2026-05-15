@@ -1,12 +1,5 @@
 import { api } from '@/services/api/api.service';
-
-export interface User {
-  id: string;
-  email: string;
-  name: string;
-  picture: string;
-  role: string;
-}
+import { type User } from '../../models/user.model';
 
 export class AuthService {
   static async syncUser(token: string): Promise<User> {
