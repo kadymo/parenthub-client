@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { AuthContext } from '@/context/auth/auth.context';
+import { UserRole } from '@/types/user-role.enum';
 import CreateListingPage from '@pages/dashboard/create-listing';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '@utils/i18n/i18n';
@@ -42,8 +43,8 @@ function createAuthContextValue(
       id: '1',
       name: 'Seller User',
       email: 'seller@test.com',
-      picture: 'pic',
-      role: 'SELLER',
+      picture: 'pic.png',
+      role: UserRole.SELLER,
     },
     login: jest.fn(async () => {}),
     logout: jest.fn(),

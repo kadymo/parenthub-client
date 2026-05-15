@@ -9,6 +9,7 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from '@utils/i18n/i18n';
 import listingService from '@/services/listing/listing.service';
 import type { ListingResponse } from '@/services/listing/listing.service';
+import { UserRole } from '@/types/user-role.enum';
 import '@testing-library/jest-dom';
 
 jest.mock('@auth0/auth0-react', () => ({
@@ -35,7 +36,7 @@ function createAuthContextValue(
       name: 'Test User',
       email: 'test@test.com',
       picture: 'pic',
-      role: 'SELLER',
+      role: UserRole.SELLER,
     },
     login: jest.fn(async () => {}),
     logout: jest.fn(),
@@ -84,7 +85,7 @@ describe('SellerListingsPage', () => {
   });
 
   it('should redirect non-sellers to general dashboard', async () => {
-    renderPage({ user: { id: '2', name: 'Buyer', role: 'BUYER' } });
+    renderPage({ user: { id: '2', name: 'Buyer', role: UserRole.BUYER } });
 
     await waitFor(() => {
       expect(screen.getByText('General Dashboard')).toBeDefined();

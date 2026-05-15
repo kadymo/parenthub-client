@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { AuthContext } from '@/context/auth/auth.context';
+import { UserRole } from '@/types/user-role.enum';
 import LoginPage from '@pages/login/index';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '@utils/i18n/i18n';
@@ -103,7 +104,7 @@ describe('LoginPage', () => {
         name: 'User',
         email: 'user@mail.com',
         picture: 'avatar.png',
-        role: 'BUYER',
+        role: UserRole.BUYER,
       },
     });
 
