@@ -142,5 +142,17 @@
       "create_listing": "Create Listing",
       "my_listings": "My Services"
     }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Admin Dashboard",
+      "metrics": {
+        "total_users": "Total Users",
+        "total_buyers": "Total Buyers",
+        "total_sellers": "Total Mentors",
+        "pending_seller_requests": "Pending Mentor Requests",
+        "view_all": "View all"
+      }
+    }
   }
 }
