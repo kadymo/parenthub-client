@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { useAuth0 } from '@auth0/auth0-react';
 import { useNavigate, useParams } from 'react-router';
 import { ProtectedRoute } from '../../components/common/protected-route/protected-route.component';
 import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
+import { useAuth } from '@/context/auth/auth.context';
 
 import listingService from '../../services/listing/listing.service';
 import type { CategoryResponse } from '../../services/listing/listing.service';
 
 function EditListingContent() {
-  const { getAccessTokenSilently } = useAuth0();
+  const { getToken } = useAuth();
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
 
@@ -29,7 +29,7 @@ function EditListingContent() {
     const fetchData = async () => {
       if (!id) return;
       try {
-        const token = await getAccessTokenSilently();
+        const token = await getToken();
         const [cats, listingData] = await Promise.all([
           listingService.getCategories(),
           listingService.getListingById(id, token),
@@ -50,7 +50,7 @@ function EditListingContent() {
       }
     };
     fetchData();
-  }, [id, getAccessTokenSilently]);
+  }, [id, getToken]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,7 +69,7 @@ function EditListingContent() {
 
     setSubmitting(true);
     try {
-      const token = await getAccessTokenSilently();
+      const token = await getToken();
       const updateData = {
         title,
         description,
