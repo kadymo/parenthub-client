@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { MemoryRouter } from 'react-router';
 import { AuthContext } from '@/context/auth/auth.context';
+import { UserRole } from '@/types/user-role.enum';
 import { ProfileView } from '@pages/profile/view/profile.view';
 
 type AuthContextValue = NonNullable<React.ContextType<typeof AuthContext>>;
@@ -19,7 +20,7 @@ function createAuthContextValue(
       name: 'João Silva',
       email: 'joao@example.com',
       picture: 'pic.png',
-      role: 'BUYER',
+      role: UserRole.BUYER,
     },
     login: jest.fn(async () => {}),
     logout: jest.fn(),
