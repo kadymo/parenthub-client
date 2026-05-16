@@ -1,9 +1,13 @@
 import { api } from '@/services/api/api.service';
 import type { UserResponse } from '@/types/api';
+import { UserRole } from '@/types/user-role.enum';
 
 export interface User extends UserResponse {
+  id: string;
+  email: string;
+  name: string;
   picture: string;
-  role: string;
+  role: UserRole;
 }
 
 export class AuthService {

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useAuth0 } from '@auth0/auth0-react';
 import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/context/auth/auth.context';
@@ -8,8 +7,7 @@ import type { ListingResponse } from '@/services/listing/listing.service';
 import { FiPlusCircle, FiPackage, FiFilter } from 'react-icons/fi';
 
 export default function SellerListingsPage() {
-  const { user } = useAuth();
-  const { getAccessTokenSilently } = useAuth0();
+  const { user, getToken } = useAuth();
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -26,7 +24,7 @@ export default function SellerListingsPage() {
     }
     const fetchListings = async () => {
       try {
-        const token = await getAccessTokenSilently();
+        const token = await getToken();
         const data = await listingService.getSellerListings(token);
         setListings(data);
       } catch (error) {
@@ -36,7 +34,7 @@ export default function SellerListingsPage() {
       }
     };
     fetchListings();
-  }, [getAccessTokenSilently, isSeller, navigate]);
+  }, [getToken, isSeller, navigate]);
 
   const filteredListings = useMemo(() => {
     if (statusFilter === 'ALL') return listings;

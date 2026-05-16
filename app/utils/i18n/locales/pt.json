@@ -146,5 +146,17 @@
       "create_listing": "Criar Anúncio",
       "my_listings": "Meus Serviços"
     }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Painel do Administrador",
+      "metrics": {
+        "total_users": "Total de Usuários",
+        "total_buyers": "Total de Compradores",
+        "total_sellers": "Total de Mentores",
+        "pending_seller_requests": "Solicitações de Mentores Pendentes",
+        "view_all": "Ver tudo"
+      }
+    }
   }
 }
