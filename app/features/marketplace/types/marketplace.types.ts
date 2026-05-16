@@ -1,3 +1,5 @@
+import type { Schemas } from '@/types/api';
+
 export type ServiceCategory =
   | 'MENTORSHIP'
   | 'ACCOMPANIMENT'
@@ -5,7 +7,10 @@ export type ServiceCategory =
   | 'ADVICE'
   | 'PRACTICAL_SKILLS';
 
-export interface ServiceListing {
+export interface ServiceListing extends Omit<
+  Schemas['ProductResponse'],
+  'id' | 'title' | 'price'
+> {
   id: string;
   sellerId: string;
   sellerName: string;

@@ -1,9 +1,7 @@
 import { api } from '@/services/api/api.service';
+import type { UserResponse } from '@/types/api';
 
-export interface User {
-  id: string;
-  email: string;
-  name: string;
+export interface User extends UserResponse {
   picture: string;
   role: string;
 }
