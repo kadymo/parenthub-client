@@ -60,6 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       logout,
       getToken,
       error: syncError || (auth0Error ? auth0Error.message : null),
+      getAccessTokenSilently
     }),
     [
       user,

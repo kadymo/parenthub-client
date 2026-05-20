@@ -1,13 +1,13 @@
-import { expect, it, describe, beforeEach, jest } from '@jest/globals';
-import { render, screen, act } from '@testing-library/react';
+import {beforeEach, describe, expect, it, jest} from '@jest/globals';
+import {act, render, screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
-import { MemoryRouter, Route, Routes } from 'react-router';
-import type { NavigateFunction } from 'react-router';
-import { AuthContext } from '@/context/auth/auth.context';
-import { api } from '@/services/api/api.service';
-import { AppError } from '@/services/errors/app-error/app-error.model';
+import {MemoryRouter} from 'react-router';
+import {AuthContext} from '@/context/auth/auth.context';
+import {api} from '@/services/api/api.service';
+import {AppError} from '@/services/errors/app-error/app-error.model';
 import BecomeSellerPage from '@pages/become-seller/index';
+import {UserRole} from "~/types/user-role.enum";
 
 jest.mock('@/services/api/api.service', () => ({
     api: {
@@ -57,7 +57,7 @@ describe('BecomeSellerPage', () => {
                 name: 'User',
                 email: 'user@mail.com',
                 picture: '',
-                role: 'BUYER',
+                role:  UserRole.BUYER,
             },
         });
 
@@ -87,7 +87,7 @@ describe('BecomeSellerPage', () => {
                 name: 'User',
                 email: 'user@mail.com',
                 picture: '',
-                role: 'SELLER',
+                role: UserRole.SELLER,
             },
         });
 
@@ -114,7 +114,7 @@ describe('BecomeSellerPage', () => {
                 name: 'User',
                 email: 'user@mail.com',
                 picture: '',
-                role: 'BUYER',
+                role:  UserRole.BUYER,
             },
         });
 
@@ -160,7 +160,7 @@ describe('BecomeSellerPage', () => {
                 name: 'User',
                 email: 'user@mail.com',
                 picture: '',
-                role: 'BUYER',
+                role:  UserRole.BUYER,
             },
         });
 
@@ -189,7 +189,7 @@ describe('BecomeSellerPage', () => {
                 name: 'User',
                 email: 'user@mail.com',
                 picture: '',
-                role: 'BUYER',
+                role:  UserRole.BUYER,
             },
         });
 
@@ -217,7 +217,7 @@ describe('BecomeSellerPage', () => {
                 name: 'User',
                 email: 'user@mail.com',
                 picture: '',
-                role: 'BUYER',
+                role:  UserRole.BUYER,
             },
         });
 
@@ -245,7 +245,7 @@ describe('BecomeSellerPage', () => {
                 name: 'User',
                 email: 'user@mail.com',
                 picture: '',
-                role: 'BUYER',
+                role: UserRole.BUYER,
             },
         });
 
@@ -275,7 +275,7 @@ describe('BecomeSellerPage', () => {
                 name: 'User',
                 email: 'user@mail.com',
                 picture: '',
-                role: 'BUYER',
+                role: UserRole.BUYER,
             },
         });
 
