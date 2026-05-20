@@ -18,6 +18,7 @@ function createAuthContextValue(
     logout: jest.fn(),
     getToken: jest.fn(async () => ''),
     error: null,
+    getAccessTokenSilently: jest.fn(async () => 'fake-token'),
     ...overrides,
   };
 }

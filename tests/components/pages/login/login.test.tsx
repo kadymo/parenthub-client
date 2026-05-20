@@ -23,7 +23,7 @@ function createAuthContextValue(
     getToken: jest.fn(async () => 'fake-token'),
     error: null,
     ...overrides,
-  };
+  } as unknown as AuthContextValue;
 }
 
 describe('LoginPage', () => {

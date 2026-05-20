@@ -17,6 +17,7 @@ interface AuthContextType {
   logout: () => void;
   getToken: () => Promise<string>;
   error: string | null;
+  getAccessTokenSilently: () => Promise<string>; // mantido
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(
@@ -59,6 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       logout,
       getToken,
       error: syncError || (auth0Error ? auth0Error.message : null),
+      getAccessTokenSilently
     }),
     [
       user,

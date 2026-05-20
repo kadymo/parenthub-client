@@ -22,12 +22,13 @@ function createAuthContextValue(
       picture: 'pic.png',
       role: UserRole.BUYER,
     },
-    login: jest.fn(async () => {}),
+    login: jest.fn(async () => {
+    }),
     logout: jest.fn(),
     getToken: jest.fn(async () => 'fake-token'),
     error: null,
     ...overrides,
-  };
+  } as unknown as AuthContextValue;
 }
 
 describe('ProfileView', () => {

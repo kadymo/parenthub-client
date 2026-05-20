@@ -4,6 +4,7 @@ export default [
   index('pages/home/index.tsx'),
   route('login', 'pages/login/index.tsx'),
   route('profile', 'pages/profile/index.tsx'),
+  route('become-seller', 'pages/become-seller/index.tsx'),
   route('dashboard', 'pages/dashboard/dashboard-layout.tsx', [
     index('pages/dashboard/pages/home.page.tsx'),
     route('listings', 'pages/dashboard/pages/listings.page.tsx'),

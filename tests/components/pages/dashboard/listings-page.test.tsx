@@ -43,6 +43,8 @@ function createAuthContextValue(
     getToken: jest.fn(async () => 'fake-token'),
     error: null,
     ...overrides,
+    getAccessTokenSilently: () => Promise.resolve("Tomo chan")
+
   };
 }
 

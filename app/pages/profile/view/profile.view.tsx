@@ -26,7 +26,7 @@ export function ProfileView() {
             to="/"
             className="text-sm font-medium text-[#808080] hover:text-[#ffa31a] transition-colors duration-200"
           >
-            ← Voltar
+            Voltar
           </Link>
         </div>
       </header>
@@ -55,6 +55,16 @@ export function ProfileView() {
               </span>
             </div>
           </div>
+          {user?.role === 'BUYER' && (
+            <div className="mt-4 text-center">
+              <Link
+                to="/become-seller"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#ffa31a] text-gray-900 rounded-xl font-semibold hover:bg-[#e69500] transition-colors"
+              >
+                Quero ser um vendedor
+              </Link>
+            </div>
+          )}
 
           {/* Logout button */}
           <button
