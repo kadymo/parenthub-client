@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { AuthContext, useAuth } from '@context/auth/auth.context';
+import { UserRole } from '@/types/user-role.enum';
 
 type AuthContextValue = NonNullable<React.ContextType<typeof AuthContext>>;
 
@@ -15,6 +16,7 @@ function createAuthContextValue(
     isLoading: false,
     login: jest.fn(async () => {}),
     logout: jest.fn(),
+    getToken: jest.fn(async () => ''),
     error: null,
     getAccessTokenSilently: jest.fn(async () => 'fake-token'),
     ...overrides,
@@ -65,7 +67,7 @@ describe('AuthContext hook contract', () => {
         name: 'John',
         email: 'john@mail.com',
         picture: 'avatar.png',
-        role: 'BUYER',
+        role: UserRole.BUYER,
       },
       error: 'sync failed',
     });

@@ -1,0 +1,85 @@
+import type { ServiceListing } from '../types/marketplace.types';
+
+export const mockListings: ServiceListing[] = [
+  {
+    id: '1',
+    sellerId: 's1',
+    sellerName: 'Carlos "Paizão" Silva',
+    title: 'O Nó de Gravata Perfeito',
+    description:
+      'Vou te ensinar os 3 nós essenciais (Windsor, Half-Windsor e Simples) para você nunca mais passar aperto em casamentos ou entrevistas.',
+    category: 'PRACTICAL_SKILLS',
+    pricePerHour: 50,
+    rating: 5.0,
+    reviewsCount: 128,
+    isOnline: true,
+  },
+  {
+    id: '2',
+    sellerId: 's2',
+    sellerName: 'Seu Jorge',
+    title: 'Mestre do Churrasco de Domingo',
+    description:
+      'Aprenda a escolher a carne, controlar o fogo e fazer aquela picanha que derrete na boca. Dicas de quem faz isso há 30 anos.',
+    category: 'PRACTICAL_SKILLS',
+    pricePerHour: 150,
+    location: 'São Paulo, SP',
+    rating: 4.9,
+    reviewsCount: 85,
+    isOnline: false,
+  },
+  {
+    id: '3',
+    sellerId: 's3',
+    sellerName: 'Ricardo "Mecânico" Santos',
+    title: 'Sobrevivência com o Carro',
+    description:
+      'Como trocar pneu, conferir o óleo e o que fazer quando a luz do painel acende. O básico que todo "filho" deveria saber.',
+    category: 'PRACTICAL_SKILLS',
+    pricePerHour: 90,
+    location: 'Curitiba, PR',
+    rating: 4.9,
+    reviewsCount: 42,
+    isOnline: false,
+  },
+  {
+    id: '4',
+    sellerId: 's4',
+    sellerName: 'Dona Maria',
+    title: 'Apoio Emocional e Conselhos de Mãe',
+    description:
+      'Precisa desabafar ou de um conselho sobre aquele relacionamento? Estou aqui para ouvir com todo o carinho e sabedoria.',
+    category: 'EMOTIONAL_SUPPORT',
+    pricePerHour: 70,
+    rating: 5.0,
+    reviewsCount: 210,
+    isOnline: true,
+  },
+  {
+    id: '5',
+    sellerId: 's5',
+    sellerName: 'Roberto Lima',
+    title: 'Como Fazer a Barba como um Cavalheiro',
+    description:
+      'Técnicas de barbear, cuidados com a pele e como evitar irritações. Um rito de passagem que eu adoraria te ensinar.',
+    category: 'PRACTICAL_SKILLS',
+    pricePerHour: 40,
+    rating: 4.8,
+    reviewsCount: 15,
+    isOnline: true,
+  },
+  {
+    id: '6',
+    sellerId: 's6',
+    sellerName: 'Henrique Oliveira',
+    title: 'Acompanhamento em Formaturas/Eventos',
+    description:
+      'Não tem quem levar na sua conquista? Eu vou com você, tiro fotos e vibro como se fosse meu próprio filho. Presença garantida.',
+    category: 'ACCOMPANIMENT',
+    pricePerHour: 200,
+    location: 'Rio de Janeiro, RJ',
+    rating: 5.0,
+    reviewsCount: 33,
+    isOnline: false,
+  },
+];

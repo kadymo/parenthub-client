@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import React from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { AuthContext } from '@/context/auth/auth.context';
+import { UserRole } from '@/types/user-role.enum';
 import { ProtectedRoute } from '@components/common/protected-route/protected-route.component';
 
 type AuthContextValue = NonNullable<React.ContextType<typeof AuthContext>>;
@@ -16,6 +17,7 @@ function createAuthContextValue(
     user: null,
     login: jest.fn(async () => {}),
     logout: jest.fn(),
+    getToken: jest.fn(async () => 'fake-token'),
     error: null,
     ...overrides,
   } as unknown as AuthContextValue;
@@ -34,7 +36,7 @@ describe('ProtectedRoute', () => {
         name: 'Test',
         email: 'test@mail.com',
         picture: 'avatar.png',
-        role: 'BUYER',
+        role: UserRole.BUYER,
       },
     });
 

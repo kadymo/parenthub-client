@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "title": "ParentHub | A Mão que Falta para Você Crescer",
+    "description": "ParentHub é cuidado, afeto e presença. Conecte-se com mentores que realmente se importam. Uma plataforma para quem cresceu sozinho."
+  },
+  "home": {
+    "nav": {
+      "features": "O Que Oferecemos",
+      "howItWorks": "Sua Jornada"
+    },
+    "badge": "O MAIOR 'LIFE HACK' DA VIDA",
+    "title_styled": "A <1>Figura Paterna</1> que Você Nunca Teve, <1>Agora Sob Demanda.</1>",
+    "subtitle_styled": "Domine as habilidades que a escola não ensinou. Conecte-se com <1>figuras parentais</1> de elite para sabedoria real, da mecânica ao mindset.",
+    "cta": {
+      "login": "Entrar",
+      "signup": "Começar agora",
+      "learnMore": "Explorar Habilidades"
+    },
+    "features": {
+      "title_styled": "O que oferecemos não são aulas. São <1>momentos que transformam.</1>",
+      "item1": "Habilidades com Afeto",
+      "item1Desc": "Aprender a montar uma bicicleta, consertar algo quebrado, vestir-se com segurança. Mas não é só técnica. É alguém ao seu lado dizendo 'você consegue'. É paciência quando você erra. É o cuidado que transforma conhecimento em confiança.",
+      "item2": "Presença que Importa",
+      "item2Desc": "Os encontros decisivos da vida - uma entrevista crucial, aquele encontro que assusta, um evento importante. Você não vai sozinho. Alguém que andou esse caminho antes está ali, segurando sua mão. Não com ordens, com presença.",
+      "item3": "Um Ouvido Que Escuta",
+      "item3Desc": "Não há tempo marcado para chorar aqui. Você pode ser vulnerável. Pode admitir medo. ParentHub é o espaço onde alguém te escuta de verdade - sem julgamentos, só cuidado. Porque crescer é menos assustador quando há alguém que se importa."
+    },
+    "howItWorks": {
+      "title_styled": "Sua história de <1>cuidado</1> começa assim",
+      "step1": "Você Reconhece a Falta",
+      "step1Desc": "Há uma lacuna? Uma habilidade que você gostaria de ter. Um apoio que nunca tive. Um momento que assusta. Você identifica isso aqui, sem vergonha. Porque essa falta é legítima e merece cuidado.",
+      "step2": "Encontramos Seu Companheiro",
+      "step2Desc": "Conectamos você com alguém que caminhou pelo mesmo lugar. Que entende suas questões não por teoria, mas por vivência. Alguém como você - imperfeito, humano, que quer genuinamente cuidar de você.",
+      "step3": "O Cuidado Começa",
+      "step3Desc": "Vocês se encontram. Conversam. Aprendem juntos. Às vezes ri, às vezes chora. Não há pressa, não há julgamento. Só um espaço seguro onde você cresce porque está sendo cuidado. E essas memórias? Elas duram para sempre."
+    },
+    "testimonials": {
+      "title_styled": "Histórias reais de quem encontrou <1>cuidado</1>",
+      "user1": "Passei a infância e adolescência sozinho. Quando conheci meu mentor no ParentHub, não foi só sobre aprender a gravata ou entrevista. Ele me ensinou a reconhecer o reflexo no espelho. A acreditar que eu merecia cuidado. Pela primeira vez na vida, alguém disse 'estou aqui pra você' e realmente cumpriu. Não é só mentorado. É quem cura o que a ausência deixou.",
+      "author1": "Lucas M.",
+      "user2": "Eu precisava de alguém para me ensinar a trocar o pneu. Meu 'pai' do ParentHub foi incrível.",
+      "author2": "Bia Rodrigues",
+      "user3": "Os conselhos de carreira e a presença dele na minha formadura foram o que me deram forças.",
+      "author3": "Gabriel F.",
+      "verifiedUser": "Usuário Verificado"
+    },
+    "faq": {
+      "title_styled": "Dúvidas de <1>quem precisa de cuidado</1>",
+      "subtitle": "Tudo o que você precisa saber sobre a nossa família.",
+      "q1": "É realmente seguro confiar minha história?",
+      "a1": "Totalmente. Seus mentores passam por verificação rigorosa. Mas mais importante: ParentHub foi criado por quem cresceu sozinho. Sabemos o que é ter medo de ser vulnerável. Sua privacidade, sua história e sua segurança emocional são sagradas aqui.",
+      "q2": "E se eu não conseguir abrir com o mentor no começo?",
+      "a2": "Isso é normal. Vulnerabilidade é um processo. Se a conexão não fluir naturalmente, você pode trocar de mentor. Não há pressão. Porque o que procuramos não é só um mentor, é alguém que realmente te cuide.",
+      "q3": "Como funciona o pagamento?",
+      "a3": "Simples e honesto. Pix ou Stripe, com transparência total sobre valores. Mas lembre: você está pagando por cuidado e presença humana. E isso tem valor.",
+      "q4": "Quanto tempo leva para sentir diferença?",
+      "a4": "Alguns percebem na primeira conversa. Outros levam semanas. Não há prazo. Porque crescimento real não se aperta em cronograma. Quem se importa, você sente desde o começo."
+    },
+    "footer": {
+      "platform": "Plataforma",
+      "support": "Suporte",
+      "legal": "Legal",
+      "pricing": "Preços",
+      "helpCenter": "Central de Ajuda",
+      "security": "Segurança",
+      "contact": "Contato",
+      "privacy": "Privacidade",
+      "terms": "Termos de Uso",
+      "cookies": "Cookies",
+      "copyright": "© {{year}} ParentHub. Feito com  para conectar gerações."
+    }
+  },
+  "login": {
+    "visual_title": "Protegendo o que é <1>importante</1>.",
+    "visual_subtitle": "O ParentHub ajuda você a manter a conexão e a segurança de quem você mais ama.",
+    "welcome": "Bem-vindo ao Parent<1>Hub</1>",
+    "description": "Seu pai foi comprar cigarro e não voltou? ParentHub chegou!",
+    "button": "Entrar / Registrar",
+    "button_loading": "Conectando...",
+    "security_badge": "Segurança de nível empresarial",
+    "legal_prefix": "Ao entrar, você concorda com nossos",
+    "legal_and": "e",
+    "terms": "Termos de Uso",
+    "privacy": "Privacidade",
+    "copyright": "© {{year}} ParentHub. Todos os direitos reservados."
+  },
+  "error": {
+    "generic_title": "Algo deu errado",
+    "generic_description": "Ocorreu um erro inesperado em nosso sistema.",
+    "not_found_title": "Página não encontrada",
+    "not_found_description": "A página que você está procurando não existe ou foi movida.",
+    "request_error_title": "Erro na requisição",
+    "button_home": "Voltar ao Início",
+    "button_retry": "Tentar Novamente",
+    "support_message": "Se o problema persistir, entre em contato com o suporte.",
+    "stack_trace": "Stack Trace"
+  },
+  "dashboard": {
+    "welcome_user": "Olá, <1>{{name}}</1>!",
+    "subtitle": "É bom ter você de volta na nossa família.",
+    "menu": {
+      "home": "Início",
+      "explore": "Explorar Mentores",
+      "sessions": "Minhas Sessões",
+      "messages": "Mensagens",
+      "settings": "Configurações",
+      "logout": "Sair"
+    },
+    "role": {
+      "parent": "Mentor (Pai/Mãe)",
+      "child": "Aprendiz (Filho/a)"
+    },
+    "stats": {
+      "next_session": "Próxima Sessão",
+      "messages": "Mensagens",
+      "rating": "Avaliação"
+    },
+    "promo": {
+      "title": "Pronto para aprender algo novo?",
+      "description": "Nossos mentores estão prontos para compartilhar sabedoria real, desde mecânica básica até conselhos de vida.",
+      "cta": "Explorar Habilidades"
+    }
+  },
+  "marketplace": {
+    "title": "Mercado de Presença",
+    "subtitle": "Encontre a figura parental ideal para o que você precisa.",
+    "search_placeholder": "O que você quer aprender ou resolver hoje?",
+    "filter_all": "Todos",
+    "categories": {
+      "MENTORSHIP": "Mentoria",
+      "ACCOMPANIMENT": "Acompanhamento",
+      "EMOTIONAL_SUPPORT": "Apoio Emocional",
+      "ADVICE": "Conselhos",
+      "PRACTICAL_SKILLS": "Habilidades Práticas"
+    },
+    "listing": {
+      "price_per_hour": "R$ {{price}}/h",
+      "online": "Online",
+      "in_person": "Presencial",
+      "hire": "Contratar",
+      "view_details": "Ver Detalhes",
+      "rating": "{{rating}} ({{count}} avaliações)"
+    },
+    "seller": {
+      "become_seller": "Seja um Mentor",
+      "create_listing": "Criar Anúncio",
+      "my_listings": "Meus Serviços"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Painel do Administrador",
+      "metrics": {
+        "total_users": "Total de Usuários",
+        "total_buyers": "Total de Compradores",
+        "total_sellers": "Total de Mentores",
+        "pending_seller_requests": "Solicitações de Mentores Pendentes",
+        "view_all": "Ver tudo"
+      }
+    }
+  }
+}
