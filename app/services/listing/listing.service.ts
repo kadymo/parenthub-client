@@ -88,6 +88,16 @@ class ListingService {
       },
     });
   }
+  async deleteListing(
+    id: string,
+    token: string
+  ): Promise<ListingResponse> {
+    return api.delete(`/listings/${id}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
 
   async getCategories(): Promise<CategoryResponse[]> {
     return api.get<CategoryResponse[]>('/categories');
