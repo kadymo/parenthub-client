@@ -26,7 +26,7 @@ export default function SellerListingsPage() {
       try {
         const token = await getToken();
         const data = await listingService.getSellerListings(token);
-        setListings(data);
+        setListings(data.content ?? []);
       } catch (error) {
         console.error('Failed to fetch listings', error);
       } finally {

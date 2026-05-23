@@ -64,12 +64,17 @@ class ListingService {
     return api.get<ListingResponse>(`/listings/${id}`, config);
   }
 
-  async getSellerListings(token: string): Promise<ListingResponse[]> {
-    return api.get<ListingResponse[]>('/listings/me', {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+  async getSellerListings(
+      token: string
+  ): Promise<PaginatedResponse<ListingResponse>> {
+    return api.get<PaginatedResponse<ListingResponse>>(
+        '/listings/me',
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+    );
   }
 
   async updateListing(
