@@ -157,6 +157,9 @@
         "pending_seller_requests": "Solicitações de Mentores Pendentes",
         "view_all": "Ver tudo"
       }
+    },
+    "listings": {
+      "title": "Produtos pendentes de aprovação"
     }
   }
 }

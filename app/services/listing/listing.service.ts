@@ -119,14 +119,11 @@ class ListingService {
     if (params.size !== undefined)
       queryParams.append('size', params.size.toString());
 
-    const config = token
-      ? { headers: { Authorization: `Bearer ${token}` } }
-      : {};
-
     return api.get<PaginatedResponse<ListingResponse>>(
       `/listings/search?${queryParams.toString()}`);
   }
 }
+
 
 export const listingService = new ListingService();
 export default listingService;

@@ -11,6 +11,7 @@ export function useDashboardMenuItems() {
   const { t } = useTranslation();
 
   return useMemo(() => {
+    console.log(`TOMO CHAAAAAN ${JSON.stringify(user)}`)
     const strategy = DashboardMenuFactory.getStrategy(user?.role);
     return strategy.getMenuItems(t);
   }, [user?.role, t]);
