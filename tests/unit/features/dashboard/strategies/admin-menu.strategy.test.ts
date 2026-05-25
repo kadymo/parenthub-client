@@ -8,7 +8,7 @@ describe('AdminMenuStrategy', () => {
 
     const items = strategy.getMenuItems(t);
 
-    expect(items).toHaveLength(2);
+    expect(items).toHaveLength(3);
     expect(items[0].to).toBe('/dashboard');
     expect(items[1].to).toBe('/dashboard/admin');
     expect(items[1].label).toBe('admin.dashboard.title');

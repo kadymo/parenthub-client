@@ -9,6 +9,7 @@ export default [
     index('pages/dashboard/pages/home.page.tsx'),
     route('listings', 'pages/dashboard/pages/listings.page.tsx'),
     route('admin', 'pages/dashboard/pages/admin/admin-dashboard.page.tsx'),
+    route('admin/listings', 'pages/dashboard/pages/admin/draft-listings-dashboard.page.tsx'),
   ]),
   route('dashboard/create-listing', 'pages/dashboard/create-listing.tsx'),
   route('dashboard/edit-listing/:id', 'pages/dashboard/edit-listing.tsx'),
