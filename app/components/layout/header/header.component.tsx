@@ -16,12 +16,14 @@ import {
 import { cn } from '@/utils/cn';
 import { FEATURE_FLAGS } from '@/utils/feature-flags';
 import { useDashboardMenuItems } from '@/hooks/use-dashboard-menu-items.hook';
+import {DiDebian} from "react-icons/di";
 
 export function Header() {
   const { user, logout, isAuthenticated } = useAuth();
   const { t } = useTranslation();
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const dashboardItems = useDashboardMenuItems();
 
   const isInDashboard = location.pathname.startsWith('/dashboard');
@@ -111,32 +113,83 @@ export function Header() {
                 </button>
               </div>
 
-              <div className="hidden lg:flex items-center gap-3 bg-white/5 p-1.5 pr-4 rounded-full border border-white/10">
-                <div className="w-9 h-9 rounded-full overflow-hidden border border-primary/20 bg-surface-800 flex items-center justify-center shrink-0 relative">
-                  {user?.picture ? (
-                    <img
-                      src={user.picture}
-                      alt={user.name}
-                      className="w-full h-full object-cover relative z-10"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).classList.add('hidden');
-                      }}
-                    />
-                  ) : null}
-                  <FiUser className="text-lg text-surface-400 absolute" />
-                </div>
-                <div className="hidden sm:block min-w-0">
-                  <p className="text-xs font-bold text-white leading-none truncate">
-                    {user?.name}
-                  </p>
-                  <p className="text-[10px] text-surface-500 truncate uppercase tracking-wider mt-0.5">
-                    {user?.role === 'ADMIN'
-                      ? 'Administrador'
-                      : user?.role === 'SELLER'
-                        ? t('dashboard.role.parent')
-                        : t('dashboard.role.child')}
-                  </p>
-                </div>
+              <div className="relative hidden lg:block">
+                <button
+                    onClick={() => setIsProfileMenuOpen((prev) => !prev)}
+                    className="flex items-center gap-3 bg-white/5 p-1.5 pr-4 rounded-full border border-white/10 hover:bg-white/10 transition-all"
+                >
+                  <div className="w-9 h-9 rounded-full overflow-hidden border border-primary/20 bg-surface-800 flex items-center justify-center shrink-0 relative">
+                    {user?.picture ? (
+                        <img
+                            src={user.picture}
+                            alt={user.name}
+                            className="w-full h-full object-cover relative z-10"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).classList.add('hidden');
+                            }}
+                        />
+                    ) : null}
+
+                    <FiUser className="text-lg text-surface-400 absolute" />
+                  </div>
+
+                  <div className="hidden sm:block min-w-0 text-left">
+                    <p className="text-xs font-bold text-white leading-none truncate">
+                      {user?.name}
+                    </p>
+                    <p className="text-[10px] text-surface-500 truncate uppercase tracking-wider mt-0.5">
+                      {user?.role === 'ADMIN'
+                          ? 'Administrador'
+                          : user?.role === 'SELLER'
+                              ? t('dashboard.role.parent')
+                              : t('dashboard.role.child')}
+                    </p>
+                  </div>
+                </button>
+
+                {isProfileMenuOpen && (
+                    <div className="absolute right-0 top-[calc(100%+12px)] w-64 bg-secondary border border-white/10 rounded-3xl shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                      <div className="p-4 border-b border-white/10">
+                        <p className="text-sm font-bold text-white truncate">
+                          {user?.name}
+                        </p>
+                        <p className="text-xs text-surface-500">
+                          {user?.email}
+                        </p>
+                      </div>
+
+                      <div className="p-2">
+                        <Link
+                            to="/dashboard/profile"
+                            onClick={() => setIsProfileMenuOpen(false)}
+                            className="flex items-center gap-3 px-4 py-3 rounded-2xl text-surface-300 hover:bg-white/5 hover:text-white transition-all"
+                        >
+                          <FiUser className="text-lg" />
+                          Profile
+                        </Link>
+
+                        <Link
+                            to="/become-seller"
+                            onClick={() => setIsProfileMenuOpen(false)}
+                            className="flex items-center gap-3 px-4 py-3 rounded-2xl text-surface-300 hover:bg-white/5 hover:text-white transition-all"
+                        >
+                          <DiDebian className="text-lg" />
+                          Become a seller
+                        </Link>
+
+                        <button
+                            onClick={() => {
+                              setIsProfileMenuOpen(false);
+                              logout();
+                            }}
+                            className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-error/70 hover:bg-error/10 hover:text-error transition-all"
+                        >
+                          <FiLogOut className="text-lg" />
+                          {t('dashboard.menu.logout')}
+                        </button>
+                      </div>
+                    </div>
+                )}
               </div>
             </>
           ) : (
@@ -148,7 +201,6 @@ export function Header() {
             </Link>
           )}
 
-          {/* Hamburger Menu Toggle */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="lg:hidden relative z-[70] p-2 text-white hover:bg-white/5 rounded-xl transition-colors"
@@ -166,7 +218,6 @@ export function Header() {
           isMenuOpen ? 'visible' : 'invisible pointer-events-none'
         )}
       >
-        {/* Backdrop */}
         <div
           className={cn(
             'absolute inset-0 bg-secondary/95 backdrop-blur-xl transition-opacity duration-300',
@@ -175,14 +226,12 @@ export function Header() {
           onClick={closeMenu}
         />
 
-        {/* Menu Content */}
         <div
           className={cn(
             'absolute right-0 top-0 h-screen w-full sm:w-[400px] bg-secondary border-l border-white/5 p-8 pt-24 flex flex-col gap-8 transition-transform duration-300 shadow-2xl',
             isMenuOpen ? 'translate-x-0' : 'translate-x-full'
           )}
         >
-          {/* User Info Section */}
           {isAuthenticated && (
             <div className="flex items-center gap-4 bg-white/5 p-4 rounded-3xl border border-white/10 mb-4">
               <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-primary/20 bg-surface-800 flex items-center justify-center shrink-0 relative">
