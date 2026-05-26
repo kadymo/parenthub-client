@@ -143,8 +143,22 @@ docker-build-push:
         NEW_TAG="DEV-${MAJOR}.${MINOR}.${PATCH}"
         echo "Última versão: $LAST_TAG -> Nova versão: $NEW_TAG"
       fi
-    - docker build --platform linux/amd64 -t "$CI_REGISTRY_IMAGE:$NEW_TAG" .
-    - docker build --platform linux/amd64 -t "$CI_REGISTRY_IMAGE:latest" .
+    - >
+      docker build --platform linux/amd64
+      --build-arg VITE_AUTH0_DOMAIN="$VITE_AUTH0_DOMAIN"
+      --build-arg VITE_AUTH0_CLIENT_ID="$VITE_AUTH0_CLIENT_ID"
+      --build-arg VITE_AUTH0_CALLBACK_URL="$VITE_AUTH0_CALLBACK_URL"
+      --build-arg VITE_AUTH0_AUDIENCE="$VITE_AUTH0_AUDIENCE"
+      --build-arg VITE_API_URL="$VITE_API_URL"
+      -t "$CI_REGISTRY_IMAGE:$NEW_TAG" .
+    - >
+      docker build --platform linux/amd64
+      --build-arg VITE_AUTH0_DOMAIN="$VITE_AUTH0_DOMAIN"
+      --build-arg VITE_AUTH0_CLIENT_ID="$VITE_AUTH0_CLIENT_ID"
+      --build-arg VITE_AUTH0_CALLBACK_URL="$VITE_AUTH0_CALLBACK_URL"
+      --build-arg VITE_AUTH0_AUDIENCE="$VITE_AUTH0_AUDIENCE"
+      --build-arg VITE_API_URL="$VITE_API_URL"
+      -t "$CI_REGISTRY_IMAGE:latest" .
     - docker push "$CI_REGISTRY_IMAGE:$NEW_TAG"
     - docker push "$CI_REGISTRY_IMAGE:latest"
     - echo "NEW_TAG=$NEW_TAG" > build.env
