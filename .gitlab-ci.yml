@@ -7,10 +7,10 @@ stages:
   - docker-build
   - docker-push
   - build-sonar
+  - deploy
 
 variables:
   MAVEN_OPTS: '-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository'
-  DOCKER_IMAGE_NAME: 'matheusvict/ausent_daddy_api'
   SONAR_USER_HOME: '${CI_PROJECT_DIR}/.sonar'
   GIT_DEPTH: '0'
 
@@ -127,11 +127,23 @@ docker-build-push:
   services:
     - docker:dind
   before_script:
-    - docker login -u $DOCKER_HUB_USERNAME -p $DOCKER_HUB_PASSWORD
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
   script:
-    - docker build --platform linux/arm64 -t $DOCKER_IMAGE_NAME:$CI_COMMIT_SHA .
-    - docker tag $DOCKER_IMAGE_NAME:$CI_COMMIT_SHA $DOCKER_IMAGE_NAME:latest
-    - docker push $DOCKER_IMAGE_NAME:$CI_COMMIT_SHA
-    - docker push $DOCKER_IMAGE_NAME:latest
+    - docker build --platform linux/arm64 -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA" .
+    - docker build --platform linux/arm64 -t "$CI_REGISTRY_IMAGE:latest" .
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE:latest"
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'main'
+
+trigger-deploy-frontend:
+  stage: deploy
+  trigger:
+    project: jala-university1/cohort-4/PT.CO.CSSD-245.GA.T1.26.M2/SB/equipe-3/ansible-playbooks
+    branch: main
+  variables:
+    DOCKER_REGISTRY_IMAGE: $CI_REGISTRY_IMAGE
+    DOCKER_IMAGE_TAG: $CI_COMMIT_SHA
+    DEPLOY_COMPONENT: frontend
   rules:
     - if: $CI_COMMIT_BRANCH == 'main'
