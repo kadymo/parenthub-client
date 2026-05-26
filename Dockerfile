@@ -1,13 +1,13 @@
 FROM node:22-alpine AS development-dependencies-env
 COPY . /app
 WORKDIR /app
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 FROM node:22-alpine AS production-dependencies-env
 COPY ./package.json package-lock.json /app/
 WORKDIR /app
 
-RUN npm ci --only=production
+RUN npm ci --omit=dev --ignore-scripts
 FROM node:22-alpine AS build-env
 COPY . /app/
 COPY --from=development-dependencies-env /app/node_modules /app/node_modules
