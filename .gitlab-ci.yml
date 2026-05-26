@@ -101,7 +101,7 @@ build-sonar:
     paths:
       - '${SONAR_USER_HOME}/cache'
   script:
-    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info -Dsonar.coverageReportPaths=coverage/cobertura-coverage.xml -Dsonar.testExecutionReportPaths=junit.xml
+    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}" -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
   allow_failure: true
   dependencies:
     - test-unit

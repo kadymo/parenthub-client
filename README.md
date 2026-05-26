@@ -17,6 +17,7 @@ To develop or run this project locally, ensure you have the following installed:
 - **Git:** For version control and managing submodules (if applicable).
 - **Docker:** Optional, for running the application in a containerized environment.
 
+
 ## Technologies
 
 - **Framework:** React Router 7 (Framework Mode)

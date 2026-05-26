@@ -64,12 +64,17 @@ class ListingService {
     return api.get<ListingResponse>(`/listings/${id}`, config);
   }
 
-  async getSellerListings(token: string): Promise<ListingResponse[]> {
-    return api.get<ListingResponse[]>('/listings/me', {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+  async getSellerListings(
+      token: string
+  ): Promise<PaginatedResponse<ListingResponse>> {
+    return api.get<PaginatedResponse<ListingResponse>>(
+        '/listings/me',
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+    );
   }
 
   async updateListing(
@@ -78,6 +83,16 @@ class ListingService {
     token: string
   ): Promise<ListingResponse> {
     return api.put<ListingResponse>(`/listings/${id}`, data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+  async deleteListing(
+    id: string,
+    token: string
+  ): Promise<ListingResponse> {
+    return api.delete(`/listings/${id}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -104,16 +119,11 @@ class ListingService {
     if (params.size !== undefined)
       queryParams.append('size', params.size.toString());
 
-    const config = token
-      ? { headers: { Authorization: `Bearer ${token}` } }
-      : {};
-
     return api.get<PaginatedResponse<ListingResponse>>(
-      `/listings/search?${queryParams.toString()}`,
-      config
-    );
+      `/listings/search?${queryParams.toString()}`);
   }
 }
+
 
 export const listingService = new ListingService();
 export default listingService;
