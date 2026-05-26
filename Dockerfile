@@ -1,18 +1,16 @@
-# Install dependencies
-FROM node:22-alpine AS deps
-
+FROM node:22-alpine AS development-dependencies-env
+COPY . /app
 WORKDIR /app
-
-COPY package*.json ./
-
 RUN npm ci --ignore-scripts
 
-
-FROM node:22-alpine AS build
-
+FROM node:22-alpine AS production-dependencies-env
+COPY ./package.json package-lock.json /app/
 WORKDIR /app
 
-# Vite build-time envs
+RUN npm ci --only=production --ignore-scripts
+FROM node:22-alpine AS build-env
+COPY . /app/
+
 ARG VITE_AUTH0_DOMAIN
 ARG VITE_AUTH0_CLIENT_ID
 ARG VITE_AUTH0_CALLBACK_URL
@@ -33,16 +31,13 @@ ENV VITE_FEATURE_MARKETPLACE_VIDEO=$VITE_FEATURE_MARKETPLACE_VIDEO
 ENV VITE_FEATURE_MARKETPLACE_IMAGE=$VITE_FEATURE_MARKETPLACE_IMAGE
 ENV VITE_FEATURE_MARKETPLACE_CREATE=$VITE_FEATURE_MARKETPLACE_CREATE
 
-COPY . .
-COPY --from=deps /app/node_modules ./node_modules
-
+COPY --from=development-dependencies-env /app/node_modules /app/node_modules
+WORKDIR /app
 RUN npm run build
 
-
-FROM nginx:alpine
-
-COPY --from=build /app/dist /usr/share/nginx/html
-
-EXPOSE 80
-
-CMD ["nginx", "-g", "daemon off;"]
+FROM node:22-alpine
+COPY ./package.json package-lock.json /app/
+COPY --from=production-dependencies-env /app/node_modules /app/node_modules
+COPY --from=build-env /app/build /app/build
+WORKDIR /app
+CMD ["npm", "run", "start"]
