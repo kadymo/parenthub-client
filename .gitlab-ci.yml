@@ -135,6 +135,7 @@ docker-build-push:
     - docker push "$CI_REGISTRY_IMAGE:latest"
   rules:
     - if: $CI_PIPELINE_SOURCE == 'push'
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 trigger-deploy-frontend:
   stage: deploy
@@ -150,3 +151,4 @@ trigger-deploy-frontend:
     DOCKER_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
   rules:
     - if: $CI_PIPELINE_SOURCE == 'push'
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
