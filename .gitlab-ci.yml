@@ -129,10 +129,28 @@ docker-build-push:
   before_script:
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
   script:
-    - docker build --platform linux/amd64 -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA" .
+    - |
+      LAST_TAG=$(git describe --tags --match "DEV-*" --abbrev=0 2>/dev/null) || true
+      if [ -z "$LAST_TAG" ]; then
+        NEW_TAG="DEV-1.0.0"
+        echo "Nenhuma tag anterior encontrada. Iniciando em $NEW_TAG"
+      else
+        VERSION=${LAST_TAG#DEV-}
+        MAJOR=$(echo $VERSION | cut -d. -f1)
+        MINOR=$(echo $VERSION | cut -d. -f2)
+        PATCH=$(echo $VERSION | cut -d. -f3)
+        PATCH=$((PATCH + 1))
+        NEW_TAG="DEV-${MAJOR}.${MINOR}.${PATCH}"
+        echo "Última versão: $LAST_TAG -> Nova versão: $NEW_TAG"
+      fi
+    - docker build --platform linux/amd64 -t "$CI_REGISTRY_IMAGE:$NEW_TAG" .
     - docker build --platform linux/amd64 -t "$CI_REGISTRY_IMAGE:latest" .
-    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"
+    - docker push "$CI_REGISTRY_IMAGE:$NEW_TAG"
     - docker push "$CI_REGISTRY_IMAGE:latest"
+    - echo "NEW_TAG=$NEW_TAG" > build.env
+  artifacts:
+    reports:
+      dotenv: build.env
   rules:
     - if: $CI_PIPELINE_SOURCE == 'push'
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
@@ -145,7 +163,7 @@ trigger-deploy-frontend:
     strategy: depend
   variables:
     DOCKER_REGISTRY_IMAGE: $CI_REGISTRY_IMAGE
-    DOCKER_IMAGE_TAG: $CI_COMMIT_SHA
+    DOCKER_IMAGE_TAG: $NEW_TAG
     DEPLOY_COMPONENT: frontend
     DOCKER_REGISTRY_USER: $CI_REGISTRY_USER
     DOCKER_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
