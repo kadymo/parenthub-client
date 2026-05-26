@@ -141,9 +141,12 @@ trigger-deploy-frontend:
   trigger:
     project: jala-university1/cohort-4/PT.CO.CSSD-245.GA.T1.26.M2/SB/equipe-3/ansible-playbooks
     branch: main
+    strategy: depend
   variables:
     DOCKER_REGISTRY_IMAGE: $CI_REGISTRY_IMAGE
     DOCKER_IMAGE_TAG: $CI_COMMIT_SHA
     DEPLOY_COMPONENT: frontend
+    DOCKER_REGISTRY_USER: $CI_REGISTRY_USER
+    DOCKER_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
   rules:
     - if: $CI_COMMIT_BRANCH == 'main'
