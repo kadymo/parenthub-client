@@ -108,7 +108,6 @@ Create a `.env` file based on `.env.example`:
 ```bash
 cp .env.example .env
 ```
-
 ### 4. Run Development Server
 
 ```bash
