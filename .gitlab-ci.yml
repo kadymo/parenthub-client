@@ -171,6 +171,9 @@ docker-build-push:
 
 trigger-deploy-frontend:
   stage: deploy
+  needs:
+    - job: docker-build-push
+      artifacts: true
   trigger:
     project: jala-university1/cohort-4/PT.CO.CSSD-245.GA.T1.26.M2/SB/equipe-3/ansible-playbooks
     branch: main
