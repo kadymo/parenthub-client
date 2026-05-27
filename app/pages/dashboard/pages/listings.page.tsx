@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/context/auth/auth.context';
+import { UserRole } from '@/types/user-role.enum';
 import listingService from '@/services/listing/listing.service';
 import type { ListingResponse } from '@/services/listing/listing.service';
 import { FiPlusCircle, FiPackage, FiFilter } from 'react-icons/fi';
@@ -11,7 +12,7 @@ export default function SellerListingsPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const isSeller = user?.role === 'SELLER';
+  const isSeller = user?.role === UserRole.SELLER;
 
   const [listings, setListings] = useState<ListingResponse[]>([]);
   const [loading, setLoading] = useState(isSeller);
