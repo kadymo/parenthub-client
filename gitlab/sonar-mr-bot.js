@@ -5,7 +5,7 @@ const GITLAB_TOKEN = process.env.GITLAB_TOKEN;
 const PROJECT_ID = process.env.CI_PROJECT_ID;
 const MR_IID = process.env.CI_MERGE_REQUEST_IID;
 
-const PROJECT_KEY = 'salt-daddy-front';
+const PROJECT_KEY = 'parenthub-front';
 
 const BOT_MARKER = '<!-- SONAR_MR_BOT -->';
 
