@@ -46,8 +46,7 @@ async function getSonarIssues() {
 async function getQualityGate() {
   const url =
       `${SONAR_URL}/api/qualitygates/project_status?` +
-      `projectKey=${PROJECT_KEY}` +
-      `&pullRequest=${MR_IID}`;
+      `projectKey=${PROJECT_KEY}` //+ `&pullRequest=${MR_IID}`;
 
   const res = await fetch(url, {
     headers: authHeader,
