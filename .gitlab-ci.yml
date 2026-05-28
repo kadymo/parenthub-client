@@ -4,10 +4,10 @@ stages:
   - install
   - build
   - test
-  - review
   - docker-build
   - docker-push
   - build-sonar
+  - review
   - deploy
 
 variables:
