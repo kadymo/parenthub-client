@@ -16,7 +16,7 @@ const COMMENTS = [
     'Esse código passou na vibe check ✅',
     'Gostei desse trecho. Tem personalidade.',
     'Aqui mora um possível bug… ou talvez não 👀',
-    'Não sei explicar, mas esse trecho tem energia de sexta-feira às 18h',
+    'Não sei explicar, mas esse trecho tem energia de sexta às 18h',
     'Talvez valha uma segunda olhada aqui',
     'Código limpo. Meu gato aprovaria 🐈',
     'Interessante… isso já foi testado em produção “sem querer”?',
@@ -45,8 +45,14 @@ async function gitlabFetch(url, options = {}) {
     return text ? JSON.parse(text) : null;
 }
 
-function getRandomItem(array) {
+function randomItem(array) {
     return array[Math.floor(Math.random() * array.length)];
+}
+
+async function getMR() {
+    const url = `https://gitlab.com/api/v4/projects/${PROJECT_ID}/merge_requests/${MR_IID}`;
+
+    return await gitlabFetch(url);
 }
 
 async function getMRChanges() {
@@ -55,39 +61,54 @@ async function getMRChanges() {
     return await gitlabFetch(url);
 }
 
-function extractRandomLine(change) {
-    const diffLines = change.diff
-        .split('\n')
-        .filter(
-            (line) =>
-                line.startsWith('+') &&
-                !line.startsWith('+++') &&
-                line.trim() !== '+'
+function getAddedLines(change) {
+    const lines = change.diff.split('\n');
+
+    const added = [];
+    let newLine = 0;
+
+    for (const line of lines) {
+        // Parse @@ hunk headers
+        const match = line.match(
+            /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/
         );
 
-    if (diffLines.length === 0) {
-        return null;
+        if (match) {
+            newLine = parseInt(match[1], 10);
+            continue;
+        }
+
+        if (line.startsWith('+') && !line.startsWith('+++')) {
+            added.push({
+                content: line.substring(1).trim(),
+                lineNumber: newLine,
+            });
+
+            newLine++;
+            continue;
+        }
+
+        if (!line.startsWith('-')) {
+            newLine++;
+        }
     }
 
-    const randomLine =
-        diffLines[Math.floor(Math.random() * diffLines.length)];
-
-    return randomLine.substring(1).trim();
+    return added;
 }
 
-async function createDiscussion(change, body) {
+async function createDiscussion(change, diffRefs, line, body) {
     const url = `https://gitlab.com/api/v4/projects/${PROJECT_ID}/merge_requests/${MR_IID}/discussions`;
 
     const payload = {
         body: `${BOT_MARKER}\n${body}`,
         position: {
             position_type: 'text',
-            base_sha: change.diff_refs.base_sha,
-            start_sha: change.diff_refs.start_sha,
-            head_sha: change.diff_refs.head_sha,
-            new_path: change.new_path,
+            base_sha: diffRefs.base_sha,
+            start_sha: diffRefs.start_sha,
+            head_sha: diffRefs.head_sha,
             old_path: change.old_path,
-            new_line: 1,
+            new_path: change.new_path,
+            new_line: line,
         },
     };
 
@@ -97,70 +118,80 @@ async function createDiscussion(change, body) {
             body: JSON.stringify(payload),
         });
 
-        console.log(`Comment added to ${change.new_path}`);
+        console.log(
+            `Commented ${change.new_path}:${line}`
+        );
     } catch (error) {
         console.error(
-            `Failed to comment on ${change.new_path}:`,
+            `Failed on ${change.new_path}:${line}`,
             error.message
         );
     }
 }
 
 async function main() {
-    const mr = await getMRChanges();
+    const [mr, mrChanges] = await Promise.all([
+        getMR(),
+        getMRChanges(),
+    ]);
 
-    const validChanges = mr.changes.filter(
+    const diffRefs = mr.diff_refs;
+
+    if (!diffRefs) {
+        throw new Error(
+            'Could not get MR diff_refs'
+        );
+    }
+
+    const codeFiles = mrChanges.changes.filter(
         (change) =>
-            change.new_path.endsWith('.ts') ||
-            change.new_path.endsWith('.tsx') ||
-            change.new_path.endsWith('.js') ||
-            change.new_path.endsWith('.jsx')
+            /\.(js|jsx|ts|tsx)$/.test(change.new_path)
     );
 
-    if (validChanges.length === 0) {
-        console.log('No valid code files found.');
+    if (codeFiles.length === 0) {
+        console.log('No code files changed.');
         return;
     }
 
-    const numberOfComments = Math.min(
-        3,
-        validChanges.length
-    );
-
-    const shuffled = [...validChanges].sort(
+    const shuffled = [...codeFiles].sort(
         () => Math.random() - 0.5
     );
 
-    const selectedChanges = shuffled.slice(
-        0,
-        numberOfComments
-    );
+    const selectedFiles = shuffled.slice(0, 3);
 
-    for (const change of selectedChanges) {
-        const randomCode = extractRandomLine(change);
+    for (const file of selectedFiles) {
+        const addedLines = getAddedLines(file);
 
-        if (!randomCode) {
+        if (addedLines.length === 0) {
             continue;
         }
 
-        const comment = getRandomItem(COMMENTS);
+        const randomLine =
+            randomItem(addedLines);
 
-        const body = `💬 **Random Review Bot**
+        const comment = randomItem(COMMENTS);
+
+        const body = `## 🤖 Punk Review
 
 ${comment}
 
 \`\`\`
-${randomCode}
+${randomLine.content}
 \`\`\`
 `;
 
-        await createDiscussion(change, body);
+        await createDiscussion(
+            file,
+            diffRefs,
+            randomLine.lineNumber,
+            body
+        );
     }
 
-    console.log('Random review completed.');
+    console.log('Punk bot finished.');
 }
 
-main().catch((error) => {
-    console.error(error);
+main().catch((err) => {
+    console.error(err);
     process.exit(1);
 });
