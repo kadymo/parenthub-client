@@ -521,6 +521,219 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/conversations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List conversations for authenticated user */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ConversationResponse'][];
+          };
+        };
+      };
+    };
+    put?: never;
+    /** Start conversation */
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['ConversationCreateRequest'];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ConversationResponse'];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/conversations/unread-count': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get global unread messages count for authenticated user */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': {
+              count?: number;
+            };
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/conversations/{conversationId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get conversation details */
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          conversationId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['ConversationResponse'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/conversations/{conversationId}/messages': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get paginated messages for conversation */
+    get: {
+      parameters: {
+        query?: {
+          page?: components['parameters']['Page'];
+          size?: components['parameters']['Size'];
+        };
+        header?: never;
+        path: {
+          conversationId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['MessagePageResponse'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/conversations/{conversationId}/read': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Mark messages as read */
+    patch: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          conversationId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+      };
+    };
+    trace?: never;
+  };
   '/orders': {
     parameters: {
       query?: never;
@@ -657,13 +870,14 @@ export interface components {
       phone?: string;
     };
     UserResponse: {
+      /** Format: uuid */
       id?: string;
       name?: string;
+      /** Format: email */
       email?: string;
+      picture?: string;
       /** @enum {string} */
-      status?: 'ONLINE' | 'OFFLINE';
-      /** Format: date-time */
-      createdAt?: string;
+      role?: 'BUYER' | 'SELLER' | 'ADMIN';
     };
     AddressRequest: {
       zipCode?: string;
@@ -712,6 +926,52 @@ export interface components {
     PaymentRequest: {
       /** @enum {string} */
       paymentMethod?: 'CREDIT_CARD' | 'PIX';
+    };
+    ConversationResponse: {
+      /** Format: uuid */
+      id?: string;
+      /** Format: uuid */
+      listingId?: string;
+      listingTitle?: string;
+      listingDescription?: string;
+      /** Format: double */
+      listingPrice?: number;
+      listingModality?: string;
+      listingThumbnail?: string;
+      buyer?: components['schemas']['UserResponse'];
+      seller?: components['schemas']['UserResponse'];
+      /** Format: date-time */
+      createdAt?: string;
+      lastMessage?: components['schemas']['MessageResponse'];
+      unreadCount?: number;
+    };
+    MessageResponse: {
+      /** Format: uuid */
+      id?: string;
+      /** Format: uuid */
+      conversationId?: string;
+      /** Format: uuid */
+      senderId?: string;
+      senderName?: string;
+      senderPicture?: string;
+      content?: string;
+      isRead?: boolean;
+      /** Format: date-time */
+      createdAt?: string;
+    };
+    ConversationCreateRequest: {
+      /** Format: uuid */
+      listingId: string;
+    };
+    MessageCreateRequest: {
+      content: string;
+    };
+    MessagePageResponse: {
+      content?: components['schemas']['MessageResponse'][];
+      totalPages?: number;
+      totalElements?: number;
+      size?: number;
+      number?: number;
     };
   };
   responses: {

@@ -38,6 +38,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 import { AuthProvider } from '@/context/auth/auth.context';
 import { Auth0Provider } from '@auth0/auth0-react';
+import { WebSocketProvider } from '@/context/websocket.context';
+import { Toaster } from 'react-hot-toast';
 
 export default function App() {
   return (
@@ -50,7 +52,10 @@ export default function App() {
       }}
     >
       <AuthProvider>
-        <Outlet />
+        <WebSocketProvider>
+          <Outlet />
+          <Toaster />
+        </WebSocketProvider>
       </AuthProvider>
     </Auth0Provider>
   );

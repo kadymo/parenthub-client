@@ -71,9 +71,15 @@ export class FetchHttpClient implements HttpClient {
         duration: `${duration.toFixed(2)}ms`,
       });
 
-      // Handle 204 No Content
-      const resultData =
-        response.status === 204 ? ({} as T) : await response.json();
+      // Handle empty bodies (204 No Content OR 200/other with no body)
+      const contentType = response.headers.get('Content-Type') ?? '';
+      const contentLength = response.headers.get('Content-Length');
+      const hasBody =
+        response.status !== 204 &&
+        contentLength !== '0' &&
+        contentType.includes('application/json');
+
+      const resultData = hasBody ? await response.json() : ({} as T);
 
       return {
         data: resultData,

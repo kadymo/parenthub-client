@@ -8,6 +8,16 @@ export interface AdminMetrics {
   pendingSellerRequests: number;
 }
 
+export interface SellerApplicationResponse {
+  id: string;
+  storeName: string;
+  description: string;
+  phoneNumber: string;
+  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  rejectionReason?: string;
+  createdAt: string;
+}
+
 class AdminService {
   async getMetrics(token: string): Promise<AdminMetrics> {
     return api.get<AdminMetrics>('/admin/metrics', {
@@ -36,6 +46,27 @@ class AdminService {
         Authorization: `Bearer ${token}`,
       },
     })
+  }
+  async getPendingSellerApplications(token: string): Promise<SellerApplicationResponse[]> {
+    return api.get<SellerApplicationResponse[]>('/admin/seller-applications', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+  async approveSellerApplication(applicationId: string, token: string): Promise<void> {
+    await api.put(`/admin/seller-applications/${applicationId}/approve`, {}, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+  async rejectSellerApplication(applicationId: string, rejectionReason: string, token: string): Promise<void> {
+    await api.put(`/admin/seller-applications/${applicationId}/reject`, { rejectionReason }, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
   }
 }
 

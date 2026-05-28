@@ -16,7 +16,7 @@ import {
 import { cn } from '@/utils/cn';
 import { FEATURE_FLAGS } from '@/utils/feature-flags';
 import { useDashboardMenuItems } from '@/hooks/use-dashboard-menu-items.hook';
-import {DiDebian} from "react-icons/di";
+import { UserRole } from '@/types/user-role.enum';
 
 export function Header() {
   const { user, logout, isAuthenticated } = useAuth();
@@ -91,7 +91,8 @@ export function Header() {
           {isAuthenticated ? (
             <>
               <div className="hidden md:flex items-center gap-4 border-r border-white/10 pr-6">
-                {(user?.role === 'SELLER' || user?.role === 'ADMIN') &&
+                {(user?.role === UserRole.SELLER ||
+                  user?.role === UserRole.ADMIN) &&
                   FEATURE_FLAGS.MARKETPLACE_CREATE && (
                     <Link
                       to="/dashboard/create-listing"
@@ -115,19 +116,21 @@ export function Header() {
 
               <div className="relative hidden lg:block">
                 <button
-                    onClick={() => setIsProfileMenuOpen((prev) => !prev)}
-                    className="flex items-center gap-3 bg-white/5 p-1.5 pr-4 rounded-full border border-white/10 hover:bg-white/10 transition-all"
+                  onClick={() => setIsProfileMenuOpen((prev) => !prev)}
+                  className="flex items-center gap-3 bg-white/5 p-1.5 pr-4 rounded-full border border-white/10 hover:bg-white/10 transition-all"
                 >
                   <div className="w-9 h-9 rounded-full overflow-hidden border border-primary/20 bg-surface-800 flex items-center justify-center shrink-0 relative">
                     {user?.picture ? (
-                        <img
-                            src={user.picture}
-                            alt={user.name}
-                            className="w-full h-full object-cover relative z-10"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).classList.add('hidden');
-                            }}
-                        />
+                      <img
+                        src={user.picture}
+                        alt={user.name}
+                        className="w-full h-full object-cover relative z-10"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).classList.add(
+                            'hidden'
+                          );
+                        }}
+                      />
                     ) : null}
 
                     <FiUser className="text-lg text-surface-400 absolute" />
@@ -138,57 +141,46 @@ export function Header() {
                       {user?.name}
                     </p>
                     <p className="text-[10px] text-surface-500 truncate uppercase tracking-wider mt-0.5">
-                      {user?.role === 'ADMIN'
-                          ? 'Administrador'
-                          : user?.role === 'SELLER'
-                              ? t('dashboard.role.parent')
-                              : t('dashboard.role.child')}
+                      {user?.role === UserRole.ADMIN
+                        ? 'Administrador'
+                        : user?.role === UserRole.SELLER
+                          ? t('dashboard.role.parent')
+                          : t('dashboard.role.child')}
                     </p>
                   </div>
                 </button>
 
                 {isProfileMenuOpen && (
-                    <div className="absolute right-0 top-[calc(100%+12px)] w-64 bg-secondary border border-white/10 rounded-3xl shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-                      <div className="p-4 border-b border-white/10">
-                        <p className="text-sm font-bold text-white truncate">
-                          {user?.name}
-                        </p>
-                        <p className="text-xs text-surface-500">
-                          {user?.email}
-                        </p>
-                      </div>
-
-                      <div className="p-2">
-                        <Link
-                            to="/dashboard/profile"
-                            onClick={() => setIsProfileMenuOpen(false)}
-                            className="flex items-center gap-3 px-4 py-3 rounded-2xl text-surface-300 hover:bg-white/5 hover:text-white transition-all"
-                        >
-                          <FiUser className="text-lg" />
-                          Profile
-                        </Link>
-
-                        <Link
-                            to="/become-seller"
-                            onClick={() => setIsProfileMenuOpen(false)}
-                            className="flex items-center gap-3 px-4 py-3 rounded-2xl text-surface-300 hover:bg-white/5 hover:text-white transition-all"
-                        >
-                          <DiDebian className="text-lg" />
-                          Become a seller
-                        </Link>
-
-                        <button
-                            onClick={() => {
-                              setIsProfileMenuOpen(false);
-                              logout();
-                            }}
-                            className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-error/70 hover:bg-error/10 hover:text-error transition-all"
-                        >
-                          <FiLogOut className="text-lg" />
-                          {t('dashboard.menu.logout')}
-                        </button>
-                      </div>
+                  <div className="absolute right-0 top-[calc(100%+12px)] w-64 bg-secondary border border-white/10 rounded-3xl shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+                    <div className="p-4 border-b border-white/10">
+                      <p className="text-sm font-bold text-white truncate">
+                        {user?.name}
+                      </p>
+                      <p className="text-xs text-surface-500">{user?.email}</p>
                     </div>
+
+                    <div className="p-2">
+                      <Link
+                        to="/dashboard/profile"
+                        onClick={() => setIsProfileMenuOpen(false)}
+                        className="flex items-center gap-3 px-4 py-3 rounded-2xl text-surface-300 hover:bg-white/5 hover:text-white transition-all"
+                      >
+                        <FiUser className="text-lg" />
+                        Profile
+                      </Link>
+
+                      <button
+                        onClick={() => {
+                          setIsProfileMenuOpen(false);
+                          logout();
+                        }}
+                        className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-error/70 hover:bg-error/10 hover:text-error transition-all"
+                      >
+                        <FiLogOut className="text-lg" />
+                        {t('dashboard.menu.logout')}
+                      </button>
+                    </div>
+                  </div>
                 )}
               </div>
             </>

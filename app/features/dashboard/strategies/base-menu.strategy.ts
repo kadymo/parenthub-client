@@ -1,4 +1,4 @@
-import { FiHome } from 'react-icons/fi';
+import { FiInbox, FiUser } from 'react-icons/fi';
 import {
   type MenuItem,
   type DashboardMenuStrategy,
@@ -10,11 +10,18 @@ export abstract class BaseMenuStrategy implements DashboardMenuStrategy {
   ): MenuItem[] {
     return [
       {
-        to: '/dashboard',
-        icon: FiHome,
-        label: t('dashboard.menu.home', { defaultValue: 'Início' }),
+        to: '/dashboard/profile',
+        icon: FiUser,
+        label: t('dashboard.menu.profile', { defaultValue: 'Perfil' }),
         show: true,
         end: true,
+      },
+      {
+        to: '/dashboard/chats',
+        icon: FiInbox,
+        label: t('dashboard.menu.messages', { defaultValue: 'Mensagens' }),
+        show: true,
+        end: false,
       },
     ];
   }

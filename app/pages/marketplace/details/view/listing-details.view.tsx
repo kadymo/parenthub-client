@@ -19,12 +19,16 @@ import {
 import listingService, {
   type ListingResponse,
 } from '@/services/listing/listing.service';
+import { conversationService } from '@/services/conversation/conversation.service';
+import { useAuth } from '@/context/auth/auth.context';
 import { ServiceCard } from '@/features/marketplace/components/service-card.component';
+import toast from 'react-hot-toast';
 
 export function ListingDetailsView() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { isAuthenticated, login, getAccessTokenSilently } = useAuth();
 
   const [listing, setListing] = useState<ListingResponse | null>(null);
   const [relatedListings, setRelatedListings] = useState<ListingResponse[]>([]);
@@ -326,7 +330,33 @@ export function ListingDetailsView() {
                     emocional através do ParentHub.
                   </p>
 
-                  <button className="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-bold text-white transition-all flex items-center justify-center gap-2 border border-white/5">
+                  <button
+                    onClick={async () => {
+                      if (!isAuthenticated) {
+                        toast(
+                          'Você precisa entrar na sua conta para enviar mensagens.',
+                          { icon: '🔒' }
+                        );
+                        login();
+                        return;
+                      }
+                      try {
+                        const token = await getAccessTokenSilently();
+                        const conv =
+                          await conversationService.createOrGetConversation(
+                            { listingId: listing.id! },
+                            token
+                          );
+                        navigate('/dashboard/chats', {
+                          state: { activeConversationId: conv.id },
+                        });
+                      } catch (err) {
+                        toast.error('Não foi possível iniciar a conversa');
+                        console.error(err);
+                      }
+                    }}
+                    className="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-bold text-white transition-all flex items-center justify-center gap-2 border border-white/5"
+                  >
                     <FiMessageCircle /> Falar com{' '}
                     {listing.sellerName.split(' ')[0]}
                   </button>
