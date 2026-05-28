@@ -68,7 +68,6 @@ function getAddedLines(change) {
     let newLine = 0;
 
     for (const line of lines) {
-        // Parse @@ hunk headers
         const match = line.match(
             /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/
         );
@@ -96,7 +95,38 @@ function getAddedLines(change) {
     return added;
 }
 
-async function createDiscussion(change, diffRefs, line, body) {
+async function getRandomGif() {
+    try {
+        const theme = 'cat';
+        const url = `https://g.tenor.com/v1/search?q=${theme}&key=LIVDSRZULELA&limit=20`;
+
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (!data.results?.length) {
+            return null;
+        }
+
+        const randomIndex = Math.floor(
+            Math.random() * data.results.length
+        );
+
+        return (
+            data.results[randomIndex]?.media?.[0]?.gif?.url ??
+            null
+        );
+    } catch (error) {
+        console.error('GIF error:', error);
+        return null;
+    }
+}
+
+async function createDiscussion(
+    change,
+    diffRefs,
+    line,
+    body
+) {
     const url = `https://gitlab.com/api/v4/projects/${PROJECT_ID}/merge_requests/${MR_IID}/discussions`;
 
     const payload = {
@@ -169,7 +199,11 @@ async function main() {
         const randomLine =
             randomItem(addedLines);
 
-        const comment = randomItem(COMMENTS);
+        const comment =
+            randomItem(COMMENTS);
+
+        const gifUrl =
+            await getRandomGif();
 
         const body = `## 🤖 Punk Review
 
@@ -178,6 +212,12 @@ ${comment}
 \`\`\`
 ${randomLine.content}
 \`\`\`
+
+${
+            gifUrl
+                ? `![punk cat gif](${gifUrl})`
+                : ''
+        }
 `;
 
         await createDiscussion(

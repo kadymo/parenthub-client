@@ -7,7 +7,6 @@ stages:
   - docker-build
   - docker-push
   - build-sonar
-  - review
   - deploy
 
 variables:
@@ -92,13 +91,11 @@ test-component:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 punk-bot:
-  stage: review
+  stage: build-sonar
   image: node:20
   script:
     - cd ./gitlab || echo "Directory gitlab not found, skipping..."
     - node punk-bot.js
-  dependencies:
-    - build-sonar
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
   allow_failure: true
