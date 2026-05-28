@@ -4,7 +4,6 @@ const SONAR_TOKEN = process.env.SONAR_TOKEN;
 const GITLAB_TOKEN = process.env.GITLAB_TOKEN;
 const PROJECT_ID = process.env.CI_PROJECT_ID;
 const MR_IID = process.env.CI_MERGE_REQUEST_IID;
-const CI_COMMIT_REF_NAME = process.env.CI_COMMIT_REF_NAME;
 
 const PROJECT_KEY = 'parenthub-front';
 
@@ -180,7 +179,7 @@ function formatComment(issues, qualityGate) {
 
   body += `---
 
-🔗 [View full report in SonarQube](${SONAR_URL}/dashboard?id=${PROJECT_KEY}&pullRequest=${MR_IID})
+🔗 [View full report in SonarQube](${SONAR_URL}/dashboard?id=${PROJECT_KEY})
 `;
 
   return body;
