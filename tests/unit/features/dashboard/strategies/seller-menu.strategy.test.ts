@@ -8,9 +8,11 @@ describe('SellerMenuStrategy', () => {
 
     const items = strategy.getMenuItems(t);
 
-    expect(items).toHaveLength(2);
+    expect(items).toHaveLength(3);
     expect(items[0].to).toBe('/dashboard');
     expect(items[1].to).toBe('/dashboard/listings');
     expect(items[1].label).toBe('dashboard.listings.title');
+    expect(items[2].to).toBe('/dashboard/offers');
+    expect(items[2].label).toBe('dashboard.offers.title');
   });
 });

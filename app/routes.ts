@@ -8,6 +8,7 @@ export default [
   route('dashboard', 'pages/dashboard/dashboard-layout.tsx', [
     index('pages/dashboard/pages/home.page.tsx'),
     route('listings', 'pages/dashboard/pages/listings.page.tsx'),
+    route('offers', 'pages/dashboard/pages/offers.page.tsx'),
     route('admin', 'pages/dashboard/pages/admin/admin-dashboard.page.tsx'),
     route('admin/listings', 'pages/dashboard/pages/admin/draft-listings-dashboard.page.tsx'),
   ]),
