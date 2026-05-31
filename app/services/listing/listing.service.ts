@@ -65,15 +65,15 @@ class ListingService {
   }
 
   async getSellerListings(
-      token: string
+    token: string
   ): Promise<PaginatedResponse<ListingResponse>> {
     return api.get<PaginatedResponse<ListingResponse>>(
-        '/listings/me',
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
+      '/listings/me',
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
     );
   }
 
@@ -119,8 +119,14 @@ class ListingService {
     if (params.size !== undefined)
       queryParams.append('size', params.size.toString());
 
+    const config = token
+      ? { headers: { Authorization: `Bearer ${token}` } }
+      : {};
+
     return api.get<PaginatedResponse<ListingResponse>>(
-      `/listings/search?${queryParams.toString()}`);
+      `/listings/search?${queryParams.toString()}`,
+      config
+    );
   }
 }
 

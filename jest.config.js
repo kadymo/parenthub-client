@@ -11,6 +11,7 @@ const config = {
     '@/services/monitoring/logger/logger\\.service':
       '<rootDir>/__mocks__/logger.mock.ts',
     '@/services/api/api\\.service': '<rootDir>/__mocks__/api.mock.ts',
+    '@/context/websocket\\.context': '<rootDir>/__mocks__/websocket.mock.ts',
     '^~/(.*)$': '<rootDir>/app/$1',
     '^@/(.*)$': '<rootDir>/app/$1',
     '^@components/(.*)$': '<rootDir>/app/components/$1',

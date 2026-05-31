@@ -1,4 +1,4 @@
-import {FiShield} from 'react-icons/fi';
+import {FiShield, FiUserCheck} from 'react-icons/fi';
 import {BaseMenuStrategy} from './base-menu.strategy';
 import {type MenuItem} from '../models/dashboard-menu.model';
 import {AiTwotoneInsurance} from "react-icons/ai";
@@ -13,11 +13,18 @@ export class AdminMenuStrategy extends BaseMenuStrategy {
                 icon: FiShield,
                 label: t('admin.dashboard.title', {defaultValue: 'Painel Admin'}),
                 show: true,
+                end: true,
             },
             {
                 to: '/dashboard/admin/listings',
                 icon: AiTwotoneInsurance,
                 label: t('admin.listings.title', {defaultValue: 'Draft Listing'}),
+                show: true,
+            },
+            {
+                to: '/dashboard/admin/seller-requests',
+                icon: FiUserCheck,
+                label: t('admin.seller_requests.title', {defaultValue: 'Solicitações'}),
                 show: true,
             },
         );

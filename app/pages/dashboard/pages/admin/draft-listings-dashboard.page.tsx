@@ -1,14 +1,14 @@
-import {useCallback, useEffect, useState} from 'react';
-import {useAuth} from '@/context/auth/auth.context';
-import type {ListingResponse} from '@/services/listing/listing.service';
+import { useCallback, useEffect, useState } from 'react';
+import { useAuth } from '@/context/auth/auth.context';
+import type { ListingResponse } from '@/services/listing/listing.service';
 
-import {FiCheck, FiChevronLeft, FiChevronRight, FiPackage, FiX,} from 'react-icons/fi';
+import { FiCheck, FiChevronLeft, FiChevronRight, FiPackage, FiX, } from 'react-icons/fi';
 
-import {cn} from '@/utils/cn';
+import { cn } from '@/utils/cn';
 import adminService from "@services/admin/admin.service";
 
 export default function AdminDraftListingsPage() {
-    const {getToken} = useAuth();
+    const { getToken } = useAuth();
 
     const [listings, setListings] = useState<ListingResponse[]>([]);
     const [loading, setLoading] = useState(true);
@@ -17,15 +17,15 @@ export default function AdminDraftListingsPage() {
     const [totalPages, setTotalPages] = useState(0);
 
     const fetchListings = useCallback(
-        async (page = 0) => {
-            setLoading(true);
-
+        async (pageParam = 0) => {
             try {
                 const token = await getToken();
+                setLoading(true);
 
                 const data =
                     await adminService.getAllDraftListings(
-                        token
+                        token,
+                        pageParam
                     );
 
                 setListings(data.content ?? []);
@@ -44,14 +44,17 @@ export default function AdminDraftListingsPage() {
     );
 
     useEffect(() => {
-        fetchListings();
+        const timeoutId = setTimeout(() => {
+            void fetchListings();
+        }, 0);
+        return () => clearTimeout(timeoutId);
     }, [fetchListings]);
 
     const handleApprove = async (id: string) => {
         try {
             const token = await getToken();
 
-             await adminService.approveListing(id, token).catch(() => null);;
+            await adminService.approveListing(id, token).catch(() => null);;
 
             setListings((prev) =>
                 prev.filter((listing) => listing.id !== id)
@@ -87,13 +90,13 @@ export default function AdminDraftListingsPage() {
     };
 
     return (
-        <div className="max-w-7xl mx-auto px-6 py-10">
-            <div className="mb-8">
-                <h1 className="text-4xl font-black text-white">
+        <div className="space-y-8 animate-fade-in">
+            <div>
+                <h1 className="text-3xl font-bold text-white mb-2">
                     Draft Listings
                 </h1>
 
-                <p className="text-surface-400 mt-2">
+                <p className="text-surface-400">
                     Review and moderate seller listings.
                 </p>
             </div>
@@ -109,7 +112,7 @@ export default function AdminDraftListingsPage() {
                 </div>
             ) : listings.length === 0 ? (
                 <div className="bg-white/5 border border-dashed border-white/10 rounded-[40px] p-20 text-center">
-                    <FiPackage className="mx-auto text-5xl text-surface-600 mb-4"/>
+                    <FiPackage className="mx-auto text-5xl text-surface-600 mb-4" />
 
                     <h2 className="text-2xl font-bold text-white mb-2">
                         No draft listings
@@ -136,7 +139,7 @@ export default function AdminDraftListingsPage() {
                                         />
                                     ) : (
                                         <div className="w-full h-full flex items-center justify-center">
-                                            <FiPackage className="text-4xl text-surface-700"/>
+                                            <FiPackage className="text-4xl text-surface-700" />
                                         </div>
                                     )}
                                 </div>
@@ -148,9 +151,9 @@ export default function AdminDraftListingsPage() {
                                         </h3>
 
                                         <span className="text-primary font-bold">
-                      $
+                                            $
                                             {listing.price.toFixed(2)}
-                    </span>
+                                        </span>
                                     </div>
 
                                     <p className="text-surface-400 text-sm line-clamp-2 mb-4">
@@ -168,7 +171,7 @@ export default function AdminDraftListingsPage() {
                                             }
                                             className="flex items-center justify-center gap-2 py-3 rounded-2xl bg-green-500/15 text-green-400 border border-green-500/20 hover:bg-green-500/20 transition-colors font-semibold"
                                         >
-                                            <FiCheck/>
+                                            <FiCheck />
                                             Approve
                                         </button>
 
@@ -178,7 +181,7 @@ export default function AdminDraftListingsPage() {
                                             }
                                             className="flex items-center justify-center gap-2 py-3 rounded-2xl bg-red-500/15 text-red-400 border border-red-500/20 hover:bg-red-500/20 transition-colors font-semibold"
                                         >
-                                            <FiX/>
+                                            <FiX />
                                             Decline
                                         </button>
                                     </div>
@@ -196,7 +199,7 @@ export default function AdminDraftListingsPage() {
                                 disabled={currentPage === 0}
                                 className="p-3 rounded-xl bg-white/5 border border-white/10 text-white disabled:opacity-30"
                             >
-                                <FiChevronLeft/>
+                                <FiChevronLeft />
                             </button>
 
                             <div className="flex gap-2">
@@ -227,7 +230,7 @@ export default function AdminDraftListingsPage() {
                                 }
                                 className="p-3 rounded-xl bg-white/5 border border-white/10 text-white disabled:opacity-30"
                             >
-                                <FiChevronRight/>
+                                <FiChevronRight />
                             </button>
                         </div>
                     )}

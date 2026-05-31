@@ -20,6 +20,7 @@ interface AuthContextType {
   getAccessTokenSilently: () => Promise<string>; // mantido
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext<AuthContextType | undefined>(
   undefined
 );
@@ -72,12 +73,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login,
       logout,
       getToken,
+      getAccessTokenSilently
     ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {

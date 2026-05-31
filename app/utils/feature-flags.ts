@@ -4,7 +4,9 @@ const viteEnv =
     : undefined;
 
 function readFlag(name: string): boolean {
-  const raw = viteEnv?.[name] ?? process.env[name];
+  const raw =
+    viteEnv?.[name] ??
+    (typeof process !== 'undefined' ? process.env[name] : undefined);
   return String(raw).toLowerCase() === 'true';
 }
 

@@ -14,5 +14,5 @@ export function useDashboardMenuItems() {
     console.log(`TOMO CHAAAAAN ${JSON.stringify(user)}`)
     const strategy = DashboardMenuFactory.getStrategy(user?.role);
     return strategy.getMenuItems(t);
-  }, [user?.role, t]);
+  }, [user, t]);
 }

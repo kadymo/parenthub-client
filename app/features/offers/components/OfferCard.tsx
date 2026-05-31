@@ -19,7 +19,7 @@ export const OfferCard: React.FC<OfferCardProps> = ({ offer, onAccept, onReject 
     setLoading(true);
     try {
       await onAccept(offer.id);
-    } catch (err) {
+    } catch {
       // Error handled by hook
     } finally {
       setLoading(false);
@@ -32,7 +32,7 @@ export const OfferCard: React.FC<OfferCardProps> = ({ offer, onAccept, onReject 
     try {
       await onReject(offer.id, rejectionReason);
       setIsRejecting(false);
-    } catch (err) {
+    } catch {
       // Error handled by hook
     } finally {
       setLoading(false);
@@ -81,7 +81,7 @@ export const OfferCard: React.FC<OfferCardProps> = ({ offer, onAccept, onReject 
           {offer.message && (
             <div className="flex gap-2 p-3 bg-white/5 rounded-xl border border-white/5">
               <FiMessageSquare className="text-primary mt-1 shrink-0" />
-              <p className="text-sm text-surface-300 italic">"{offer.message}"</p>
+              <p className="text-sm text-surface-300 italic">&quot;{offer.message}&quot;</p>
             </div>
           )}
           {offer.rejectionReason && (
