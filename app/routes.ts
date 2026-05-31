@@ -8,6 +8,7 @@ export default [
     route('listings', 'pages/dashboard/pages/listings.page.tsx'),
     route('become-seller', 'pages/dashboard/pages/become-seller.page.tsx'),
     route('profile', 'pages/dashboard/pages/profile.page.tsx'),
+    route('offers', 'pages/dashboard/pages/offers.page.tsx'),
     route('admin', 'pages/dashboard/pages/admin/admin-dashboard.page.tsx'),
     route(
       'admin/listings',

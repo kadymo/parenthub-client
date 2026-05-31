@@ -26,8 +26,9 @@ class AdminService {
       },
     });
   }
-  async getAllDraftListings(token: string): Promise<PaginatedResponse<ListingResponse>> {
+  async getAllDraftListings(token: string, page = 0, size = 10): Promise<PaginatedResponse<ListingResponse>> {
     return api.get('/admin/seller-listings', {
+      params: { page: String(page), size: String(size) },
       headers: {
         Authorization: `Bearer ${token}`,
       },

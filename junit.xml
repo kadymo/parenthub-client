@@ -1,72 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="17" failures="1" errors="0" time="16.455">
-  <testsuite name="BuyerMenuStrategy" errors="0" failures="0" skipped="0" timestamp="2026-05-25T11:17:03" time="10.7" tests="1">
-    <testcase classname="BuyerMenuStrategy should return base menu items" name="BuyerMenuStrategy should return base menu items" time="0.01">
+<testsuites name="jest tests" tests="42" failures="0" errors="0" time="29.37">
+  <testsuite name="AdminDashboardPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="20.092" tests="4">
+    <testcase classname="AdminDashboardPage should show all metric cards with correct values" name="AdminDashboardPage should show all metric cards with correct values" time="0.556">
+    </testcase>
+    <testcase classname="AdminDashboardPage should have a link to seller requests in the pending requests card" name="AdminDashboardPage should have a link to seller requests in the pending requests card" time="0.287">
+    </testcase>
+    <testcase classname="AdminDashboardPage should redirect non-admins to general dashboard" name="AdminDashboardPage should redirect non-admins to general dashboard" time="0.042">
+    </testcase>
+    <testcase classname="AdminDashboardPage should show error message when metrics fetch fails" name="AdminDashboardPage should show error message when metrics fetch fails" time="0.048">
     </testcase>
   </testsuite>
-  <testsuite name="Testimonial Mock Factory" errors="0" failures="0" skipped="0" timestamp="2026-05-25T11:17:03" time="10.949" tests="6">
-    <testcase classname="Testimonial Mock Factory should create a testimonial with default values" name="Testimonial Mock Factory should create a testimonial with default values" time="0.012">
+  <testsuite name="ProtectedRoute" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="20.124" tests="3">
+    <testcase classname="ProtectedRoute should render children when authenticated" name="ProtectedRoute should render children when authenticated" time="0.193">
     </testcase>
-    <testcase classname="Testimonial Mock Factory should create a testimonial with custom values" name="Testimonial Mock Factory should create a testimonial with custom values" time="0.001">
+    <testcase classname="ProtectedRoute should redirect to login when unauthenticated" name="ProtectedRoute should redirect to login when unauthenticated" time="0.097">
     </testcase>
-    <testcase classname="Testimonial Mock Factory should create multiple testimonials" name="Testimonial Mock Factory should create multiple testimonials" time="0.003">
-    </testcase>
-    <testcase classname="Testimonial Mock Factory should have correct Portuguese testimonials data" name="Testimonial Mock Factory should have correct Portuguese testimonials data" time="0.003">
-    </testcase>
-    <testcase classname="Testimonial Mock Factory should have correct English testimonials data" name="Testimonial Mock Factory should have correct English testimonials data" time="0.001">
-    </testcase>
-    <testcase classname="Testimonial Mock Factory should have matching avatar values across languages" name="Testimonial Mock Factory should have matching avatar values across languages" time="0.001">
+    <testcase classname="ProtectedRoute should render loading state while auth is loading" name="ProtectedRoute should render loading state while auth is loading" time="0.036">
     </testcase>
   </testsuite>
-  <testsuite name="SellerMenuStrategy" errors="0" failures="0" skipped="0" timestamp="2026-05-25T11:17:03" time="11.075" tests="1">
-    <testcase classname="SellerMenuStrategy should return base items plus listings" name="SellerMenuStrategy should return base items plus listings" time="0.014">
+  <testsuite name="ProfileView" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="20.851" tests="3">
+    <testcase classname="ProfileView should render the profile information" name="ProfileView should render the profile information" time="0.212">
+    </testcase>
+    <testcase classname="ProfileView should call logout when clicking the logout button" name="ProfileView should call logout when clicking the logout button" time="0.361">
+    </testcase>
+    <testcase classname="ProfileView should render fallback values when user is null" name="ProfileView should render fallback values when user is null" time="0.025">
     </testcase>
   </testsuite>
-  <testsuite name="Lógica de exemplo" errors="0" failures="0" skipped="0" timestamp="2026-05-25T11:17:03" time="11.136" tests="1">
-    <testcase classname="Lógica de exemplo deve somar corretamente" name="Lógica de exemplo deve somar corretamente" time="0.008">
+  <testsuite name="LoginPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="20.989" tests="4">
+    <testcase classname="LoginPage should render the login card correctly" name="LoginPage should render the login card correctly" time="0.56">
+    </testcase>
+    <testcase classname="LoginPage should call login when clicking the login button" name="LoginPage should call login when clicking the login button" time="0.172">
+    </testcase>
+    <testcase classname="LoginPage should disable button and show loading text when isLoading is true" name="LoginPage should disable button and show loading text when isLoading is true" time="0.081">
+    </testcase>
+    <testcase classname="LoginPage should redirect to home when user is authenticated" name="LoginPage should redirect to home when user is authenticated" time="0.046">
     </testcase>
   </testsuite>
-  <testsuite name="AdminMenuStrategy" errors="0" failures="1" skipped="0" timestamp="2026-05-25T11:17:03" time="14.021" tests="1">
-    <testcase classname="AdminMenuStrategy should return base items plus admin dashboard" name="AdminMenuStrategy should return base items plus admin dashboard" time="0.007">
-      <failure>Error: expect(received).toHaveLength(expected)
-
-Expected length: 2
-Received length: 3
-Received array:  [{&quot;end&quot;: true, &quot;icon&quot;: [Function FiHome], &quot;label&quot;: &quot;dashboard.menu.home&quot;, &quot;show&quot;: true, &quot;to&quot;: &quot;/dashboard&quot;}, {&quot;icon&quot;: [Function FiShield], &quot;label&quot;: &quot;admin.dashboard.title&quot;, &quot;show&quot;: true, &quot;to&quot;: &quot;/dashboard/admin&quot;}, {&quot;icon&quot;: [Function AiTwotoneInsurance], &quot;label&quot;: &quot;admin.listings.title&quot;, &quot;show&quot;: true, &quot;to&quot;: &quot;/dashboard/admin/listings&quot;}]
-    at Object.&lt;anonymous&gt; (/home/matheusvictor/Documents/jala/salt_daddy/tests/unit/features/dashboard/strategies/admin-menu.strategy.test.ts:11:19)
-    at Promise.finally.completed (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)
-    at new Promise (&lt;anonymous&gt;)
-    at callAsyncCircusFn (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)
-    at _callCircusTest (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-circus/build/jestAdapterInit.js:1007:40)
-    at processTicksAndRejections (node:internal/process/task_queues:103:5)
-    at _runTest (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-circus/build/jestAdapterInit.js:947:3)
-    at /home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-circus/build/jestAdapterInit.js:849:7
-    at _runTestsForDescribeBlock (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-circus/build/jestAdapterInit.js:862:11)
-    at _runTestsForDescribeBlock (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-circus/build/jestAdapterInit.js:857:11)
-    at run (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-circus/build/jestAdapterInit.js:761:3)
-    at runAndTransformResultsToJestFormat (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-circus/build/jestAdapterInit.js:1918:21)
-    at jestAdapter (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-circus/build/runner.js:101:19)
-    at runTestInternal (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-runner/build/testWorker.js:275:16)
-    at runTest (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-runner/build/testWorker.js:343:7)
-    at Object.worker (/home/matheusvictor/Documents/jala/salt_daddy/node_modules/jest-runner/build/testWorker.js:497:12)</failure>
+  <testsuite name="SellerListingsPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="21.049" tests="3">
+    <testcase classname="SellerListingsPage should show Create Listing button for sellers" name="SellerListingsPage should show Create Listing button for sellers" time="0.293">
+    </testcase>
+    <testcase classname="SellerListingsPage should redirect non-sellers to general dashboard" name="SellerListingsPage should redirect non-sellers to general dashboard" time="0.064">
+    </testcase>
+    <testcase classname="SellerListingsPage should navigate to create listing page on button click" name="SellerListingsPage should navigate to create listing page on button click" time="0.303">
     </testcase>
   </testsuite>
-  <testsuite name="DashboardMenuFactory" errors="0" failures="0" skipped="0" timestamp="2026-05-25T11:17:03" time="14.289" tests="4">
-    <testcase classname="DashboardMenuFactory should return BuyerMenuStrategy for BUYER role" name="DashboardMenuFactory should return BuyerMenuStrategy for BUYER role" time="0.006">
-    </testcase>
-    <testcase classname="DashboardMenuFactory should return SellerMenuStrategy for SELLER role" name="DashboardMenuFactory should return SellerMenuStrategy for SELLER role" time="0">
-    </testcase>
-    <testcase classname="DashboardMenuFactory should return AdminMenuStrategy for ADMIN role" name="DashboardMenuFactory should return AdminMenuStrategy for ADMIN role" time="0.001">
-    </testcase>
-    <testcase classname="DashboardMenuFactory should return BuyerMenuStrategy by default or unknown role" name="DashboardMenuFactory should return BuyerMenuStrategy by default or unknown role" time="0.001">
+  <testsuite name="Logo Component" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="21.155" tests="1">
+    <testcase classname="Logo Component should render the logo image" name="Logo Component should render the logo image" time="0.239">
     </testcase>
   </testsuite>
-  <testsuite name="AuthContext hook contract" errors="0" failures="0" skipped="0" timestamp="2026-05-25T11:17:03" time="14.955" tests="3">
-    <testcase classname="AuthContext hook contract should throw when useAuth is used outside provider" name="AuthContext hook contract should throw when useAuth is used outside provider" time="0.055">
+  <testsuite name="BecomeSellerPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="22.605" tests="8">
+    <testcase classname="BecomeSellerPage renders the seller application form correctly" name="BecomeSellerPage renders the seller application form correctly" time="0.431">
     </testcase>
-    <testcase classname="AuthContext hook contract should expose the provided auth state" name="AuthContext hook contract should expose the provided auth state" time="0.018">
+    <testcase classname="BecomeSellerPage redirects to /profile when user is already a seller" name="BecomeSellerPage redirects to /profile when user is already a seller" time="0.032">
     </testcase>
-    <testcase classname="AuthContext hook contract should call login and logout actions from context value" name="AuthContext hook contract should call login and logout actions from context value" time="0.102">
+    <testcase classname="BecomeSellerPage submits the form, shows success, and navigates after 2s" name="BecomeSellerPage submits the form, shows success, and navigates after 2s" time="0.653">
+    </testcase>
+    <testcase classname="BecomeSellerPage shows error message from AppError" name="BecomeSellerPage shows error message from AppError" time="0.127">
+    </testcase>
+    <testcase classname="BecomeSellerPage shows generic error message" name="BecomeSellerPage shows generic error message" time="0.122">
+    </testcase>
+    <testcase classname="BecomeSellerPage falls back to default error message" name="BecomeSellerPage falls back to default error message" time="0.112">
+    </testcase>
+    <testcase classname="BecomeSellerPage shows loading indicator and disables button" name="BecomeSellerPage shows loading indicator and disables button" time="0.126">
+    </testcase>
+    <testcase classname="BecomeSellerPage clears error message on new submission" name="BecomeSellerPage clears error message on new submission" time="0.159">
+    </testcase>
+  </testsuite>
+  <testsuite name="MarketplaceView" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="23.08" tests="5">
+    <testcase classname="MarketplaceView should render search bar and filters" name="MarketplaceView should render search bar and filters" time="0.364">
+    </testcase>
+    <testcase classname="MarketplaceView should trigger search API call with debounce when typing" name="MarketplaceView should trigger search API call with debounce when typing" time="0.623">
+    </testcase>
+    <testcase classname="MarketplaceView should show &quot;Nenhum serviço encontrado&quot; when results are empty" name="MarketplaceView should show &quot;Nenhum serviço encontrado&quot; when results are empty" time="0.486">
+    </testcase>
+    <testcase classname="MarketplaceView should clear filters when clear button is clicked" name="MarketplaceView should clear filters when clear button is clicked" time="0.313">
+    </testcase>
+    <testcase classname="MarketplaceView should handle pagination" name="MarketplaceView should handle pagination" time="0.527">
+    </testcase>
+  </testsuite>
+  <testsuite name="OffersPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="25.494" tests="4">
+    <testcase classname="OffersPage should render the offers page with mock data" name="OffersPage should render the offers page with mock data" time="0.234">
+    </testcase>
+    <testcase classname="OffersPage should filter offers by status" name="OffersPage should filter offers by status" time="0.32">
+    </testcase>
+    <testcase classname="OffersPage should accept an offer" name="OffersPage should accept an offer" time="0.079">
+    </testcase>
+    <testcase classname="OffersPage should reject an offer with a reason" name="OffersPage should reject an offer with a reason" time="0.167">
+    </testcase>
+  </testsuite>
+  <testsuite name="CreateListingPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="26.65" tests="7">
+    <testcase classname="CreateListingPage should render form fields correctly" name="CreateListingPage should render form fields correctly" time="0.492">
+    </testcase>
+    <testcase classname="CreateListingPage should show browser validation for missing title" name="CreateListingPage should show browser validation for missing title" time="0.546">
+    </testcase>
+    <testcase classname="CreateListingPage should show error when price is zero" name="CreateListingPage should show error when price is zero" time="1.369">
+    </testcase>
+    <testcase classname="CreateListingPage should show error when image exceeds 5MB" name="CreateListingPage should show error when image exceeds 5MB" time="0.543">
+    </testcase>
+    <testcase classname="CreateListingPage should show error when more than 5 images are uploaded" name="CreateListingPage should show error when more than 5 images are uploaded" time="0.11">
+    </testcase>
+    <testcase classname="CreateListingPage should show preview when image is uploaded" name="CreateListingPage should show preview when image is uploaded" time="0.094">
+    </testcase>
+    <testcase classname="CreateListingPage should call createListing and redirect on success" name="CreateListingPage should call createListing and redirect on success" time="2.668">
     </testcase>
   </testsuite>
 </testsuites>

@@ -53,7 +53,7 @@ export default function ChatsView() {
       }
     };
     loadConversations();
-  }, [getAccessTokenSilently]);
+  }, [getAccessTokenSilently, activeConversationId]);
 
   // Load messages for active conversation and subscribe to WebSocket
   useEffect(() => {

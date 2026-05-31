@@ -4,6 +4,7 @@ import type { Route } from './+types/root';
 import './app.css';
 import './utils/i18n/i18n';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const links: Route.LinksFunction = () => [
   { rel: 'icon', href: '/ParentHub.svg', type: 'image/svg+xml' },
   { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

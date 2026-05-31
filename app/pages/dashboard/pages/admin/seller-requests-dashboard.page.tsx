@@ -11,7 +11,6 @@ import {
   FiCalendar,
   FiAlertCircle,
 } from 'react-icons/fi';
-import { cn } from '@/utils/cn';
 
 export default function AdminSellerRequestsPage() {
   const { t } = useTranslation();
@@ -28,10 +27,10 @@ export default function AdminSellerRequestsPage() {
   const [rejectError, setRejectError] = useState<string | null>(null);
 
   const fetchApplications = useCallback(async () => {
-    setLoading(true);
-    setError(null);
     try {
       const token = await getToken();
+      setLoading(true);
+      setError(null);
       const data = await adminService.getPendingSellerApplications(token);
       setApplications(data);
     } catch (err) {
@@ -43,7 +42,10 @@ export default function AdminSellerRequestsPage() {
   }, [getToken, t]);
 
   useEffect(() => {
-    fetchApplications();
+    const timeoutId = setTimeout(() => {
+      void fetchApplications();
+    }, 0);
+    return () => clearTimeout(timeoutId);
   }, [fetchApplications]);
 
   const handleApprove = async (id: string) => {

@@ -17,15 +17,15 @@ export default function AdminDraftListingsPage() {
     const [totalPages, setTotalPages] = useState(0);
 
     const fetchListings = useCallback(
-        async (page = 0) => {
-            setLoading(true);
-
+        async (pageParam = 0) => {
             try {
                 const token = await getToken();
+                setLoading(true);
 
                 const data =
                     await adminService.getAllDraftListings(
-                        token
+                        token,
+                        pageParam
                     );
 
                 setListings(data.content ?? []);
@@ -44,7 +44,10 @@ export default function AdminDraftListingsPage() {
     );
 
     useEffect(() => {
-        fetchListings();
+        const timeoutId = setTimeout(() => {
+            void fetchListings();
+        }, 0);
+        return () => clearTimeout(timeoutId);
     }, [fetchListings]);
 
     const handleApprove = async (id: string) => {
