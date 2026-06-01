@@ -1,107 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="42" failures="0" errors="0" time="29.37">
-  <testsuite name="AdminDashboardPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="20.092" tests="4">
-    <testcase classname="AdminDashboardPage should show all metric cards with correct values" name="AdminDashboardPage should show all metric cards with correct values" time="0.556">
+<testsuites name="jest tests" tests="45" failures="0" errors="0" time="13.281">
+  <testsuite name="ChatsView" errors="0" failures="0" skipped="0" timestamp="2026-05-31T19:02:34" time="2.972" tests="6">
+    <testcase classname="ChatsView renders loading spinner initially" name="ChatsView renders loading spinner initially" time="0.026">
     </testcase>
-    <testcase classname="AdminDashboardPage should have a link to seller requests in the pending requests card" name="AdminDashboardPage should have a link to seller requests in the pending requests card" time="0.287">
+    <testcase classname="ChatsView renders empty state when there are no conversations" name="ChatsView renders empty state when there are no conversations" time="0.017">
     </testcase>
-    <testcase classname="AdminDashboardPage should redirect non-admins to general dashboard" name="AdminDashboardPage should redirect non-admins to general dashboard" time="0.042">
+    <testcase classname="ChatsView renders conversations list and automatically selects first conversation and loads messages" name="ChatsView renders conversations list and automatically selects first conversation and loads messages" time="0.047">
     </testcase>
-    <testcase classname="AdminDashboardPage should show error message when metrics fetch fails" name="AdminDashboardPage should show error message when metrics fetch fails" time="0.048">
+    <testcase classname="ChatsView allows clicking another conversation and switching message logs" name="ChatsView allows clicking another conversation and switching message logs" time="0.084">
     </testcase>
-  </testsuite>
-  <testsuite name="ProtectedRoute" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="20.124" tests="3">
-    <testcase classname="ProtectedRoute should render children when authenticated" name="ProtectedRoute should render children when authenticated" time="0.193">
+    <testcase classname="ChatsView subscribes to WebSockets and adds incoming message on topic event" name="ChatsView subscribes to WebSockets and adds incoming message on topic event" time="0.028">
     </testcase>
-    <testcase classname="ProtectedRoute should redirect to login when unauthenticated" name="ProtectedRoute should redirect to login when unauthenticated" time="0.097">
-    </testcase>
-    <testcase classname="ProtectedRoute should render loading state while auth is loading" name="ProtectedRoute should render loading state while auth is loading" time="0.036">
+    <testcase classname="ChatsView publishes message via Stomp client on form submit" name="ChatsView publishes message via Stomp client on form submit" time="0.129">
     </testcase>
   </testsuite>
-  <testsuite name="ProfileView" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="20.851" tests="3">
-    <testcase classname="ProfileView should render the profile information" name="ProfileView should render the profile information" time="0.212">
+  <testsuite name="CreateListingPage" errors="0" failures="0" skipped="0" timestamp="2026-05-31T19:02:37" time="3.879" tests="7">
+    <testcase classname="CreateListingPage should render form fields correctly" name="CreateListingPage should render form fields correctly" time="0.086">
     </testcase>
-    <testcase classname="ProfileView should call logout when clicking the logout button" name="ProfileView should call logout when clicking the logout button" time="0.361">
+    <testcase classname="CreateListingPage should show browser validation for missing title" name="CreateListingPage should show browser validation for missing title" time="0.1">
     </testcase>
-    <testcase classname="ProfileView should render fallback values when user is null" name="ProfileView should render fallback values when user is null" time="0.025">
+    <testcase classname="CreateListingPage should show error when price is zero" name="CreateListingPage should show error when price is zero" time="0.481">
     </testcase>
-  </testsuite>
-  <testsuite name="LoginPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="20.989" tests="4">
-    <testcase classname="LoginPage should render the login card correctly" name="LoginPage should render the login card correctly" time="0.56">
+    <testcase classname="CreateListingPage should show error when image exceeds 5MB" name="CreateListingPage should show error when image exceeds 5MB" time="0.198">
     </testcase>
-    <testcase classname="LoginPage should call login when clicking the login button" name="LoginPage should call login when clicking the login button" time="0.172">
+    <testcase classname="CreateListingPage should show error when more than 5 images are uploaded" name="CreateListingPage should show error when more than 5 images are uploaded" time="0.066">
     </testcase>
-    <testcase classname="LoginPage should disable button and show loading text when isLoading is true" name="LoginPage should disable button and show loading text when isLoading is true" time="0.081">
+    <testcase classname="CreateListingPage should show preview when image is uploaded" name="CreateListingPage should show preview when image is uploaded" time="0.061">
     </testcase>
-    <testcase classname="LoginPage should redirect to home when user is authenticated" name="LoginPage should redirect to home when user is authenticated" time="0.046">
+    <testcase classname="CreateListingPage should call createListing and redirect on success" name="CreateListingPage should call createListing and redirect on success" time="2.3">
     </testcase>
   </testsuite>
-  <testsuite name="SellerListingsPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="21.049" tests="3">
-    <testcase classname="SellerListingsPage should show Create Listing button for sellers" name="SellerListingsPage should show Create Listing button for sellers" time="0.293">
+  <testsuite name="MarketplaceView" errors="0" failures="0" skipped="0" timestamp="2026-05-31T19:02:41" time="1.497" tests="5">
+    <testcase classname="MarketplaceView should render search bar and filters" name="MarketplaceView should render search bar and filters" time="0.047">
     </testcase>
-    <testcase classname="SellerListingsPage should redirect non-sellers to general dashboard" name="SellerListingsPage should redirect non-sellers to general dashboard" time="0.064">
+    <testcase classname="MarketplaceView should trigger search API call with debounce when typing" name="MarketplaceView should trigger search API call with debounce when typing" time="0.102">
     </testcase>
-    <testcase classname="SellerListingsPage should navigate to create listing page on button click" name="SellerListingsPage should navigate to create listing page on button click" time="0.303">
+    <testcase classname="MarketplaceView should show &quot;Nenhum serviço encontrado&quot; when results are empty" name="MarketplaceView should show &quot;Nenhum serviço encontrado&quot; when results are empty" time="0.416">
     </testcase>
-  </testsuite>
-  <testsuite name="Logo Component" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="21.155" tests="1">
-    <testcase classname="Logo Component should render the logo image" name="Logo Component should render the logo image" time="0.239">
+    <testcase classname="MarketplaceView should clear filters when clear button is clicked" name="MarketplaceView should clear filters when clear button is clicked" time="0.069">
     </testcase>
-  </testsuite>
-  <testsuite name="BecomeSellerPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="22.605" tests="8">
-    <testcase classname="BecomeSellerPage renders the seller application form correctly" name="BecomeSellerPage renders the seller application form correctly" time="0.431">
-    </testcase>
-    <testcase classname="BecomeSellerPage redirects to /profile when user is already a seller" name="BecomeSellerPage redirects to /profile when user is already a seller" time="0.032">
-    </testcase>
-    <testcase classname="BecomeSellerPage submits the form, shows success, and navigates after 2s" name="BecomeSellerPage submits the form, shows success, and navigates after 2s" time="0.653">
-    </testcase>
-    <testcase classname="BecomeSellerPage shows error message from AppError" name="BecomeSellerPage shows error message from AppError" time="0.127">
-    </testcase>
-    <testcase classname="BecomeSellerPage shows generic error message" name="BecomeSellerPage shows generic error message" time="0.122">
-    </testcase>
-    <testcase classname="BecomeSellerPage falls back to default error message" name="BecomeSellerPage falls back to default error message" time="0.112">
-    </testcase>
-    <testcase classname="BecomeSellerPage shows loading indicator and disables button" name="BecomeSellerPage shows loading indicator and disables button" time="0.126">
-    </testcase>
-    <testcase classname="BecomeSellerPage clears error message on new submission" name="BecomeSellerPage clears error message on new submission" time="0.159">
+    <testcase classname="MarketplaceView should handle pagination" name="MarketplaceView should handle pagination" time="0.445">
     </testcase>
   </testsuite>
-  <testsuite name="MarketplaceView" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="23.08" tests="5">
-    <testcase classname="MarketplaceView should render search bar and filters" name="MarketplaceView should render search bar and filters" time="0.364">
+  <testsuite name="BecomeSellerDashboardPage" errors="0" failures="0" skipped="0" timestamp="2026-05-31T19:02:42" time="0.988" tests="8">
+    <testcase classname="BecomeSellerDashboardPage renders form elements correctly" name="BecomeSellerDashboardPage renders form elements correctly" time="0.032">
     </testcase>
-    <testcase classname="MarketplaceView should trigger search API call with debounce when typing" name="MarketplaceView should trigger search API call with debounce when typing" time="0.623">
+    <testcase classname="BecomeSellerDashboardPage redirects to /dashboard when user is already a seller" name="BecomeSellerDashboardPage redirects to /dashboard when user is already a seller" time="0.007">
     </testcase>
-    <testcase classname="MarketplaceView should show &quot;Nenhum serviço encontrado&quot; when results are empty" name="MarketplaceView should show &quot;Nenhum serviço encontrado&quot; when results are empty" time="0.486">
+    <testcase classname="BecomeSellerDashboardPage submits the form and shows success screen" name="BecomeSellerDashboardPage submits the form and shows success screen" time="0.228">
     </testcase>
-    <testcase classname="MarketplaceView should clear filters when clear button is clicked" name="MarketplaceView should clear filters when clear button is clicked" time="0.313">
+    <testcase classname="BecomeSellerDashboardPage shows error message from AppError" name="BecomeSellerDashboardPage shows error message from AppError" time="0.052">
     </testcase>
-    <testcase classname="MarketplaceView should handle pagination" name="MarketplaceView should handle pagination" time="0.527">
+    <testcase classname="BecomeSellerDashboardPage shows generic error message" name="BecomeSellerDashboardPage shows generic error message" time="0.046">
     </testcase>
-  </testsuite>
-  <testsuite name="OffersPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="25.494" tests="4">
-    <testcase classname="OffersPage should render the offers page with mock data" name="OffersPage should render the offers page with mock data" time="0.234">
+    <testcase classname="BecomeSellerDashboardPage falls back to default error message" name="BecomeSellerDashboardPage falls back to default error message" time="0.042">
     </testcase>
-    <testcase classname="OffersPage should filter offers by status" name="OffersPage should filter offers by status" time="0.32">
+    <testcase classname="BecomeSellerDashboardPage shows loading indicator and disables button" name="BecomeSellerDashboardPage shows loading indicator and disables button" time="0.045">
     </testcase>
-    <testcase classname="OffersPage should accept an offer" name="OffersPage should accept an offer" time="0.079">
-    </testcase>
-    <testcase classname="OffersPage should reject an offer with a reason" name="OffersPage should reject an offer with a reason" time="0.167">
+    <testcase classname="BecomeSellerDashboardPage clears error message on new submission" name="BecomeSellerDashboardPage clears error message on new submission" time="0.071">
     </testcase>
   </testsuite>
-  <testsuite name="CreateListingPage" errors="0" failures="0" skipped="0" timestamp="2026-05-30T17:16:38" time="26.65" tests="7">
-    <testcase classname="CreateListingPage should render form fields correctly" name="CreateListingPage should render form fields correctly" time="0.492">
+  <testsuite name="OffersPage" errors="0" failures="0" skipped="0" timestamp="2026-05-31T19:02:43" time="1.085" tests="4">
+    <testcase classname="OffersPage should render the offers page with mock data" name="OffersPage should render the offers page with mock data" time="0.061">
     </testcase>
-    <testcase classname="CreateListingPage should show browser validation for missing title" name="CreateListingPage should show browser validation for missing title" time="0.546">
+    <testcase classname="OffersPage should filter offers by status" name="OffersPage should filter offers by status" time="0.056">
     </testcase>
-    <testcase classname="CreateListingPage should show error when price is zero" name="CreateListingPage should show error when price is zero" time="1.369">
+    <testcase classname="OffersPage should accept an offer" name="OffersPage should accept an offer" time="0.033">
     </testcase>
-    <testcase classname="CreateListingPage should show error when image exceeds 5MB" name="CreateListingPage should show error when image exceeds 5MB" time="0.543">
+    <testcase classname="OffersPage should reject an offer with a reason" name="OffersPage should reject an offer with a reason" time="0.089">
     </testcase>
-    <testcase classname="CreateListingPage should show error when more than 5 images are uploaded" name="CreateListingPage should show error when more than 5 images are uploaded" time="0.11">
+  </testsuite>
+  <testsuite name="LoginPage" errors="0" failures="0" skipped="0" timestamp="2026-05-31T19:02:45" time="0.505" tests="4">
+    <testcase classname="LoginPage should render the login card correctly" name="LoginPage should render the login card correctly" time="0.032">
     </testcase>
-    <testcase classname="CreateListingPage should show preview when image is uploaded" name="CreateListingPage should show preview when image is uploaded" time="0.094">
+    <testcase classname="LoginPage should call login when clicking the login button" name="LoginPage should call login when clicking the login button" time="0.024">
     </testcase>
-    <testcase classname="CreateListingPage should call createListing and redirect on success" name="CreateListingPage should call createListing and redirect on success" time="2.668">
+    <testcase classname="LoginPage should disable button and show loading text when isLoading is true" name="LoginPage should disable button and show loading text when isLoading is true" time="0.009">
+    </testcase>
+    <testcase classname="LoginPage should redirect to home when user is authenticated" name="LoginPage should redirect to home when user is authenticated" time="0.005">
+    </testcase>
+  </testsuite>
+  <testsuite name="SellerListingsPage" errors="0" failures="0" skipped="0" timestamp="2026-05-31T19:02:45" time="0.471" tests="3">
+    <testcase classname="SellerListingsPage should show Create Listing button for sellers" name="SellerListingsPage should show Create Listing button for sellers" time="0.038">
+    </testcase>
+    <testcase classname="SellerListingsPage should redirect non-sellers to general dashboard" name="SellerListingsPage should redirect non-sellers to general dashboard" time="0.014">
+    </testcase>
+    <testcase classname="SellerListingsPage should navigate to create listing page on button click" name="SellerListingsPage should navigate to create listing page on button click" time="0.032">
+    </testcase>
+  </testsuite>
+  <testsuite name="AdminDashboardPage" errors="0" failures="0" skipped="0" timestamp="2026-05-31T19:02:46" time="0.506" tests="4">
+    <testcase classname="AdminDashboardPage should show all metric cards with correct values" name="AdminDashboardPage should show all metric cards with correct values" time="0.063">
+    </testcase>
+    <testcase classname="AdminDashboardPage should have a link to seller requests in the pending requests card" name="AdminDashboardPage should have a link to seller requests in the pending requests card" time="0.023">
+    </testcase>
+    <testcase classname="AdminDashboardPage should redirect non-admins to general dashboard" name="AdminDashboardPage should redirect non-admins to general dashboard" time="0.008">
+    </testcase>
+    <testcase classname="AdminDashboardPage should show error message when metrics fetch fails" name="AdminDashboardPage should show error message when metrics fetch fails" time="0.01">
+    </testcase>
+  </testsuite>
+  <testsuite name="ProtectedRoute" errors="0" failures="0" skipped="0" timestamp="2026-05-31T19:02:46" time="0.472" tests="3">
+    <testcase classname="ProtectedRoute should render children when authenticated" name="ProtectedRoute should render children when authenticated" time="0.018">
+    </testcase>
+    <testcase classname="ProtectedRoute should redirect to login when unauthenticated" name="ProtectedRoute should redirect to login when unauthenticated" time="0.009">
+    </testcase>
+    <testcase classname="ProtectedRoute should render loading state while auth is loading" name="ProtectedRoute should render loading state while auth is loading" time="0.004">
+    </testcase>
+  </testsuite>
+  <testsuite name="Logo Component" errors="0" failures="0" skipped="0" timestamp="2026-05-31T19:02:47" time="0.302" tests="1">
+    <testcase classname="Logo Component should render the logo image" name="Logo Component should render the logo image" time="0.021">
     </testcase>
   </testsuite>
 </testsuites>
