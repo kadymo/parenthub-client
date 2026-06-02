@@ -145,8 +145,7 @@ class ListingService {
       : {};
 
     return api.get<PaginatedResponse<ListingResponse>>(
-      `/listings/search?${queryParams.toString()}`,
-      config
+      `/listings/search?${queryParams.toString()}`
     );
   }
 }
