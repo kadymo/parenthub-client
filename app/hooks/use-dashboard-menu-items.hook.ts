@@ -12,7 +12,7 @@ export function useDashboardMenuItems() {
 
   return useMemo(() => {
     console.log(`TOMO CHAAAAAN ${JSON.stringify(user)}`)
-    const strategy = DashboardMenuFactory.getStrategy(user?.role);
+    const strategy = DashboardMenuFactory.getStrategy(user?.role[0]);
     return strategy.getMenuItems(t);
   }, [user, t]);
 }

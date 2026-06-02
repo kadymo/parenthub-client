@@ -40,7 +40,7 @@ export function AdminRoute({ children }: AdminRouteProps) {
     return <Navigate to="/login" replace />;
   }
 
-  if (user?.role !== UserRole.ADMIN) {
+  if (user?.role.includes(UserRole.ADMIN)) {
     return <Navigate to="/dashboard" replace />;
   }
 

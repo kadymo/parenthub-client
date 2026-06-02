@@ -7,7 +7,7 @@ export interface User extends UserResponse {
   email: string;
   name: string;
   picture: string;
-  role: UserRole;
+  role: UserRole[];
 }
 
 export class AuthService {
