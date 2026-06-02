@@ -67,7 +67,7 @@ describe('AuthContext hook contract', () => {
         name: 'John',
         email: 'john@mail.com',
         picture: 'avatar.png',
-        role: UserRole.BUYER,
+        role: [UserRole.BUYER],
       },
       error: 'sync failed',
     });

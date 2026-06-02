@@ -12,7 +12,7 @@ export default function SellerListingsPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const isSeller = user?.role === UserRole.SELLER;
+  const isSeller = user?.role.includes(UserRole.SELLER);
 
   const [listings, setListings] = useState<ListingResponse[]>([]);
   const [loading, setLoading] = useState(isSeller);

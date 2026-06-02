@@ -59,7 +59,7 @@ function createAuthContextValue(
       name: 'Test Buyer',
       email: 'buyer@test.com',
       picture: 'buyer-pic.png',
-      role: UserRole.BUYER,
+      role: [UserRole.BUYER],
     },
     login: jest.fn(async () => {}),
     logout: jest.fn(),

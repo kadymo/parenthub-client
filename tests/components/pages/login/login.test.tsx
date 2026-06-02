@@ -104,7 +104,7 @@ describe('LoginPage', () => {
         name: 'User',
         email: 'user@mail.com',
         picture: 'avatar.png',
-        role: UserRole.BUYER,
+        role: [UserRole.BUYER],
       },
     });
 
