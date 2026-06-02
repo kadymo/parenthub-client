@@ -165,9 +165,8 @@ docker-build-push:
   artifacts:
     reports:
       dotenv: build.env
-  rules:
-    - if: $CI_PIPELINE_SOURCE == 'push'
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  only:
+    - main
 
 trigger-deploy-frontend:
   stage: deploy
@@ -183,6 +182,5 @@ trigger-deploy-frontend:
     DEPLOY_COMPONENT: frontend
     DOCKER_REGISTRY_USER: $CI_REGISTRY_USER
     DOCKER_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
-  rules:
-    - if: $CI_PIPELINE_SOURCE == 'push'
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  only:
+    - main
