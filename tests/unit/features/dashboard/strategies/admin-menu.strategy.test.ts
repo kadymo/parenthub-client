@@ -8,7 +8,7 @@ describe('AdminMenuStrategy', () => {
 
     const items = strategy.getMenuItems(t);
 
-    expect(items).toHaveLength(6);
+    expect(items).toHaveLength(8);
     expect(items[0].to).toBe('/dashboard/profile');
     expect(items[0].label).toBe('dashboard.menu.profile');
     expect(items[1].to).toBe('/dashboard/chats');
@@ -21,5 +21,9 @@ describe('AdminMenuStrategy', () => {
     expect(items[4].label).toBe('admin.seller_requests.title');
     expect(items[5].to).toBe('/dashboard/admin/categories');
     expect(items[5].label).toBe('admin.categories.title');
+    expect(items[6].to).toBe('/dashboard/listings');
+    expect(items[6].label).toBe('dashboard.listings.title');
+    expect(items[7].to).toBe('/dashboard/offers');
+    expect(items[7].label).toBe('dashboard.offers.title');
   });
 });
