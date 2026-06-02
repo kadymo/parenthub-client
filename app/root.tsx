@@ -38,11 +38,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 import { AuthProvider } from '@/context/auth/auth.context';
+import { E2EAuthProvider } from '@/context/auth/e2e-auth.provider';
 import { Auth0Provider } from '@auth0/auth0-react';
 import { WebSocketProvider } from '@/context/websocket.context';
 import { Toaster } from 'react-hot-toast';
 
+const isE2E = import.meta.env.VITE_E2E === 'true';
+
 export default function App() {
+  if (isE2E) {
+    return (
+      <E2EAuthProvider>
+        <Outlet />
+        <Toaster />
+      </E2EAuthProvider>
+    );
+  }
+
   return (
     <Auth0Provider
       domain={import.meta.env.VITE_AUTH0_DOMAIN}
