@@ -42,7 +42,7 @@ export default function AdminDashboardPage() {
     }
 
     fetchMetrics();
-  }, [getToken, t]);
+  }, []);
 
   if (isLoading) {
     return (

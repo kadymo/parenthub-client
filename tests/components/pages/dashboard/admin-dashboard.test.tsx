@@ -41,7 +41,7 @@ function createAuthContextValue(
       name: 'Admin User',
       email: 'admin@test.com',
       picture: 'pic',
-      role: UserRole.ADMIN,
+      role: [UserRole.ADMIN],
     },
     login: jest.fn(async () => {}),
     logout: jest.fn(),

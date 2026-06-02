@@ -8,7 +8,7 @@ export default function DashboardHomePage() {
   const { t } = useTranslation();
   const { user } = useAuth();
 
-  if (user?.role === UserRole.ADMIN) {
+  if (user?.role.includes(UserRole.ADMIN)) {
     return <Navigate to="/dashboard/admin" replace />;
   }
 

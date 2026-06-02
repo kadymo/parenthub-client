@@ -36,6 +36,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   } = useAuth0();
 
   const { user, isSyncing, error: syncError } = useUserSync();
+  console.log('AUTH PROVIDER');
+  console.log(user);
+  console.log(user?.role);
+  console.log(user?.role === user?.role);
 
   const login = useCallback(async () => {
     await loginWithRedirect();

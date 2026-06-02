@@ -18,7 +18,7 @@ export default function ProfileDashboardPage() {
   const { user, logout } = useAuth();
 
   const roleColor = user?.role
-    ? (ROLE_COLORS[user.role] ?? 'text-primary bg-primary/10 border-primary/20')
+    ? (ROLE_COLORS[user.role[0]] ?? 'text-primary bg-primary/10 border-primary/20')
     : '';
 
   return (
@@ -55,7 +55,7 @@ export default function ProfileDashboardPage() {
                 className={`inline-flex items-center gap-1.5 mt-2 text-xs font-semibold px-3 py-1 rounded-full border ${roleColor}`}
               >
                 <FiShield className="text-xs" />
-                {ROLE_LABELS[user.role] ?? user.role}
+                {ROLE_LABELS[user.role[0]] ?? user.role}
               </span>
             )}
           </div>
@@ -83,9 +83,9 @@ export default function ProfileDashboardPage() {
               <span className="text-sm font-medium">Função</span>
             </div>
             <span
-              className={`text-sm font-semibold ${user?.role ? ROLE_COLORS[user.role]?.split(' ')[0] : 'text-primary'}`}
+              className={`text-sm font-semibold ${user?.role ? ROLE_COLORS[user.role[0]]?.split(' ')[0] : 'text-primary'}`}
             >
-              {user?.role ? (ROLE_LABELS[user.role] ?? user.role) : '—'}
+              {user?.role ? (ROLE_LABELS[user.role[0]] ?? user.role) : '—'}
             </span>
           </div>
         </div>

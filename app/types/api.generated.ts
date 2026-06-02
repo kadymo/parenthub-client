@@ -877,7 +877,7 @@ export interface components {
       email?: string;
       picture?: string;
       /** @enum {string} */
-      role?: 'BUYER' | 'SELLER' | 'ADMIN';
+      role?: ('BUYER' | 'SELLER' | 'ADMIN')[];
     };
     AddressRequest: {
       zipCode?: string;

@@ -22,12 +22,12 @@ export default function BecomeSellerDashboardPage() {
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    if (user?.role === UserRole.SELLER) {
+    if (user?.role.includes(UserRole.SELLER)) {
       navigate('/dashboard');
     }
   }, [user?.role, navigate]);
 
-  if (user?.role === UserRole.SELLER) {
+  if (user?.role.includes(UserRole.SELLER)) {
     return null;
   }
 

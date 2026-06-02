@@ -36,7 +36,7 @@ describe('ProtectedRoute', () => {
         name: 'Test',
         email: 'test@mail.com',
         picture: 'avatar.png',
-        role: UserRole.BUYER,
+        role: [UserRole.BUYER],
       },
     });
 
