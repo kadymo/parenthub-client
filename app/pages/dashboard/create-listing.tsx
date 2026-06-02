@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import listingService from '../../services/listing/listing.service';
 import type { CategoryResponse } from '../../services/listing/listing.service';
 import { FiUploadCloud, FiX } from 'react-icons/fi';
+import toast from 'react-hot-toast';
 
 function CreateListingContent() {
   const { t } = useTranslation();
@@ -111,6 +112,7 @@ function CreateListingContent() {
       images.forEach((img) => formData.append('images', img));
 
       await listingService.createListing(formData, token);
+      toast.success('Anúncio criado com sucesso! O anúncio está em revisão.');
       setSuccessMsg('Listing created successfully! Redirecting...');
       setTimeout(() => navigate('/dashboard/listings'), 2000);
     } catch (err: unknown) {

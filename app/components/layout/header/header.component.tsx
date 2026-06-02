@@ -5,7 +5,6 @@ import { useAuth } from '@/context/auth/auth.context';
 import { Logo } from '@/components/common/logo/logo.component';
 import {
   FiUser,
-  FiSettings,
   FiLogOut,
   FiHome,
   FiSearch,
@@ -121,9 +120,7 @@ export function Header() {
                             </Link>
                         )}
 
-                    <button className="p-2 text-surface-400 hover:text-white transition-colors">
-                      <FiSettings className="text-xl" />
-                    </button>
+
 
                     <button
                         onClick={logout}
@@ -346,10 +343,7 @@ export function Header() {
             <div className="mt-auto space-y-4">
               {isAuthenticated && (
                   <>
-                    <button className="w-full flex items-center gap-4 px-6 py-4 rounded-2xl text-lg font-bold text-surface-400 hover:bg-white/5 hover:text-white transition-all">
-                      <FiSettings className="text-2xl" />
-                      {t('dashboard.menu.settings')}
-                    </button>
+
 
                     <button
                         onClick={logout}

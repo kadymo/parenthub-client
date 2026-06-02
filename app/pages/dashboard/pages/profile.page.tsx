@@ -18,10 +18,6 @@ const ROLE_COLORS: Record<string, string> = {
 export default function ProfileDashboardPage() {
   const { user, logout } = useAuth();
 
-  const roleColor = user?.role
-    ? (ROLE_COLORS[user.role[0]] ?? 'text-primary bg-primary/10 border-primary/20')
-    : '';
-
   return (
     <div className="space-y-8 animate-fade-in">
       <div>
@@ -52,12 +48,21 @@ export default function ProfileDashboardPage() {
               {formatUsername(user?.name) || 'Usuário'}
             </h2>
             {user?.role && (
-              <span
-                className={`inline-flex items-center gap-1.5 mt-2 text-xs font-semibold px-3 py-1 rounded-full border ${roleColor}`}
-              >
-                <FiShield className="text-xs" />
-                {ROLE_LABELS[user.role[0]] ?? user.role}
-              </span>
+              <div className="flex flex-wrap gap-2 mt-2">
+                {user.role.map((role) => {
+                  const label = ROLE_LABELS[role] ?? role;
+                  const colorClass = ROLE_COLORS[role] ?? 'text-primary bg-primary/10 border-primary/20';
+                  return (
+                    <span
+                      key={role}
+                      className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full border ${colorClass}`}
+                    >
+                      <FiShield className="text-xs" />
+                      {label}
+                    </span>
+                  );
+                })}
+              </div>
             )}
           </div>
         </div>
@@ -81,12 +86,10 @@ export default function ProfileDashboardPage() {
           <div className="flex items-center justify-between py-3 px-4 rounded-2xl bg-white/[0.03] border border-white/5">
             <div className="flex items-center gap-3 text-surface-400">
               <FiShield className="text-lg" />
-              <span className="text-sm font-medium">Função</span>
+              <span className="text-sm font-medium">Funções</span>
             </div>
-            <span
-              className={`text-sm font-semibold ${user?.role ? ROLE_COLORS[user.role[0]]?.split(' ')[0] : 'text-primary'}`}
-            >
-              {user?.role ? (ROLE_LABELS[user.role[0]] ?? user.role) : '—'}
+            <span className="text-sm font-semibold text-white truncate ml-4 max-w-[60%] text-right">
+              {user?.role ? user.role.map((role) => ROLE_LABELS[role] ?? role).join(', ') : '—'}
             </span>
           </div>
         </div>

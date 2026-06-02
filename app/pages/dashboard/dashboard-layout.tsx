@@ -16,7 +16,7 @@ function DashboardLayoutContent() {
     <MainLayout>
       <div className="flex min-h-[calc(100vh-80px)] bg-secondary selection:bg-primary selection:text-white">
         {/* Sidebar */}
-        <aside className="hidden md:flex flex-col w-80 bg-surface-950 border-r border-white/5 p-6 pt-10">
+        <aside className="hidden md:flex flex-col w-80 shrink-0 bg-surface-950 border-r border-white/5 p-6 pt-10">
           <nav className="flex-grow space-y-2">
             {menuItems.map((item) => (
               <NavLink
@@ -36,7 +36,7 @@ function DashboardLayoutContent() {
                   <>
                     <item.icon
                       className={cn(
-                        'text-xl',
+                        'text-xl shrink-0',
                         isActive ? 'text-secondary' : 'group-hover:text-primary'
                       )}
                     />
