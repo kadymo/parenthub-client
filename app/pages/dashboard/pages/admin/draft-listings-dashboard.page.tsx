@@ -6,6 +6,7 @@ import { FiCheck, FiChevronLeft, FiChevronRight, FiPackage, FiX, } from 'react-i
 
 import { cn } from '@/utils/cn';
 import adminService from "@services/admin/admin.service";
+import { formatUsername } from '@/utils/format-username';
 
 export default function AdminDraftListingsPage() {
     const { getToken } = useAuth();
@@ -161,7 +162,7 @@ export default function AdminDraftListingsPage() {
                                     </p>
 
                                     <p className="text-xs text-surface-500 mb-6">
-                                        Seller: {listing.sellerName}
+                                        Seller: {formatUsername(listing.sellerName)}
                                     </p>
 
                                     <div className="grid grid-cols-2 gap-3">

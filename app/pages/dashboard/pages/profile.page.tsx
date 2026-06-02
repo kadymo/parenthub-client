@@ -1,6 +1,7 @@
 import { useAuth } from '@/context/auth/auth.context';
 import { UserRole } from '@/types/user-role.enum';
 import { FiUser, FiMail, FiShield, FiLogOut } from 'react-icons/fi';
+import { formatUsername } from '@/utils/format-username';
 
 const ROLE_LABELS: Record<string, string> = {
   [UserRole.ADMIN]: 'Administrador',
@@ -48,7 +49,7 @@ export default function ProfileDashboardPage() {
           </div>
           <div className="min-w-0">
             <h2 className="text-2xl font-bold text-white truncate">
-              {user?.name ?? 'Usuário'}
+              {formatUsername(user?.name) || 'Usuário'}
             </h2>
             {user?.role && (
               <span

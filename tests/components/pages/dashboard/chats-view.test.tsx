@@ -213,8 +213,8 @@ describe('ChatsView', () => {
     renderPage();
 
     await waitFor(() => {
-      expect(screen.getAllByText('Awesome Listing 1')[0]).toBeDefined();
-      expect(screen.getAllByText('Awesome Listing 2')[0]).toBeDefined();
+      expect(screen.getAllByText('Test Seller')[0]).toBeDefined();
+      expect(screen.getAllByText('Another Seller')[0]).toBeDefined();
     });
 
     await waitFor(() => {
@@ -271,12 +271,12 @@ describe('ChatsView', () => {
     renderPage();
 
     await waitFor(() => {
-      expect(screen.getAllByText('Awesome Listing 1')[0]).toBeDefined();
-      expect(screen.getAllByText('Awesome Listing 2')[0]).toBeDefined();
+      expect(screen.getAllByText('Test Seller')[0]).toBeDefined();
+      expect(screen.getAllByText('Another Seller')[0]).toBeDefined();
     });
 
     const secondConversationButton = screen.getByRole('button', {
-      name: /Awesome Listing 2/i,
+      name: /Another Seller/i,
     });
     await user.click(secondConversationButton);
 
@@ -313,7 +313,7 @@ describe('ChatsView', () => {
     renderPage();
 
     await waitFor(() => {
-      expect(screen.getAllByText('Awesome Listing 1')[0]).toBeDefined();
+      expect(screen.getAllByText('Test Seller')[0]).toBeDefined();
     });
 
     // Simulate WS Message
@@ -351,7 +351,7 @@ describe('ChatsView', () => {
     renderPage();
 
     await waitFor(() => {
-      expect(screen.getAllByText('Awesome Listing 1')[0]).toBeDefined();
+      expect(screen.getAllByText('Test Seller')[0]).toBeDefined();
     });
 
     const input = screen.getByPlaceholderText('Digite sua mensagem...');

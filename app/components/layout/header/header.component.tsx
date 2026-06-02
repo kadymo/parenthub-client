@@ -17,6 +17,7 @@ import { cn } from '@/utils/cn';
 import { FEATURE_FLAGS } from '@/utils/feature-flags';
 import { useDashboardMenuItems } from '@/hooks/use-dashboard-menu-items.hook';
 import { UserRole } from '@/types/user-role.enum';
+import { formatUsername } from '@/utils/format-username';
 
 export function Header() {
   const { user, logout, isAuthenticated } = useAuth();
@@ -159,7 +160,7 @@ export function Header() {
 
                       <div className="hidden sm:block min-w-0 text-left">
                         <p className="text-xs font-bold text-white leading-none truncate">
-                          {user?.name}
+                          {formatUsername(user?.name)}
                         </p>
 
                         <p className="text-[10px] text-surface-500 truncate uppercase tracking-wider mt-0.5">
@@ -176,7 +177,7 @@ export function Header() {
                         <div className="absolute right-0 top-[calc(100%+12px)] w-64 bg-secondary border border-white/10 rounded-3xl shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                           <div className="p-4 border-b border-white/10">
                             <p className="text-sm font-bold text-white truncate">
-                              {user?.name}
+                              {formatUsername(user?.name)}
                             </p>
 
                             <p className="text-xs text-surface-500">
@@ -276,7 +277,7 @@ export function Header() {
 
                   <div className="min-w-0">
                     <p className="text-lg font-bold text-white truncate">
-                      {user?.name}
+                      {formatUsername(user?.name)}
                     </p>
 
                     <p className="text-sm text-surface-500 uppercase tracking-widest font-medium">

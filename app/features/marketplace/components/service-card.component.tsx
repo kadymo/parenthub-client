@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { FiMapPin, FiMonitor } from 'react-icons/fi';
 import type { ListingResponse } from '@/services/listing/listing.service';
+import { formatUsername } from '@/utils/format-username';
 
 import { Link } from 'react-router';
 
@@ -47,13 +48,13 @@ export function ServiceCard({ listing }: ServiceCardProps) {
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary font-bold text-xl">
-                {(listing.sellerName || '?').charAt(0)}
+                {(formatUsername(listing.sellerName) || '?').charAt(0)}
               </div>
             )}
           </div>
           <div className="pb-1">
             <h4 className="font-bold text-white leading-tight">
-              {listing.sellerName}
+              {formatUsername(listing.sellerName)}
             </h4>
             <div className="flex items-center gap-1 text-xs text-warning">
               <span className="font-medium text-surface-500">Novo Mentor</span>

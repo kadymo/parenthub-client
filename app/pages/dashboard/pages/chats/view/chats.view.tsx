@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useAuth } from '@/context/auth/auth.context';
 import { useLocation } from 'react-router';
 import { FiUser } from 'react-icons/fi';
+import { formatUsername } from '@/utils/format-username';
 import type { StompSubscription } from '@stomp/stompjs';
 import type {
   ConversationResponse,
@@ -170,6 +171,10 @@ export default function ChatsView() {
               conv.buyer?.name === user?.name
                 ? conv.seller?.picture
                 : conv.buyer?.picture;
+            const otherUserName =
+              conv.buyer?.name === user?.name
+                ? conv.seller?.name
+                : conv.buyer?.name;
 
             return (
               <button
@@ -196,7 +201,7 @@ export default function ChatsView() {
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between items-baseline mb-1">
                     <span className="font-medium text-white truncate">
-                      {conv.listingTitle}
+                      {formatUsername(otherUserName)}
                     </span>
                     {conv.lastMessage?.createdAt && (
                       <span className="text-xs text-surface-500 whitespace-nowrap ml-2">

@@ -23,6 +23,7 @@ import listingService, {
 } from '@/services/listing/listing.service';
 import { conversationService } from '@/services/conversation/conversation.service';
 import { useAuth } from '@/context/auth/auth.context';
+import { formatUsername } from '@/utils/format-username';
 import { ServiceCard } from '@/features/marketplace/components/service-card.component';
 import toast from 'react-hot-toast';
 
@@ -356,12 +357,12 @@ export function ListingDetailsView() {
                         {listing.sellerPicture ? (
                           <img
                             src={listing.sellerPicture}
-                            alt={listing.sellerName}
+                            alt={formatUsername(listing.sellerName)}
                             className="w-full h-full object-cover"
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary font-black text-2xl">
-                            {listing.sellerName.charAt(0)}
+                            {formatUsername(listing.sellerName).charAt(0)}
                           </div>
                         )}
                       </div>
@@ -372,7 +373,7 @@ export function ListingDetailsView() {
                     </div>
                     <div>
                       <h4 className="text-xl font-bold text-white leading-tight mb-1">
-                        {listing.sellerName}
+                        {formatUsername(listing.sellerName)}
                       </h4>
                       <p className="text-[10px] font-black text-surface-600 uppercase tracking-tighter">
                         Mentor ParentHub
@@ -413,7 +414,7 @@ export function ListingDetailsView() {
                     className="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-bold text-white transition-all flex items-center justify-center gap-2 border border-white/5"
                   >
                     <FiMessageCircle /> Falar com{' '}
-                    {listing.sellerName.split(' ')[0]}
+                    {formatUsername(listing.sellerName).split(' ')[0]}
                   </button>
                 </div>
               </div>
