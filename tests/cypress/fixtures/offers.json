@@ -1,0 +1,37 @@
+[
+  {
+    "id": "1",
+    "listingId": "listing-1",
+    "listingTitle": "Premium Mentorship",
+    "listingPricingModel": "HOURLY",
+    "buyerId": "buyer-1",
+    "buyerName": "Alice Johnson",
+    "offeredPrice": 150,
+    "message": "I would love to learn from you!",
+    "status": "PENDING",
+    "createdAt": "2026-06-01T10:00:00.000Z"
+  },
+  {
+    "id": "2",
+    "listingId": "listing-1",
+    "listingTitle": "Premium Mentorship",
+    "listingPricingModel": "HOURLY",
+    "buyerId": "buyer-2",
+    "buyerName": "Bob Smith",
+    "offeredPrice": 140,
+    "message": "Available on weekends?",
+    "status": "PENDING",
+    "createdAt": "2026-06-01T07:00:00.000Z"
+  },
+  {
+    "id": "3",
+    "listingId": "listing-2",
+    "listingTitle": "Code Review Session",
+    "listingPricingModel": "FIXED",
+    "buyerId": "buyer-3",
+    "buyerName": "Charlie Brown",
+    "offeredPrice": 50,
+    "status": "ACCEPTED",
+    "createdAt": "2026-05-31T10:00:00.000Z"
+  }
+]
