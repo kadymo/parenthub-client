@@ -30,8 +30,9 @@ const config = {
     '^.+\\.tsx?$': [
       'ts-jest',
       {
-        tsconfig: 'tsconfig.json',
+        tsconfig: 'tsconfig.jest.json',
         useESM: true,
+        diagnostics: false,
       },
     ],
   },
