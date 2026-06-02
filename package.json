@@ -18,8 +18,10 @@
     "test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
     "test:ci:unit": "react-router typegen && NODE_OPTIONS=--experimental-vm-modules jest tests/unit --ci --coverage --maxWorkers=2",
     "test:ci:component": "react-router typegen && NODE_OPTIONS=--experimental-vm-modules jest tests/components --ci --coverage --runInBand --passWithNoTests",
+    "dev:e2e": "VITE_E2E=true react-router dev",
     "cy:open": "cypress open",
     "cy:run": "cypress run",
+    "test:e2e": "cypress run",
     "prepare": "husky"
   },
   "dependencies": {
