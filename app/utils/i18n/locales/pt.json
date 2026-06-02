@@ -139,7 +139,10 @@
       "in_person": "Presencial",
       "hire": "Contratar",
       "view_details": "Ver Detalhes",
-      "rating": "{{rating}} ({{count}} avaliações)"
+      "rating": "{{rating}} ({{count}} avaliações)",
+      "pricing_model": "Modelo de Preço",
+      "pricing_model_fixed": "Preço Fixo",
+      "pricing_model_hourly": "Valor por Hora"
     },
     "seller": {
       "become_seller": "Seja um Mentor",
@@ -155,11 +158,37 @@
         "total_buyers": "Total de Compradores",
         "total_sellers": "Total de Mentores",
         "pending_seller_requests": "Solicitações de Mentores Pendentes",
+        "categories": "Categorias",
         "view_all": "Ver tudo"
       }
     },
     "listings": {
       "title": "Produtos pendentes de aprovação"
+    },
+    "categories": {
+      "title": "Gerenciamento de Categorias",
+      "subtitle": "Gerencie as categorias de habilidades disponíveis na plataforma.",
+      "action": {
+        "new": "Nova Categoria"
+      },
+      "empty_title": "Nenhuma categoria cadastrada",
+      "empty_text": "Não há categorias registradas no sistema.",
+      "table": {
+        "name": "Nome",
+        "description": "Descrição",
+        "id": "ID"
+      },
+      "create_modal": {
+        "title": "Criar Nova Categoria",
+        "text": "Adicione uma nova categoria de habilidade para os anúncios no marketplace.",
+        "name_label": "Nome da Categoria",
+        "name_placeholder": "Ex: Mentorias, Manutenção, Esportes...",
+        "description_label": "Descrição",
+        "description_placeholder": "Descreva resumidamente do que se trata esta categoria.",
+        "submit": "Criar"
+      },
+      "name_required": "O nome da categoria é obrigatório.",
+      "description_required": "A descrição da categoria é obrigatória."
     }
   }
 }

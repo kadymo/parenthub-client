@@ -3,11 +3,13 @@ import { useNavigate, useParams } from 'react-router';
 import { ProtectedRoute } from '../../components/common/protected-route/protected-route.component';
 import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
 import { useAuth } from '@/context/auth/auth.context';
+import { useTranslation } from 'react-i18next';
 
 import listingService from '../../services/listing/listing.service';
 import type { CategoryResponse } from '../../services/listing/listing.service';
 
 function EditListingContent() {
+  const { t } = useTranslation();
   const { getToken } = useAuth();
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
@@ -23,6 +25,7 @@ function EditListingContent() {
   const [price, setPrice] = useState('');
   const [categoryId, setCategoryId] = useState('');
   const [modality, setModality] = useState<'ONLINE' | 'IN_PERSON'>('ONLINE');
+  const [pricingModel, setPricingModel] = useState<'FIXED' | 'HOURLY'>('FIXED');
   const [status, setStatus] = useState('');
 
   useEffect(() => {
@@ -41,6 +44,7 @@ function EditListingContent() {
         setPrice(listingData.price.toString());
         setCategoryId(listingData.categoryId);
         setModality(listingData.modality);
+        setPricingModel(listingData.pricingModel || 'FIXED');
         setStatus(listingData.status);
       } catch (err) {
         console.error('Could not fetch data', err);
@@ -98,7 +102,7 @@ function EditListingContent() {
         categoryId,
         modality,
         status,
-        pricingModel: 'FIXED',
+        pricingModel,
       };
 
       await listingService.updateListing(id, updateData, token);
@@ -192,7 +196,7 @@ function EditListingContent() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
               <div>
                 <label
                   htmlFor="category-select"
@@ -235,6 +239,30 @@ function EditListingContent() {
                 </select>
               </div>
               <div>
+                <label
+                  htmlFor="pricingModel-select"
+                  className="block text-surface-300 font-semibold mb-2"
+                >
+                  {t('marketplace.listing.pricing_model', { defaultValue: 'Modelo de Preço' })}
+                </label>
+                <select
+                  id="pricingModel-select"
+                  required
+                  value={pricingModel}
+                  onChange={(e) =>
+                    setPricingModel(e.target.value as 'FIXED' | 'HOURLY')
+                  }
+                  className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors appearance-none text-white cursor-pointer"
+                >
+                  <option value="FIXED">
+                    {t('marketplace.listing.pricing_model_fixed', { defaultValue: 'Preço Fixo' })}
+                  </option>
+                  <option value="HOURLY">
+                    {t('marketplace.listing.pricing_model_hourly', { defaultValue: 'Valor por Hora' })}
+                  </option>
+                </select>
+              </div>
+              <div>
                 <label className="block text-surface-300 font-semibold mb-2">
                   Price ($)
                 </label>
@@ -246,7 +274,8 @@ function EditListingContent() {
                   max="999999.99"
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
-                  className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white"
+                  className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder-surface-500"
+                  placeholder="0.00"
                 />
               </div>
             </div>

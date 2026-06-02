@@ -135,7 +135,10 @@
       "in_person": "In person",
       "hire": "Hire",
       "view_details": "View Details",
-      "rating": "{{rating}} ({{count}} reviews)"
+      "rating": "{{rating}} ({{count}} reviews)",
+      "pricing_model": "Pricing Model",
+      "pricing_model_fixed": "Fixed Price",
+      "pricing_model_hourly": "Hourly Rate"
     },
     "seller": {
       "become_seller": "Become a Mentor",
@@ -151,8 +154,34 @@
         "total_buyers": "Total Buyers",
         "total_sellers": "Total Mentors",
         "pending_seller_requests": "Pending Mentor Requests",
+        "categories": "Categories",
         "view_all": "View all"
       }
+    },
+    "categories": {
+      "title": "Category Management",
+      "subtitle": "Manage the skill categories available on the platform.",
+      "action": {
+        "new": "New Category"
+      },
+      "empty_title": "No categories registered",
+      "empty_text": "There are no categories registered in the system.",
+      "table": {
+        "name": "Name",
+        "description": "Description",
+        "id": "ID"
+      },
+      "create_modal": {
+        "title": "Create New Category",
+        "text": "Add a new skill category for listings in the marketplace.",
+        "name_label": "Category Name",
+        "name_placeholder": "E.g. Mentorship, Maintenance, Sports...",
+        "description_label": "Description",
+        "description_placeholder": "Briefly describe what this category is about.",
+        "submit": "Create"
+      },
+      "name_required": "Category name is required.",
+      "description_required": "Category description is required."
     }
   }
 }

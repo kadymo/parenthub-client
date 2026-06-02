@@ -18,6 +18,10 @@ export default [
       'admin/seller-requests',
       'pages/dashboard/pages/admin/seller-requests-dashboard.page.tsx'
     ),
+    route(
+      'admin/categories',
+      'pages/dashboard/pages/admin/categories-dashboard.page.tsx'
+    ),
     route('chats', 'pages/dashboard/pages/chats/view/chats.view.tsx'),
   ]),
   route('dashboard/create-listing', 'pages/dashboard/create-listing.tsx'),

@@ -7,12 +7,14 @@ import {
   FiBriefcase,
   FiClock,
   FiArrowRight,
+  FiGrid,
 } from 'react-icons/fi';
 import { useAuth } from '@/context/auth/auth.context';
 import {
   adminService,
   type AdminMetrics,
 } from '@/services/admin/admin.service';
+import { listingService } from '@/services/listing/listing.service';
 import { AppError } from '@/services/errors/app-error/app-error.model';
 import { AdminRoute } from '@/components/common/admin-route/admin-route.component';
 
@@ -20,16 +22,21 @@ export default function AdminDashboardPage() {
   const { t } = useTranslation();
   const { getToken } = useAuth();
   const [metrics, setMetrics] = useState<AdminMetrics | null>(null);
+  const [categoriesCount, setCategoriesCount] = useState<number>(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    async function fetchMetrics() {
+    async function fetchData() {
       try {
         setIsLoading(true);
         const token = await getToken();
-        const data = await adminService.getMetrics(token);
-        setMetrics(data);
+        const [metricsData, cats] = await Promise.all([
+          adminService.getMetrics(token),
+          listingService.getCategories()
+        ]);
+        setMetrics(metricsData);
+        setCategoriesCount(cats.length);
       } catch (err) {
         if (AppError.isAppError(err)) {
           setError(err.message);
@@ -41,7 +48,7 @@ export default function AdminDashboardPage() {
       }
     }
 
-    fetchMetrics();
+    fetchData();
   }, []);
 
   if (isLoading) {
@@ -50,8 +57,8 @@ export default function AdminDashboardPage() {
         <div className="space-y-8 animate-pulse">
           <div className="h-10 w-64 bg-surface-800 rounded-lg mb-2" />
           <div className="h-6 w-96 bg-surface-800 rounded-lg" />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[...Array(4)].map((_, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            {[...Array(5)].map((_, i) => (
               <div
                 key={i}
                 className="bg-surface-900 border border-white/5 rounded-2xl p-6 h-32"
@@ -109,6 +116,14 @@ export default function AdminDashboardPage() {
       bgColor: 'bg-amber-400/10',
       link: '/dashboard/admin/seller-requests',
     },
+    {
+      label: t('admin.dashboard.metrics.categories', { defaultValue: 'Categorias' }),
+      value: categoriesCount,
+      icon: FiGrid,
+      color: 'text-pink-400',
+      bgColor: 'bg-pink-400/10',
+      link: '/dashboard/admin/categories',
+    },
   ];
 
   return (
@@ -121,7 +136,7 @@ export default function AdminDashboardPage() {
           <p className="text-surface-400">{t('dashboard.subtitle')}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
           {metricCards.map((card, index) => (
             <div
               key={index}

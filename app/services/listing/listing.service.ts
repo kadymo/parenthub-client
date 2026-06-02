@@ -12,6 +12,7 @@ export interface ListingResponse {
   sellerPicture: string;
   modality: 'ONLINE' | 'IN_PERSON';
   imageUrls: string[];
+  pricingModel?: 'FIXED' | 'HOURLY';
 }
 
 export interface OfferRequest {
@@ -122,6 +123,17 @@ class ListingService {
 
   async getCategories(): Promise<CategoryResponse[]> {
     return api.get<CategoryResponse[]>('/categories');
+  }
+
+  async createCategory(
+    data: { name: string; description: string },
+    token: string
+  ): Promise<void> {
+    return api.post('/categories', data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
   }
 
   async searchListings(
