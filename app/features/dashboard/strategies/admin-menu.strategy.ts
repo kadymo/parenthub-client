@@ -8,6 +8,7 @@ export class AdminMenuStrategy extends BaseMenuStrategy {
         t: (key: string, options?: Record<string, unknown>) => string
     ): MenuItem[] {
         const items = this.getBaseItems(t);
+        console.log(`AAAAAAAAAAAAAAA ${items}`)
         items.push({
                 to: '/dashboard/admin',
                 icon: FiShield,
