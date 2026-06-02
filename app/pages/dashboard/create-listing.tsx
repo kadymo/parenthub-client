@@ -103,6 +103,7 @@ function CreateListingContent() {
       formData.append('price', price);
       formData.append('categoryId', categoryId);
       formData.append('modality', modality);
+      formData.append('pricingModel', 'FIXED');
 
       images.forEach((img) => formData.append('images', img));
 

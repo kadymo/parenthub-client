@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Logo } from '@/components/common/logo/logo.component';
 import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
+import { AppError } from '@/services/errors/app-error/app-error.model';
 import {
   FiClock,
   FiMapPin,
@@ -15,6 +16,7 @@ import {
   FiEye,
   FiLoader,
   FiArrowLeft,
+  FiX,
 } from 'react-icons/fi';
 import listingService, {
   type ListingResponse,
@@ -34,6 +36,12 @@ export function ListingDetailsView() {
   const [relatedListings, setRelatedListings] = useState<ListingResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Offer Modal State
+  const [showOfferModal, setShowOfferModal] = useState(false);
+  const [offerPrice, setOfferPrice] = useState('');
+  const [offerMessage, setOfferMessage] = useState('');
+  const [submittingOffer, setSubmittingOffer] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -66,9 +74,56 @@ export function ListingDetailsView() {
   }, [id]);
 
   const handleHireClick = () => {
-    alert(
-      'Esta funcionalidade de contratação estará disponível em breve! Estamos preparando tudo com muito carinho.'
-    );
+    if (!isAuthenticated) {
+      toast('Você precisa entrar na sua conta para fazer uma oferta.', {
+        icon: '🔒',
+      });
+      login();
+      return;
+    }
+    setOfferPrice(listing?.price.toString() || '');
+    setShowOfferModal(true);
+  };
+
+  const handleSendOffer = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!listing || !id) return;
+
+    setSubmittingOffer(true);
+    try {
+      const token = await getAccessTokenSilently();
+      await listingService.createOffer(id, token, {
+        offeredPrice: parseFloat(offerPrice),
+        message: offerMessage,
+      });
+      toast.success('Proposta enviada com sucesso!');
+      setShowOfferModal(false);
+      setOfferMessage('');
+    } catch (err) {
+      console.error('Failed to send offer', err);
+
+      let errorMessage = 'Não foi possível enviar a proposta. Tente novamente.';
+
+      if (AppError.isAppError(err)) {
+        const msg = err.message || errorMessage;
+
+        if (msg.includes('duplicate key')) {
+          errorMessage =
+            'Uma proposta para esta mentoria já foi criada. Você não pode criar duas.';
+        } else if (msg.includes('ERROR:')) {
+          const parts = msg.split('\n');
+          errorMessage = parts[0];
+        } else {
+          errorMessage = msg;
+        }
+      } else if (err instanceof Error) {
+        errorMessage = err.message || errorMessage;
+      }
+
+      toast.error(errorMessage);
+    } finally {
+      setSubmittingOffer(false);
+    }
   };
 
   if (loading) {
@@ -366,6 +421,75 @@ export function ListingDetailsView() {
           </div>
         </main>
       </div>
+
+      {/* Offer Modal */}
+      {showOfferModal && listing && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+          <div className="bg-surface-900 border border-white/10 w-full max-w-md rounded-[32px] p-8 shadow-2xl animate-scale-in">
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-2xl font-bold text-white">Enviar Proposta</h3>
+              <button
+                onClick={() => setShowOfferModal(false)}
+                className="p-2 hover:bg-white/5 rounded-full text-surface-400 hover:text-white transition-colors"
+              >
+                <FiX className="text-xl" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSendOffer} className="space-y-6">
+              <div>
+                <label className="block text-surface-400 font-bold uppercase tracking-widest text-[10px] mb-2">
+                  Preço Ofertado (R$)
+                </label>
+                <input
+                  type="number"
+                  step="0.01"
+                  required
+                  value={offerPrice}
+                  onChange={(e) => setOfferPrice(e.target.value)}
+                  className="w-full bg-surface-950 border border-white/10 rounded-2xl px-4 py-4 text-white focus:border-primary outline-none transition-colors text-lg font-bold"
+                  placeholder="0,00"
+                />
+                <p className="text-[10px] text-surface-500 mt-2">
+                  Preço sugerido pelo mentor: R$ {listing.price.toFixed(2)}
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-surface-400 font-bold uppercase tracking-widest text-[10px] mb-2">
+                  Mensagem para o Mentor
+                </label>
+                <textarea
+                  required
+                  value={offerMessage}
+                  onChange={(e) => setOfferMessage(e.target.value)}
+                  rows={4}
+                  className="w-full bg-surface-950 border border-white/10 rounded-2xl px-4 py-4 text-white focus:border-primary outline-none transition-colors resize-none"
+                  placeholder="Explique um pouco sobre sua necessidade..."
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={submittingOffer}
+                className="btn-primary w-full py-5 rounded-2xl font-black text-lg flex items-center justify-center gap-2"
+              >
+                {submittingOffer ? (
+                  <>
+                    <FiLoader className="animate-spin" /> Enviando...
+                  </>
+                ) : (
+                  'Confirmar Envio'
+                )}
+              </button>
+
+              <p className="text-center text-[10px] text-surface-500">
+                O mentor receberá sua proposta e poderá aceitar ou recusar.
+              </p>
+            </form>
+          </div>
+        </div>
+      )}
     </MainLayout>
   );
 }

@@ -14,24 +14,51 @@ if (!MR_IID) {
   process.exit(0);
 }
 
+const authHeader = {
+  Authorization: `Basic ${Buffer.from(
+      `${SONAR_TOKEN}:`
+  ).toString('base64')}`,
+};
+
 async function getSonarIssues() {
-  const url = `${SONAR_URL}/api/issues/search?componentKeys=${PROJECT_KEY}&resolved=false&ps=100`;
+  const url =
+      `${SONAR_URL}/api/issues/search?` +
+      `componentKeys=${PROJECT_KEY}` +
+      `&resolved=false` +
+      `&pullRequest=${MR_IID}` +
+      `&ps=100`;
 
   const res = await fetch(url, {
-    headers: {
-      Authorization: `Basic ${Buffer.from(`${SONAR_TOKEN}:`).toString('base64')}`,
-    },
+    headers: authHeader,
   });
 
   const text = await res.text();
 
   if (!res.ok) {
-    console.error('SonarQube API error:', res.status, text);
+    console.error('SonarQube Issues API error:', res.status, text);
     throw new Error('Failed to fetch Sonar issues');
   }
 
-  const data = JSON.parse(text);
-  return data.issues;
+  return JSON.parse(text).issues || [];
+}
+
+async function getQualityGate() {
+  const url =
+      `${SONAR_URL}/api/qualitygates/project_status?` +
+      `projectKey=${PROJECT_KEY}` //+ `&pullRequest=${MR_IID}`;
+
+  const res = await fetch(url, {
+    headers: authHeader,
+  });
+
+  const text = await res.text();
+
+  if (!res.ok) {
+    console.error('SonarQube Quality Gate API error:', res.status, text);
+    throw new Error('Failed to fetch quality gate');
+  }
+
+  return JSON.parse(text).projectStatus;
 }
 
 function groupByFile(issues) {
@@ -39,65 +66,120 @@ function groupByFile(issues) {
 
   for (const issue of issues) {
     const file = issue.component;
-    if (!grouped[file]) grouped[file] = [];
+
+    if (!grouped[file]) {
+      grouped[file] = [];
+    }
+
     grouped[file].push(issue);
   }
 
   return grouped;
 }
 
-function formatComment(issues) {
-  const total = issues.length;
+function prettifyMetric(metricKey) {
+  const map = {
+    coverage: 'Coverage',
+    duplicated_lines_density: 'Duplicated Lines',
+    bugs: 'Bugs',
+    vulnerabilities: 'Vulnerabilities',
+    code_smells: 'Code Smells',
+    reliability_rating: 'Reliability',
+    security_rating: 'Security',
+    sqale_rating: 'Maintainability',
+    security_hotspots_reviewed: 'Security Hotspots',
+  };
 
-  if (total === 0) {
-    return `${BOT_MARKER}
-## ✅ Sonar Report
+  return map[metricKey] || metricKey;
+}
 
-🎉 **No critical or blocker issues found**
+function formatComment(issues, qualityGate) {
+  const gateFailed = qualityGate.status === 'ERROR';
 
-[🔍 View full report](${SONAR_URL}/project/issues?id=${PROJECT_KEY})
-`;
-  }
+  const failedConditions = qualityGate.conditions.filter(
+      (condition) => condition.status === 'ERROR'
+  );
 
-  const grouped = groupByFile(issues);
+  const criticalIssues = issues.filter((issue) =>
+      ['BLOCKER', 'CRITICAL'].includes(issue.severity)
+  );
 
   let body = `${BOT_MARKER}
-## 🚨 Sonar Report
+## ${gateFailed ? '❌' : '✅'} Sonar Report
 
-**${total} critical issues found**
+### Quality Gate: **${
+      gateFailed ? 'FAILED' : 'PASSED'
+  }**
+
+`;
+
+  if (failedConditions.length > 0) {
+    body += `### 🚨 Failed Quality Checks
+
+| Metric | Actual | Expected |
+|--------|--------|----------|
+`;
+
+    failedConditions.forEach((condition) => {
+      body += `| ${prettifyMetric(
+          condition.metricKey
+      )} | ${condition.actualValue ?? '-'} | ${
+          condition.errorThreshold ?? '-'
+      } |\n`;
+    });
+
+    body += `\n---\n\n`;
+  }
+
+  body += `### Severity Summary
 
 | Severity | Count |
 |----------|-------|
-| 🔴 BLOCKER | ${issues.filter((i) => i.severity === 'BLOCKER').length} |
-| 🟠 CRITICAL | ${issues.filter((i) => i.severity === 'CRITICAL').length} |
-
----
+| 🔴 BLOCKER | ${
+      criticalIssues.filter((i) => i.severity === 'BLOCKER').length
+  } |
+| 🟠 CRITICAL | ${
+      criticalIssues.filter((i) => i.severity === 'CRITICAL').length
+  } |
 
 `;
 
-  for (const file in grouped) {
-    const fileIssues = grouped[file];
+  if (criticalIssues.length === 0) {
+    body += `🎉 **No blocker or critical issues found**\n\n`;
+  } else {
+    body += `---
 
-    body += `<details>
+### 🚨 Critical Issues Found (${criticalIssues.length})
+
+`;
+
+    const grouped = groupByFile(criticalIssues);
+
+    for (const file in grouped) {
+      const fileIssues = grouped[file];
+
+      body += `<details>
 <summary>📄 <strong>${file}</strong> (${fileIssues.length} issues)</summary>
 
 `;
 
-    fileIssues.forEach((issue) => {
-      const icon = issue.severity === 'BLOCKER' ? '🔴' : '🟠';
+      fileIssues.forEach((issue) => {
+        const icon =
+            issue.severity === 'BLOCKER' ? '🔴' : '🟠';
 
-      body += `- ${icon} **${issue.severity}** — ${issue.message}\n`;
-    });
+        body += `- ${icon} **${issue.severity}** — ${issue.message}\n`;
+      });
 
-    body += `
+      body += `
 </details>
 
 `;
+    }
   }
 
   body += `---
 
-🔗 [View full report in SonarQube](${SONAR_URL}/project/issues?id=${PROJECT_KEY})
+🔗 [View full report in SonarQube](${SONAR_URL}/dashboard?id=${PROJECT_KEY})
 `;
 
   return body;
@@ -112,21 +194,24 @@ async function getExistingComment() {
     },
   });
 
-  const text = await res.text(); // ✅ define it here
+  const text = await res.text();
 
   if (!res.ok) {
     console.error('GitLab API error:', res.status, text);
     throw new Error('Failed to fetch MR notes');
   }
 
-  const notes = JSON.parse(text); // ✅ reuse same body
-  return notes.find((note) => note.body.includes(BOT_MARKER));
+  const notes = JSON.parse(text);
+
+  return notes.find((note) =>
+      note.body.includes(BOT_MARKER)
+  );
 }
 
 async function createComment(body) {
   const url = `https://gitlab.com/api/v4/projects/${PROJECT_ID}/merge_requests/${MR_IID}/notes`;
 
-  await fetch(url, {
+  const res = await fetch(url, {
     method: 'POST',
     headers: {
       'PRIVATE-TOKEN': GITLAB_TOKEN,
@@ -134,12 +219,19 @@ async function createComment(body) {
     },
     body: JSON.stringify({ body }),
   });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(
+        `Failed to create comment: ${res.status} ${text}`
+    );
+  }
 }
 
 async function updateComment(noteId, body) {
   const url = `https://gitlab.com/api/v4/projects/${PROJECT_ID}/merge_requests/${MR_IID}/notes/${noteId}`;
 
-  await fetch(url, {
+  const res = await fetch(url, {
     method: 'PUT',
     headers: {
       'PRIVATE-TOKEN': GITLAB_TOKEN,
@@ -147,6 +239,13 @@ async function updateComment(noteId, body) {
     },
     body: JSON.stringify({ body }),
   });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(
+        `Failed to update comment: ${res.status} ${text}`
+    );
+  }
 }
 
 async function finalBody(body) {
@@ -161,10 +260,16 @@ async function finalBody(body) {
       return body;
     }
 
-    const randomIndex = Math.floor(Math.random() * data.results.length);
-    const gifUrl = data.results[randomIndex]?.media?.[0]?.gif?.url;
+    const randomIndex = Math.floor(
+        Math.random() * data.results.length
+    );
 
-    if (!gifUrl) return body;
+    const gifUrl =
+        data.results[randomIndex]?.media?.[0]?.gif?.url;
+
+    if (!gifUrl) {
+      return body;
+    }
 
     return `${body}
 
@@ -180,13 +285,18 @@ async function finalBody(body) {
 
 (async () => {
   try {
-    const issues = await getSonarIssues();
+    console.log('Fetching SonarQube analysis...');
 
-    const filtered = issues.filter((i) =>
-      ['BLOCKER', 'CRITICAL'].includes(i.severity)
+    const [issues, qualityGate] = await Promise.all([
+      getSonarIssues(),
+      getQualityGate(),
+    ]);
+
+    const body = formatComment(
+        issues,
+        qualityGate
     );
 
-    const body = formatComment(filtered);
     const bodyWithCat = await finalBody(body);
 
     const existing = await getExistingComment();

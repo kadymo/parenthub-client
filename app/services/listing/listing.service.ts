@@ -14,6 +14,21 @@ export interface ListingResponse {
   imageUrls: string[];
 }
 
+export interface OfferRequest {
+  offeredPrice: number;
+  message: string;
+}
+
+export interface OfferResponse {
+  id: string;
+  listingId: string;
+  listingTitle: string;
+  offeredPrice: number;
+  status: string;
+  message: string;
+  createdAt: string;
+}
+
 export interface CategoryResponse {
   id: string;
   name: string;
@@ -49,6 +64,18 @@ class ListingService {
     });
   }
 
+  async createOffer(
+    listingId: string,
+    token: string,
+    data: OfferRequest
+  ): Promise<OfferResponse> {
+    return api.post<OfferResponse>(`/listings/${listingId}/offers`, data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+
   async getSellerDrafts(token: string): Promise<ListingResponse[]> {
     return api.get<ListingResponse[]>('/listings/drafts', {
       headers: {
@@ -67,14 +94,11 @@ class ListingService {
   async getSellerListings(
     token: string
   ): Promise<PaginatedResponse<ListingResponse>> {
-    return api.get<PaginatedResponse<ListingResponse>>(
-      '/listings/me',
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+    return api.get<PaginatedResponse<ListingResponse>>('/listings/me', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
   }
 
   async updateListing(
@@ -88,10 +112,7 @@ class ListingService {
       },
     });
   }
-  async deleteListing(
-    id: string,
-    token: string
-  ): Promise<ListingResponse> {
+  async deleteListing(id: string, token: string): Promise<ListingResponse> {
     return api.delete(`/listings/${id}`, {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -129,7 +150,6 @@ class ListingService {
     );
   }
 }
-
 
 export const listingService = new ListingService();
 export default listingService;

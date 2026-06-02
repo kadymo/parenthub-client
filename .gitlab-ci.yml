@@ -90,6 +90,16 @@ test-component:
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
+punk-bot:
+  stage: build-sonar
+  image: node:20
+  script:
+    - cd ./gitlab || echo "Directory gitlab not found, skipping..."
+    - node punk-bot.js
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  allow_failure: true
+
 build-sonar:
   image:
     name: sonarsource/sonar-scanner-cli:11
@@ -165,9 +175,8 @@ docker-build-push:
   artifacts:
     reports:
       dotenv: build.env
-  rules:
-    - if: $CI_PIPELINE_SOURCE == 'push'
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  only:
+    - main
 
 trigger-deploy-frontend:
   stage: deploy
@@ -183,6 +192,5 @@ trigger-deploy-frontend:
     DEPLOY_COMPONENT: frontend
     DOCKER_REGISTRY_USER: $CI_REGISTRY_USER
     DOCKER_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
-  rules:
-    - if: $CI_PIPELINE_SOURCE == 'push'
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  only:
+    - main

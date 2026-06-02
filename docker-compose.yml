@@ -3,13 +3,13 @@ version: '3.8'
 services:
   postgres:
     image: postgres:17
-    container_name: ausent_postgres
+    container_name: ausent_postgres_client
     environment:
       POSTGRES_DB: ausent_database
       POSTGRES_USER: ausent_user
       POSTGRES_PASSWORD: ausent123
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -20,9 +20,9 @@ services:
 
   api:
     image: matheusvict/ausent_daddy_api
-    container_name: ausent_api
+    container_name: ausent_api_client
     ports:
-      - "8080:8080"
+      - "8081:8080"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ausent_database
       SPRING_DATASOURCE_USERNAME: ausent_user
@@ -39,7 +39,7 @@ services:
     restart: on-failure
   app:
     build: .
-    container_name: ausent_app
+    container_name: ausent_frontend
     ports:
       - "5173:5173"
     environment:
