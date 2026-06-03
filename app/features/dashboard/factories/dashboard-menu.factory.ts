@@ -6,7 +6,6 @@ import { AdminMenuStrategy } from '../strategies/admin-menu.strategy';
 
 export class DashboardMenuFactory {
   static getStrategy(role?: string): DashboardMenuStrategy {
-    console.log(`HEEEEEEEEEEEEEEEEEEEERE ${role}`)
     switch (role) {
       case UserRole.ADMIN:
         return new AdminMenuStrategy();

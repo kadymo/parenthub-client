@@ -1,34 +1,58 @@
-import {FiShield, FiUserCheck} from 'react-icons/fi';
-import {BaseMenuStrategy} from './base-menu.strategy';
-import {type MenuItem} from '../models/dashboard-menu.model';
-import {AiTwotoneInsurance} from "react-icons/ai";
+import { FiShield, FiUserCheck, FiPackage, FiTag } from 'react-icons/fi';
+import { BaseMenuStrategy } from './base-menu.strategy';
+import { type MenuItem } from '../models/dashboard-menu.model';
+import { AiTwotoneInsurance } from 'react-icons/ai';
 
 export class AdminMenuStrategy extends BaseMenuStrategy {
-    getMenuItems(
-        t: (key: string, options?: Record<string, unknown>) => string
-    ): MenuItem[] {
-        const items = this.getBaseItems(t);
-        console.log(`AAAAAAAAAAAAAAA ${items}`)
-        items.push({
-                to: '/dashboard/admin',
-                icon: FiShield,
-                label: t('admin.dashboard.title', {defaultValue: 'Painel Admin'}),
-                show: true,
-                end: true,
-            },
-            {
-                to: '/dashboard/admin/listings',
-                icon: AiTwotoneInsurance,
-                label: t('admin.listings.title', {defaultValue: 'Draft Listing'}),
-                show: true,
-            },
-            {
-                to: '/dashboard/admin/seller-requests',
-                icon: FiUserCheck,
-                label: t('admin.seller_requests.title', {defaultValue: 'Solicitações'}),
-                show: true,
-            },
-        );
-        return items;
+  getMenuItems(
+    t: (key: string, options?: Record<string, unknown>) => string,
+    roles: string[] = []
+  ): MenuItem[] {
+    const items = this.getBaseItems(t);
+    const normalizedRoles = roles.map((r) => String(r).toUpperCase());
+
+    // Only show Seller items if the user actually has the SELLER role
+    if (normalizedRoles.includes('SELLER')) {
+      items.push({
+        to: '/dashboard/listings',
+        icon: FiPackage,
+        label: t('dashboard.listings.title', { defaultValue: 'Seus anúncios' }),
+        show: true,
+      });
+      items.push({
+        to: '/dashboard/offers',
+        icon: FiTag,
+        label: t('dashboard.menu.offers', { defaultValue: 'Propostas' }),
+        show: true,
+      });
     }
+
+    // Admin Items
+    if (normalizedRoles.includes('ADMIN')) {
+      items.push(
+        {
+          to: '/dashboard/admin',
+          icon: FiShield,
+          label: t('admin.dashboard.title', { defaultValue: 'Painel Admin' }),
+          show: true,
+          end: true,
+        },
+        {
+          to: '/dashboard/admin/listings',
+          icon: AiTwotoneInsurance,
+          label: t('admin.listings.title', { defaultValue: 'Draft Listing' }),
+          show: true,
+        },
+        {
+          to: '/dashboard/admin/seller-requests',
+          icon: FiUserCheck,
+          label: t('admin.seller_requests.title', {
+            defaultValue: 'Solicitações',
+          }),
+          show: true,
+        }
+      );
+    }
+    return items;
+  }
 }

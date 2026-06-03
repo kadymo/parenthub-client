@@ -1,4 +1,4 @@
-import { FiPackage, FiInbox } from 'react-icons/fi';
+import { FiPackage, FiTag } from 'react-icons/fi';
 import { BaseMenuStrategy } from './base-menu.strategy';
 import { type MenuItem } from '../models/dashboard-menu.model';
 
@@ -15,8 +15,8 @@ export class SellerMenuStrategy extends BaseMenuStrategy {
     });
     items.push({
       to: '/dashboard/offers',
-      icon: FiInbox,
-      label: t('dashboard.offers.title', { defaultValue: 'Propostas' }),
+      icon: FiTag,
+      label: t('dashboard.menu.offers', { defaultValue: 'Propostas' }),
       show: true,
     });
     return items;

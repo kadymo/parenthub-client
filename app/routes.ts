@@ -9,6 +9,15 @@ export default [
     route('become-seller', 'pages/dashboard/pages/become-seller.page.tsx'),
     route('profile', 'pages/dashboard/pages/profile.page.tsx'),
     route('offers', 'pages/dashboard/pages/offers.page.tsx'),
+    route('orders', 'pages/dashboard/pages/orders/orders.page.tsx'),
+    route(
+      'orders/:orderId/pay',
+      'pages/dashboard/pages/orders/payment.page.tsx'
+    ),
+    route(
+      'orders/:orderId/schedule',
+      'pages/dashboard/pages/orders/schedule.page.tsx'
+    ),
     route('admin', 'pages/dashboard/pages/admin/admin-dashboard.page.tsx'),
     route(
       'admin/listings',
