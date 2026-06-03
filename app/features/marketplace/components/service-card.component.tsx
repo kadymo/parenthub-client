@@ -85,10 +85,13 @@ export function ServiceCard({ listing }: ServiceCardProps) {
               </div>
             )}
           </div>
-          <div className="text-right">
+          <div className="text-right flex flex-col items-end justify-center">
             <p className="text-primary font-black text-lg leading-none">
               R$ {listing.price.toFixed(2)}
             </p>
+            <span className="text-[10px] text-surface-400 font-bold uppercase tracking-wider mt-1">
+              {listing.pricingModel === 'HOURLY' ? '/HORA' : 'FIXO'}
+            </span>
           </div>
         </div>
 

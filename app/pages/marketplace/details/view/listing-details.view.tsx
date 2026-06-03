@@ -363,7 +363,7 @@ export function ListingDetailsView() {
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-8">
                       <span className="text-surface-400 font-bold uppercase tracking-widest text-xs">
-                        Preço da Sessão
+                        {listing.pricingModel === 'HOURLY' ? 'Por Hora' : 'Preço Fixo'}
                       </span>
                       <div className="text-right">
                         <p className="text-4xl font-black text-white">
