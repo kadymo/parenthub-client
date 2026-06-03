@@ -56,6 +56,14 @@ export const WebSocketProvider: React.FC<{ children: ReactNode }> = ({
             activeClient?.subscribe('/user/queue/notifications', (message) => {
               const data = JSON.parse(message.body);
 
+              if (data.type === 'ORDER_PAID') {
+                toast.success(
+                  data.message ||
+                    `Pagamento recebido${data.listingTitle ? `: ${data.listingTitle}` : ''}`
+                );
+                return;
+              }
+
               const isCurrentConversation =
                 location.pathname.includes(`/dashboard/chats`) &&
                 data.conversationId === location.state?.activeConversationId;

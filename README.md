@@ -4,6 +4,8 @@
   <img src="app/assets/ParentHub.svg" alt="ParentHub Logo" width="400">
 </p>
 
+
+
 ## Project Overview
 
 The ParentHub Client is a modern web application built with **React Router 7**, designed to provide an interactive and accessible experience for users. It features 3D visualizations, multi-language support, and a robust architecture.

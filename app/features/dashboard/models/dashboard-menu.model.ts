@@ -10,6 +10,7 @@ export interface MenuItem {
 
 export interface DashboardMenuStrategy {
   getMenuItems(
-    t: (key: string, options?: Record<string, unknown>) => string
+    t: (key: string, options?: Record<string, unknown>) => string,
+    roles?: string[]
   ): MenuItem[];
 }

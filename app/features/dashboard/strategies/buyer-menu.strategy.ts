@@ -4,15 +4,14 @@ import { type MenuItem } from '../models/dashboard-menu.model';
 
 export class BuyerMenuStrategy extends BaseMenuStrategy {
   getMenuItems(
-    t: (key: string, options?: Record<string, unknown>) => string
+    t: (key: string, options?: Record<string, unknown>) => string,
+    roles: string[] = []
   ): MenuItem[] {
     const items = this.getBaseItems(t);
     items.push({
       to: '/dashboard/orders',
       icon: FiShoppingBag,
-      label: t('buyer.orders.menu_label', {
-        defaultValue: 'Minhas Compras',
-      }),
+      label: t('buyer.orders.menu_label', { defaultValue: 'Meus Pedidos' }),
       show: true,
     });
     items.push({

@@ -6,7 +6,7 @@ describe('SellerMenuStrategy', () => {
     const strategy = new SellerMenuStrategy();
     const t = (key: string) => key;
 
-    const items = strategy.getMenuItems(t);
+    const items = strategy.getMenuItems(t, ['SELLER']);
 
     expect(items).toHaveLength(6);
     expect(items[0].to).toBe('/dashboard/profile');
@@ -16,7 +16,7 @@ describe('SellerMenuStrategy', () => {
     expect(items[2].to).toBe('/dashboard/listings');
     expect(items[2].label).toBe('dashboard.listings.title');
     expect(items[3].to).toBe('/dashboard/offers');
-    expect(items[3].label).toBe('dashboard.offers.title');
+    expect(items[3].label).toBe('dashboard.menu.offers');
     expect(items[4].to).toBe('/dashboard/orders');
     expect(items[4].label).toBe('seller.orders.menu_label');
     expect(items[5].to).toBe('/dashboard/reviews');
