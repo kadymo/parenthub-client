@@ -14,6 +14,20 @@ class OrdersService {
     });
   }
 
+  async getReceivedOrders(token: string): Promise<OrderDetail[]> {
+    return api.get<OrderDetail[]>('/orders/received', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  }
+
+  async completeOrder(orderId: string, token: string): Promise<void> {
+    return api.post<void>(
+      `/orders/${orderId}/complete`,
+      {},
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+  }
+
   async payOrder(
     token: string,
     orderId: string,
