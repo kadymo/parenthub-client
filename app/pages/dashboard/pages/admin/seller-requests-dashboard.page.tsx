@@ -95,8 +95,8 @@ export default function AdminSellerRequestsPage() {
   return (
     <div className="space-y-8 animate-fade-in">
       <div>
-        <h1 className="text-3xl font-bold text-white mb-2">
-          {t('admin.applications.title', { defaultValue: 'Solicitações de Vendedores' })}
+        <h1 className="text-4xl font-black text-white tracking-tight mb-2">
+          Solicitações <span className="text-primary">pendentes</span>
         </h1>
         <p className="text-surface-400">
           {t('admin.applications.subtitle', { defaultValue: 'Revise e aprove as solicitações de usuários para se tornarem vendedores no marketplace.' })}
@@ -225,7 +225,7 @@ export default function AdminSellerRequestsPage() {
 
       {/* Premium Rejection Modal */}
       {rejectingAppId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in">
           {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"

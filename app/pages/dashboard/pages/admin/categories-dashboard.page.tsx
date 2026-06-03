@@ -83,8 +83,8 @@ export default function AdminCategoriesPage() {
       <div className="space-y-8 animate-fade-in text-white">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">
-              {t('admin.categories.title', { defaultValue: 'Categorias' })}
+            <h1 className="text-4xl font-black text-white tracking-tight mb-2">
+              Gerenciar <span className="text-primary">categorias</span>
             </h1>
             <p className="text-surface-400">
               {t('admin.categories.subtitle', { defaultValue: 'Gerencie as categorias de habilidades disponíveis na plataforma.' })}
@@ -180,7 +180,7 @@ export default function AdminCategoriesPage() {
 
         {/* Premium Category Creation Modal */}
         {isModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in">
             {/* Backdrop */}
             <div
               className="absolute inset-0 bg-black/60 backdrop-blur-sm"

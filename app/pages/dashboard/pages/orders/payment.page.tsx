@@ -20,7 +20,7 @@ const PaymentPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-10 space-y-4">
+      <div className="space-y-4">
         <Skeleton className="h-10 w-48" />
         <Skeleton className="h-64 w-full rounded-3xl" />
       </div>
@@ -29,7 +29,7 @@ const PaymentPage: React.FC = () => {
 
   if (!order) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-10 text-center text-surface-400">
+      <div className="text-center text-surface-400 py-10">
         <p>{error || 'Pedido não encontrado.'}</p>
         <Link
           to="/dashboard/orders"
@@ -43,7 +43,7 @@ const PaymentPage: React.FC = () => {
 
   if (order.status !== 'AWAITING_PAYMENT') {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-10 text-center">
+      <div className="text-center py-10">
         <p className="text-surface-400 mb-4">
           Este pedido não está aguardando pagamento.
         </p>
@@ -58,7 +58,7 @@ const PaymentPage: React.FC = () => {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
+    <div className="space-y-6 animate-fade-in">
       <Link
         to="/dashboard/orders"
         className="inline-flex items-center gap-2 text-surface-400 hover:text-white mb-8 text-sm font-semibold"
@@ -67,8 +67,8 @@ const PaymentPage: React.FC = () => {
         Voltar
       </Link>
 
-      <h1 className="text-3xl font-black text-white mb-2">
-        PAGAR <span className="text-primary">SERVIÇO</span>
+      <h1 className="text-4xl font-black text-white tracking-tight mb-2">
+        Pagar <span className="text-primary">serviço</span>
       </h1>
       <p className="text-surface-400 mb-8">
         Escolha o método de pagamento simulado para garantir o serviço.

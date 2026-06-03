@@ -21,7 +21,9 @@ export default function ProfileDashboardPage() {
   return (
     <div className="space-y-8 animate-fade-in">
       <div>
-        <h1 className="text-3xl font-bold text-white mb-2">Perfil</h1>
+        <h1 className="text-4xl font-black text-white tracking-tight mb-2">
+          Meu <span className="text-primary">perfil</span>
+        </h1>
         <p className="text-surface-400">
           Informações da sua conta no marketplace.
         </p>

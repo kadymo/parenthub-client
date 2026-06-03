@@ -129,11 +129,11 @@ export default function OrdersPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h1 className="text-4xl font-black text-white tracking-tight">
-            MEUS <span className="text-primary">PEDIDOS</span>
+            Meus <span className="text-primary">pedidos</span>
           </h1>
           <p className="text-surface-400">
             Acompanhe o status e histórico de seus pedidos e vendas.
@@ -293,8 +293,8 @@ export default function OrdersPage() {
 
       {/* Review Modal */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm grid place-content-center p-4">
-          <div className="bg-surface-950 border border-white/10 p-6 rounded-3xl max-w-md w-full space-y-4 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm grid place-content-center p-4 animate-fade-in">
+          <div className="bg-surface-950 border border-white/10 p-6 rounded-3xl max-w-md w-full space-y-4 shadow-2xl animate-scale-up">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <FiStar className="text-amber-400" /> Avaliar Serviço

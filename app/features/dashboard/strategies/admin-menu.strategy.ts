@@ -1,4 +1,4 @@
-import { FiShield, FiUserCheck, FiGrid, FiPackage, FiTag, FiShoppingBag } from 'react-icons/fi';
+import { FiShield, FiUserCheck, FiGrid, FiPackage, FiTag, FiShoppingBag, FiStar } from 'react-icons/fi';
 import { BaseMenuStrategy } from './base-menu.strategy';
 import { type MenuItem } from '../models/dashboard-menu.model';
 import { MdPendingActions } from 'react-icons/md';
@@ -52,6 +52,13 @@ export class AdminMenuStrategy extends BaseMenuStrategy {
       to: '/dashboard/orders',
       icon: FiShoppingBag,
       label: t('buyer.orders.menu_label', { defaultValue: 'Meus Pedidos' }),
+      show: true,
+    });
+
+    items.push({
+      to: '/dashboard/reviews',
+      icon: FiStar,
+      label: t('seller.reviews.menu_label', { defaultValue: 'Avaliações' }),
       show: true,
     });
 

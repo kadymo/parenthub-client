@@ -27,8 +27,8 @@ const OffersSentPage: React.FC = () => {
     <div className="space-y-8 animate-fade-in">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">
-            Propostas Enviadas
+          <h1 className="text-4xl font-black text-white tracking-tight">
+            Propostas <span className="text-primary">enviadas</span>
           </h1>
           <p className="text-surface-400 max-w-lg">
             Acompanhe o status das propostas que você enviou para contratar mentores.

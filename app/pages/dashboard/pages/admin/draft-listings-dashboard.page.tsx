@@ -93,8 +93,8 @@ export default function AdminDraftListingsPage() {
     return (
         <div className="space-y-8 animate-fade-in">
             <div>
-                <h1 className="text-3xl font-bold text-white mb-2">
-                    Draft Listings
+                <h1 className="text-4xl font-black text-white tracking-tight mb-2">
+                    Anúncios <span className="text-primary">pendentes</span>
                 </h1>
 
                 <p className="text-surface-400">

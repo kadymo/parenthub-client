@@ -60,9 +60,11 @@ export default function ReviewsPage() {
   }, [reviews]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       <div>
-        <h1 className="text-2xl font-bold text-white">Avaliações Recebidas</h1>
+        <h1 className="text-4xl font-black text-white tracking-tight">
+          Avaliações <span className="text-primary">recebidas</span>
+        </h1>
         <p className="text-surface-400 text-sm">
           Veja o feedback e as avaliações de seus clientes sobre seus serviços
         </p>

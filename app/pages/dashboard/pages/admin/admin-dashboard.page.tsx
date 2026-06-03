@@ -130,8 +130,8 @@ export default function AdminDashboardPage() {
     <AdminRoute>
       <div className="space-y-8 animate-fade-in">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">
-            {t('admin.dashboard.title')}
+          <h1 className="text-4xl font-black text-white tracking-tight mb-2">
+            Painel <span className="text-primary">admin</span>
           </h1>
           <p className="text-surface-400">{t('dashboard.subtitle')}</p>
         </div>

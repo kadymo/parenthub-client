@@ -506,7 +506,7 @@ export function ListingDetailsView() {
       {/* Offer Modal */}
       {showOfferModal && listing && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="bg-surface-900 border border-white/10 w-full max-w-md rounded-[32px] p-8 shadow-2xl animate-scale-in">
+          <div className="bg-surface-900 border border-white/10 w-full max-w-md rounded-[32px] p-8 shadow-2xl animate-scale-up">
             <div className="flex justify-between items-center mb-6">
               <h3 className="text-2xl font-bold text-white">Enviar Proposta</h3>
               <button
