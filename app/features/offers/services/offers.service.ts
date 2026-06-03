@@ -14,6 +14,14 @@ class OffersService {
     });
   }
 
+  async getSentOffers(token: string): Promise<Offer[]> {
+    return api.get<Offer[]>('/offers/me', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+
   async acceptOffer(token: string, offerId: string): Promise<void> {
     return api.put<void>(
       `/offers/${offerId}/accept`,
@@ -40,6 +48,14 @@ class OffersService {
         },
       }
     );
+  }
+
+  async cancelOffer(token: string, offerId: string): Promise<void> {
+    return api.delete<void>(`/offers/${offerId}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
   }
 }
 

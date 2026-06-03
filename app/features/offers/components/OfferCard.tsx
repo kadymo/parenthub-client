@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FiCheck, FiX, FiClock, FiUser, FiMessageSquare, FiAlertCircle } from 'react-icons/fi';
 import type { Offer } from '../types/offers.types';
 import { cn } from '@/utils/cn';
+import { formatUsername } from '@/utils/format-username';
 
 interface OfferCardProps {
   offer: Offer;
@@ -72,7 +73,7 @@ export const OfferCard: React.FC<OfferCardProps> = ({ offer, onAccept, onReject 
         <div className="space-y-3 mb-6">
           <div className="flex items-center gap-2 text-surface-300">
             <FiUser className="text-primary" />
-            <span className="text-sm font-semibold">{offer.buyerName}</span>
+            <span className="text-sm font-semibold">{formatUsername(offer.buyerName)}</span>
           </div>
           <div className="flex items-center gap-2 text-surface-400">
             <FiClock className="text-primary" />

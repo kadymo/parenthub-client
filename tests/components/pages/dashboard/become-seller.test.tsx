@@ -12,6 +12,7 @@ import { UserRole } from '@/types/user-role.enum';
 jest.mock('@/services/api/api.service', () => ({
   api: {
     post: null,
+    get: null,
   },
 }));
 
@@ -39,7 +40,8 @@ describe('BecomeSellerDashboardPage', () => {
     jest.clearAllMocks();
     jest.useRealTimers();
 
-    api.post = jest.fn() as unknown as typeof api.post;
+    api.post = jest.fn() as any;
+    api.get = jest.fn(() => Promise.resolve(null as any)) as any;
   });
 
   const renderPage = (authOverrides = {}) => {
@@ -59,7 +61,7 @@ describe('BecomeSellerDashboardPage', () => {
     );
   };
 
-  it('renders form elements correctly', () => {
+  it('renders form elements correctly', async () => {
     renderPage({
       user: {
         id: '1',
@@ -71,7 +73,7 @@ describe('BecomeSellerDashboardPage', () => {
     });
 
     expect(
-      screen.getByRole('heading', { name: 'Tornar-se Vendedor' })
+      await screen.findByRole('heading', { name: 'Tornar-se Vendedor' })
     ).toBeDefined();
     expect(screen.getByLabelText('Nome da loja *')).toBeDefined();
     expect(screen.getByLabelText('Descrição')).toBeDefined();
@@ -116,24 +118,25 @@ describe('BecomeSellerDashboardPage', () => {
       },
     });
 
-    await user.type(screen.getByLabelText('Nome da loja *'), 'Minha Loja');
+    const storeInput = await screen.findByLabelText('Nome da loja *');
+    await user.type(storeInput, 'Minha Loja');
     await user.type(screen.getByLabelText('Descrição'), 'Descrição da loja');
     await user.type(
       screen.getByLabelText('Telefone de contato'),
-      '11999999999'
+      '(11) 99999-9999'
     );
 
     await user.click(
       screen.getByRole('button', { name: 'Enviar solicitação' })
     );
 
-    expect(accessTokenMock).toHaveBeenCalledTimes(1);
+    expect(accessTokenMock).toHaveBeenCalledTimes(2);
     expect(api.post).toHaveBeenCalledWith(
       '/seller-applications',
       {
         storeName: 'Minha Loja',
         description: 'Descrição da loja',
-        phoneNumber: '11999999999',
+        phoneNumber: '(11) 99999-9999',
       },
       { headers: { Authorization: 'Bearer access-token-123' } }
     );
@@ -164,7 +167,9 @@ describe('BecomeSellerDashboardPage', () => {
 
     renderPage(mockValue);
 
-    await user.type(screen.getByLabelText('Nome da loja *'), 'Loja');
+    const storeInput = await screen.findByLabelText('Nome da loja *');
+    await user.type(storeInput, 'Loja');
+    await user.type(screen.getByLabelText('Telefone de contato'), '(11) 99999-9999');
     await user.click(
       screen.getByRole('button', { name: 'Enviar solicitação' })
     );
@@ -192,7 +197,9 @@ describe('BecomeSellerDashboardPage', () => {
 
     renderPage(mockValue);
 
-    await user.type(screen.getByLabelText('Nome da loja *'), 'Loja');
+    const storeInput = await screen.findByLabelText('Nome da loja *');
+    await user.type(storeInput, 'Loja');
+    await user.type(screen.getByLabelText('Telefone de contato'), '(11) 99999-9999');
     await user.click(
       screen.getByRole('button', { name: 'Enviar solicitação' })
     );
@@ -216,7 +223,9 @@ describe('BecomeSellerDashboardPage', () => {
 
     renderPage(mockValue);
 
-    await user.type(screen.getByLabelText('Nome da loja *'), 'Loja');
+    const storeInput = await screen.findByLabelText('Nome da loja *');
+    await user.type(storeInput, 'Loja');
+    await user.type(screen.getByLabelText('Telefone de contato'), '(11) 99999-9999');
     await user.click(
       screen.getByRole('button', { name: 'Enviar solicitação' })
     );
@@ -242,7 +251,9 @@ describe('BecomeSellerDashboardPage', () => {
 
     renderPage(mockValue);
 
-    await user.type(screen.getByLabelText('Nome da loja *'), 'Loja');
+    const storeInput = await screen.findByLabelText('Nome da loja *');
+    await user.type(storeInput, 'Loja');
+    await user.type(screen.getByLabelText('Telefone de contato'), '(11) 99999-9999');
     await user.click(
       screen.getByRole('button', { name: 'Enviar solicitação' })
     );
@@ -270,7 +281,9 @@ describe('BecomeSellerDashboardPage', () => {
 
     renderPage(mockValue);
 
-    await user.type(screen.getByLabelText('Nome da loja *'), 'Loja');
+    const storeInput = await screen.findByLabelText('Nome da loja *');
+    await user.type(storeInput, 'Loja');
+    await user.type(screen.getByLabelText('Telefone de contato'), '(11) 99999-9999');
     await user.click(
       screen.getByRole('button', { name: 'Enviar solicitação' })
     );
@@ -281,5 +294,38 @@ describe('BecomeSellerDashboardPage', () => {
     );
     expect(screen.queryByText('Primeiro erro')).toBeNull();
     expect(await screen.findByText('Solicitação enviada!')).toBeDefined();
+  });
+
+  it('shows pending request status side-by-side with form when pending request exists', async () => {
+    const pendingData = {
+      id: 'app-123',
+      storeName: 'Minha Loja Pendente',
+      description: 'Uma descrição legal',
+      phoneNumber: '(11) 98888-8888',
+      status: 'PENDING',
+      createdAt: '2026-06-02T10:00:00.000Z',
+    };
+    (api.get as any).mockResolvedValueOnce(pendingData);
+
+    renderPage({
+      user: {
+        id: '1',
+        name: 'User',
+        email: 'user@mail.com',
+        picture: '',
+        role: UserRole.BUYER,
+      },
+    });
+
+    const storeInput = await screen.findByLabelText('Nome da loja *') as HTMLInputElement;
+    await waitFor(() => {
+      expect(storeInput.value).toBe('Minha Loja Pendente');
+    });
+    expect(storeInput.disabled).toBe(true);
+
+    expect(screen.getByText('Status da Solicitação')).toBeDefined();
+    expect(screen.getByText('Minha Loja Pendente')).toBeDefined();
+    expect(screen.getByText('(11) 98888-8888')).toBeDefined();
+    expect(screen.getByText('Pendente')).toBeDefined();
   });
 });

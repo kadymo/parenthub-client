@@ -67,7 +67,22 @@ export default function App() {
       <AuthProvider>
         <WebSocketProvider>
           <Outlet />
-          <Toaster />
+          <Toaster
+            toastOptions={{
+              style: {
+                background: 'rgba(39, 35, 32, 0.95)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                color: '#fff',
+                padding: '12px 16px',
+                borderRadius: '24px',
+                boxShadow: '0 20px 50px rgba(0, 0, 0, 0.3)',
+                maxWidth: '400px',
+                width: '100%',
+              },
+            }}
+          />
         </WebSocketProvider>
       </AuthProvider>
     </Auth0Provider>

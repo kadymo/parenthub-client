@@ -82,7 +82,6 @@ export default function SellerListingsPage() {
 
   return (
     <>
-      {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 animate-slide-up [animation-delay:200ms]">
         {stats.map((stat) => (
           <div
@@ -104,7 +103,6 @@ export default function SellerListingsPage() {
         ))}
       </div>
 
-      {/* Filter Bar */}
       <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 mb-8 animate-slide-up [animation-delay:300ms]">
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
           <h2 className="text-xl font-semibold text-white">
@@ -157,7 +155,6 @@ export default function SellerListingsPage() {
         </div>
       </div>
 
-      {/* Listings Grid */}
       {loading ? (
         <div className="flex justify-center py-20 animate-pulse">
           <p className="text-surface-400 text-lg">
@@ -216,7 +213,7 @@ export default function SellerListingsPage() {
                     {listing.title}
                   </h3>
                   <span className="text-primary font-bold whitespace-nowrap">
-                    ${listing.price.toFixed(2)}
+                    R$ {listing.price.toFixed(2)}
                   </span>
                 </div>
                 <p className="text-surface-400 text-sm mb-6 line-clamp-2 min-h-[40px]">

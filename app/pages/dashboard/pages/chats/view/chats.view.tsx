@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useAuth } from '@/context/auth/auth.context';
 import { useLocation } from 'react-router';
 import { FiUser } from 'react-icons/fi';
+import { formatUsername } from '@/utils/format-username';
 import type { StompSubscription } from '@stomp/stompjs';
 import type {
   ConversationResponse,
@@ -27,12 +28,7 @@ export default function ChatsView() {
   const [newMessage, setNewMessage] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
   const subscriptionRef = useRef<StompSubscription>(null);
-
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
 
   useEffect(() => {
     const loadConversations = async () => {
@@ -170,6 +166,10 @@ export default function ChatsView() {
               conv.buyer?.name === user?.name
                 ? conv.seller?.picture
                 : conv.buyer?.picture;
+            const otherUserName =
+              conv.buyer?.name === user?.name
+                ? conv.seller?.name
+                : conv.buyer?.name;
 
             return (
               <button
@@ -196,7 +196,7 @@ export default function ChatsView() {
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between items-baseline mb-1">
                     <span className="font-medium text-white truncate">
-                      {conv.listingTitle}
+                      {formatUsername(otherUserName)}
                     </span>
                     {conv.lastMessage?.createdAt && (
                       <span className="text-xs text-surface-500 whitespace-nowrap ml-2">
@@ -303,7 +303,6 @@ export default function ChatsView() {
                   </div>
                 );
               })}
-              <div ref={messagesEndRef} />
             </div>
 
             {/* Message Input */}

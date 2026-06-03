@@ -5,18 +5,19 @@ import { useAuth } from '@/context/auth/auth.context';
 import { Logo } from '@/components/common/logo/logo.component';
 import {
   FiUser,
-  FiSettings,
   FiLogOut,
   FiHome,
   FiSearch,
   FiPlus,
   FiMenu,
   FiX,
+  FiShoppingBag,
 } from 'react-icons/fi';
 import { cn } from '@/utils/cn';
 import { FEATURE_FLAGS } from '@/utils/feature-flags';
 import { useDashboardMenuItems } from '@/hooks/use-dashboard-menu-items.hook';
 import { UserRole } from '@/types/user-role.enum';
+import { formatUsername } from '@/utils/format-username';
 
 export function Header() {
   const { user, logout, isAuthenticated } = useAuth();
@@ -122,10 +123,6 @@ export function Header() {
                     </Link>
                   )}
 
-                <button className="p-2 text-surface-400 hover:text-white transition-colors">
-                  <FiSettings className="text-xl" />
-                </button>
-
                 <button
                   onClick={logout}
                   className="p-2 text-error/70 hover:text-error transition-colors"
@@ -159,7 +156,7 @@ export function Header() {
 
                   <div className="hidden sm:block min-w-0 text-left">
                     <p className="text-xs font-bold text-white leading-none truncate">
-                      {user?.name}
+                      {formatUsername(user?.name)}
                     </p>
 
                     <p className="text-[10px] text-surface-500 truncate uppercase tracking-wider mt-0.5">
@@ -176,7 +173,7 @@ export function Header() {
                   <div className="absolute right-0 top-[calc(100%+12px)] w-64 bg-secondary border border-white/10 rounded-3xl shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                     <div className="p-4 border-b border-white/10">
                       <p className="text-sm font-bold text-white truncate">
-                        {user?.name}
+                        {formatUsername(user?.name)}
                       </p>
 
                       <p className="text-xs text-surface-500">{user?.email}</p>
@@ -190,6 +187,15 @@ export function Header() {
                       >
                         <FiUser className="text-lg" />
                         Profile
+                      </Link>
+
+                      <Link
+                        to="/dashboard/orders"
+                        onClick={() => setIsProfileMenuOpen(false)}
+                        className="flex items-center gap-3 px-4 py-3 rounded-2xl text-surface-300 hover:bg-white/5 hover:text-white transition-all"
+                      >
+                        <FiShoppingBag className="text-lg" />
+                        {t('buyer.orders.menu_label', { defaultValue: 'Meus Pedidos' })}
                       </Link>
 
                       <button
@@ -264,7 +270,7 @@ export function Header() {
 
               <div className="min-w-0">
                 <p className="text-lg font-bold text-white truncate">
-                  {user?.name}
+                  {formatUsername(user?.name)}
                 </p>
 
                 <p className="text-sm text-surface-500 uppercase tracking-widest font-medium">
@@ -332,20 +338,13 @@ export function Header() {
 
           <div className="mt-auto space-y-4">
             {isAuthenticated && (
-              <>
-                <button className="w-full flex items-center gap-4 px-6 py-4 rounded-2xl text-lg font-bold text-surface-400 hover:bg-white/5 hover:text-white transition-all">
-                  <FiSettings className="text-2xl" />
-                  {t('dashboard.menu.settings')}
-                </button>
-
-                <button
-                  onClick={logout}
-                  className="w-full flex items-center gap-4 px-6 py-4 rounded-2xl text-lg font-bold text-error/70 hover:bg-error/10 hover:text-error transition-all"
-                >
-                  <FiLogOut className="text-2xl" />
-                  {t('dashboard.menu.logout')}
-                </button>
-              </>
+              <button
+                onClick={logout}
+                className="w-full flex items-center gap-4 px-6 py-4 rounded-2xl text-lg font-bold text-error/70 hover:bg-error/10 hover:text-error transition-all"
+              >
+                <FiLogOut className="text-2xl" />
+                {t('dashboard.menu.logout')}
+              </button>
             )}
           </div>
         </div>

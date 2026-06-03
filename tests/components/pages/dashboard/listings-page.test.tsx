@@ -38,7 +38,7 @@ function createAuthContextValue(
       picture: 'pic',
       role: [UserRole.SELLER],
     },
-    login: jest.fn(async () => {}),
+    login: jest.fn(async () => { }),
     logout: jest.fn(),
     getToken: jest.fn(async () => 'fake-token'),
     error: null,
@@ -87,10 +87,19 @@ describe('SellerListingsPage', () => {
   });
 
   it('should redirect non-sellers to general dashboard', async () => {
-    renderPage({ user: { id: '2', name: 'Buyer', role: UserRole.BUYER } });
+    renderPage({ user: { id: '2', name: 'Buyer', role: [UserRole.BUYER] } });
 
     await waitFor(() => {
       expect(screen.getByText('General Dashboard')).toBeDefined();
+    });
+  });
+
+  it('should not redirect admin to general dashboard', async () => {
+    renderPage({ user: { id: '3', name: 'Admin', role: [UserRole.ADMIN, UserRole.SELLER, UserRole.BUYER] } });
+
+    await waitFor(() => {
+      expect(screen.queryByText('General Dashboard')).toBeNull();
+      expect(screen.getByText(/Criar anúncio/i)).toBeDefined();
     });
   });
 

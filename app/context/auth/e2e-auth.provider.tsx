@@ -14,7 +14,7 @@ export function E2EAuthProvider({ children }: { children: ReactNode }) {
         name: 'Test Seller',
         email: 'seller@test.com',
         picture: '',
-        role: UserRole.SELLER,
+        role: [UserRole.SELLER],
       },
       isAuthenticated: true,
       isLoading: false,

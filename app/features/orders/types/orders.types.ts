@@ -2,7 +2,8 @@ export type OrderStatus =
   | 'AWAITING_PAYMENT'
   | 'PAID'
   | 'CANCELLED'
-  | 'COMPLETED';
+  | 'COMPLETED'
+  | 'REVIEWED';
 
 export type PaymentMethod = 'CREDIT_CARD' | 'PIX';
 

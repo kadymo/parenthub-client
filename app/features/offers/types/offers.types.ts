@@ -14,14 +14,17 @@ export interface Offer {
   rejectionReason?: string;
 }
 
-export type OrderStatus = 'AWAITING_PAYMENT' | 'PAID' | 'CANCELLED' | 'COMPLETED';
+export type OrderStatus = 'AWAITING_PAYMENT' | 'PAID' | 'CANCELLED' | 'COMPLETED' | 'REVIEWED';
 
 export interface Order {
   id: string;
   offerId: string;
   buyerId: string;
+  buyerName?: string;
   sellerId: string;
+  sellerName?: string;
   listingId: string;
+  listingTitle?: string;
   totalAmount: number;
   status: OrderStatus;
   createdAt: string;

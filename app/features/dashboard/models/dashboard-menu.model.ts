@@ -6,6 +6,7 @@ export interface MenuItem {
   label: string;
   show: boolean;
   end?: boolean;
+  isSeparator?: boolean;
 }
 
 export interface DashboardMenuStrategy {

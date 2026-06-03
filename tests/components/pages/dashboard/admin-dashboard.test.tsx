@@ -7,6 +7,7 @@ import AdminDashboardPage from '@pages/dashboard/pages/admin/admin-dashboard.pag
 import { I18nextProvider } from 'react-i18next';
 import i18n from '@utils/i18n/i18n';
 import adminService from '@/services/admin/admin.service';
+import listingService from '@/services/listing/listing.service';
 import { UserRole } from '@/types/user-role.enum';
 import '@testing-library/jest-dom';
 
@@ -27,6 +28,11 @@ const mockGetMetrics = jest.spyOn(
   adminService,
   'getMetrics'
 ) as unknown as jest.Mock<() => Promise<AdminMetrics>>;
+
+const mockGetCategories = jest.spyOn(
+  listingService,
+  'getCategories'
+);
 
 type AuthContextValue = NonNullable<React.ContextType<typeof AuthContext>>;
 
@@ -63,6 +69,10 @@ describe('AdminDashboardPage', () => {
       totalSellers: 40,
       pendingSellerRequests: 5,
     });
+    mockGetCategories.mockResolvedValue([
+      { id: 'cat-1', name: 'Cat 1', description: 'Desc 1' },
+      { id: 'cat-2', name: 'Cat 2', description: 'Desc 2' },
+    ]);
   });
 
   const renderPage = (authOverrides = {}) => {
@@ -95,6 +105,8 @@ describe('AdminDashboardPage', () => {
         screen.getByText('Solicitações de Mentores Pendentes')
       ).toBeDefined();
       expect(screen.getByText('5')).toBeDefined();
+      expect(screen.getByText('Categorias')).toBeDefined();
+      expect(screen.getByText('2')).toBeDefined();
     });
   });
 
@@ -102,10 +114,9 @@ describe('AdminDashboardPage', () => {
     renderPage();
 
     await waitFor(() => {
-      const link = screen.getByRole('link');
-      expect(link.getAttribute('href')).toBe(
-        '/dashboard/admin/seller-requests'
-      );
+      const links = screen.getAllByRole('link');
+      const hrefs = links.map(link => link.getAttribute('href'));
+      expect(hrefs).toContain('/dashboard/admin/seller-requests');
     });
   });
 

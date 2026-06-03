@@ -17,14 +17,19 @@ import {
   FiLoader,
   FiArrowLeft,
   FiX,
+  FiStar,
 } from 'react-icons/fi';
 import listingService, {
   type ListingResponse,
 } from '@/services/listing/listing.service';
 import { conversationService } from '@/services/conversation/conversation.service';
 import { useAuth } from '@/context/auth/auth.context';
+import { formatUsername } from '@/utils/format-username';
 import { ServiceCard } from '@/features/marketplace/components/service-card.component';
 import toast from 'react-hot-toast';
+import { reviewsService } from '@/services/review/reviews.service';
+import type { Review } from '@/services/review/reviews.service';
+import { cn } from '@/utils/cn';
 
 export function ListingDetailsView() {
   const { id } = useParams();
@@ -36,8 +41,10 @@ export function ListingDetailsView() {
   const [relatedListings, setRelatedListings] = useState<ListingResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
-  // Offer Modal State
   const [showOfferModal, setShowOfferModal] = useState(false);
   const [offerPrice, setOfferPrice] = useState('');
   const [offerMessage, setOfferMessage] = useState('');
@@ -45,6 +52,7 @@ export function ListingDetailsView() {
 
   useEffect(() => {
     if (!id) return;
+    setSelectedImageIndex(0);
 
     const fetchData = async () => {
       setLoading(true);
@@ -53,7 +61,6 @@ export function ListingDetailsView() {
         const data = await listingService.getListingById(id);
         setListing(data);
 
-        // Fetch related listings (same category)
         const related = await listingService.searchListings({
           categoryId: data.categoryId,
           size: 4,
@@ -61,6 +68,16 @@ export function ListingDetailsView() {
         setRelatedListings(
           related.content.filter((l) => l.id !== id).slice(0, 3)
         );
+
+        try {
+          setReviewsLoading(true);
+          const reviewsData = await reviewsService.getListingReviews(id);
+          setReviews(reviewsData.content);
+        } catch (rErr) {
+          console.error('Failed to fetch reviews', rErr);
+        } finally {
+          setReviewsLoading(false);
+        }
       } catch (err) {
         console.error('Failed to fetch listing details', err);
         setError('Não foi possível carregar os detalhes do serviço.');
@@ -182,7 +199,7 @@ export function ListingDetailsView() {
 
                 {listing.imageUrls && listing.imageUrls.length > 0 ? (
                   <img
-                    src={listing.imageUrls[0]}
+                    src={listing.imageUrls[selectedImageIndex] || listing.imageUrls[0]}
                     alt={listing.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
@@ -194,17 +211,22 @@ export function ListingDetailsView() {
 
                 <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="flex gap-2">
-                    {listing.imageUrls.slice(0, 3).map((url, i) => (
-                      <div
+                    {listing.imageUrls.map((url, i) => (
+                      <button
                         key={i}
-                        className="w-16 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 overflow-hidden"
+                        type="button"
+                        onClick={() => setSelectedImageIndex(i)}
+                        className={cn(
+                          "w-16 h-12 rounded-xl bg-white/10 backdrop-blur-md border overflow-hidden transition-all duration-200 hover:scale-105 active:scale-95",
+                          i === selectedImageIndex ? "border-primary scale-105" : "border-white/20 opacity-70 hover:opacity-100"
+                        )}
                       >
                         <img
                           src={url}
                           alt=""
                           className="w-full h-full object-cover"
                         />
-                      </div>
+                      </button>
                     ))}
                   </div>
                   <div className="flex items-center gap-2 px-4 py-2 bg-black/60 backdrop-blur-md rounded-full border border-white/10 text-white text-xs font-bold">
@@ -264,6 +286,51 @@ export function ListingDetailsView() {
                     paciência e o cuidado que você merece.
                   </p>
                 </div>
+              </section>
+
+              {/* Reviews Section */}
+              <section className="animate-slide-up border-t border-white/5 pt-12 space-y-6">
+                <h3 className="text-2xl font-bold text-white flex items-center gap-2">
+                  <FiStar className="text-amber-400" /> Avaliações do Serviço ({reviews.length})
+                </h3>
+
+                {reviewsLoading ? (
+                  <div className="flex items-center gap-2 text-surface-400 py-4">
+                    <FiLoader className="animate-spin" /> Carregando avaliações...
+                  </div>
+                ) : reviews.length === 0 ? (
+                  <p className="text-surface-500 text-sm">Este serviço ainda não recebeu avaliações.</p>
+                ) : (
+                  <div className="grid gap-4">
+                    {reviews.map((r) => (
+                      <div key={r.id} className="p-5 bg-surface-950/30 border border-white/5 rounded-2xl space-y-2">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-full bg-surface-800 overflow-hidden border border-white/10">
+                              {r.buyerPicture ? (
+                                <img src={r.buyerPicture} alt={r.buyerName} className="w-full h-full object-cover" />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center text-xs text-surface-400">👤</div>
+                              )}
+                            </div>
+                            <div>
+                              <h5 className="text-sm font-semibold text-white">{r.buyerName}</h5>
+                              <p className="text-[10px] text-surface-500">
+                                {new Date(r.createdAt).toLocaleDateString('pt-BR')}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex text-amber-400 text-sm">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <span key={i}>{i < r.rating ? '★' : '☆'}</span>
+                            ))}
+                          </div>
+                        </div>
+                        <p className="text-sm text-surface-300 whitespace-pre-wrap">{r.comment}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </section>
 
               {/* Related Services */}
@@ -356,12 +423,12 @@ export function ListingDetailsView() {
                         {listing.sellerPicture ? (
                           <img
                             src={listing.sellerPicture}
-                            alt={listing.sellerName}
+                            alt={formatUsername(listing.sellerName)}
                             className="w-full h-full object-cover"
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary font-black text-2xl">
-                            {listing.sellerName.charAt(0)}
+                            {formatUsername(listing.sellerName).charAt(0)}
                           </div>
                         )}
                       </div>
@@ -372,11 +439,30 @@ export function ListingDetailsView() {
                     </div>
                     <div>
                       <h4 className="text-xl font-bold text-white leading-tight mb-1">
-                        {listing.sellerName}
+                        {formatUsername(listing.sellerName)}
                       </h4>
                       <p className="text-[10px] font-black text-surface-600 uppercase tracking-tighter">
                         Mentor ParentHub
                       </p>
+                      {listing.sellerAverageRating !== undefined && listing.sellerAverageRating > 0 ? (
+                        <div className="flex items-center gap-1.5 mt-1.5">
+                          <div className="flex text-amber-400 text-sm">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <span key={i}>
+                                {i < Math.round(listing.sellerAverageRating || 0) ? '★' : '☆'}
+                              </span>
+                            ))}
+                          </div>
+                          <span className="text-xs font-bold text-white">
+                            {listing.sellerAverageRating.toFixed(1)}
+                          </span>
+                          <span className="text-[10px] text-surface-500 font-semibold">
+                            ({listing.sellerReviewCount || 0})
+                          </span>
+                        </div>
+                      ) : (
+                        <p className="text-[10px] text-surface-500 mt-1">Sem avaliações</p>
+                      )}
                     </div>
                   </div>
 
@@ -413,7 +499,7 @@ export function ListingDetailsView() {
                     className="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-bold text-white transition-all flex items-center justify-center gap-2 border border-white/5"
                   >
                     <FiMessageCircle /> Falar com{' '}
-                    {listing.sellerName.split(' ')[0]}
+                    {formatUsername(listing.sellerName).split(' ')[0]}
                   </button>
                 </div>
               </div>
@@ -422,10 +508,9 @@ export function ListingDetailsView() {
         </main>
       </div>
 
-      {/* Offer Modal */}
       {showOfferModal && listing && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="bg-surface-900 border border-white/10 w-full max-w-md rounded-[32px] p-8 shadow-2xl animate-scale-in">
+          <div className="bg-surface-900 border border-white/10 w-full max-w-md rounded-[32px] p-8 shadow-2xl animate-scale-up">
             <div className="flex justify-between items-center mb-6">
               <h3 className="text-2xl font-bold text-white">Enviar Proposta</h3>
               <button

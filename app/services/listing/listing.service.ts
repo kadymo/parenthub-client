@@ -10,8 +10,11 @@ export interface ListingResponse {
   categoryName: string;
   sellerName: string;
   sellerPicture: string;
+  sellerAverageRating?: number;
+  sellerReviewCount?: number;
   modality: 'ONLINE' | 'IN_PERSON';
   imageUrls: string[];
+  pricingModel?: 'FIXED' | 'HOURLY';
 }
 
 export interface OfferRequest {
@@ -124,6 +127,17 @@ class ListingService {
     return api.get<CategoryResponse[]>('/categories');
   }
 
+  async createCategory(
+    data: { name: string; description: string },
+    token: string
+  ): Promise<void> {
+    return api.post('/categories', data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
+
   async searchListings(
     params: SearchListingsParams,
     token?: string
@@ -145,7 +159,8 @@ class ListingService {
       : {};
 
     return api.get<PaginatedResponse<ListingResponse>>(
-      `/listings/search?${queryParams.toString()}`
+      `/listings/search?${queryParams.toString()}`,
+      config
     );
   }
 }

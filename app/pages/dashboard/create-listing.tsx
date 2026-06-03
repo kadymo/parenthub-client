@@ -3,12 +3,15 @@ import { useAuth } from '@/context/auth/auth.context';
 import { useNavigate } from 'react-router';
 import { ProtectedRoute } from '../../components/common/protected-route/protected-route.component';
 import { MainLayout } from '@/layouts/main-layout/main-layout.layout';
+import { useTranslation } from 'react-i18next';
 
 import listingService from '../../services/listing/listing.service';
 import type { CategoryResponse } from '../../services/listing/listing.service';
 import { FiUploadCloud, FiX } from 'react-icons/fi';
+import toast from 'react-hot-toast';
 
 function CreateListingContent() {
+  const { t } = useTranslation();
   const { getToken } = useAuth();
   const navigate = useNavigate();
 
@@ -22,6 +25,7 @@ function CreateListingContent() {
   const [price, setPrice] = useState('');
   const [categoryId, setCategoryId] = useState('');
   const [modality, setModality] = useState<'ONLINE' | 'IN_PERSON'>('ONLINE');
+  const [pricingModel, setPricingModel] = useState<'FIXED' | 'HOURLY'>('FIXED');
   const [images, setImages] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [pageLoading, setPageLoading] = useState(true);
@@ -103,11 +107,12 @@ function CreateListingContent() {
       formData.append('price', price);
       formData.append('categoryId', categoryId);
       formData.append('modality', modality);
-      formData.append('pricingModel', 'FIXED');
+      formData.append('pricingModel', pricingModel);
 
       images.forEach((img) => formData.append('images', img));
 
       await listingService.createListing(formData, token);
+      toast.success('Anúncio criado com sucesso! O anúncio está em revisão.');
       setSuccessMsg('Listing created successfully! Redirecting...');
       setTimeout(() => navigate('/dashboard/listings'), 2000);
     } catch (err: unknown) {
@@ -189,23 +194,7 @@ function CreateListingContent() {
               </select>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              <div>
-                <label className="block text-surface-300 font-semibold mb-2">
-                  Price ($)
-                </label>
-                <input
-                  type="number"
-                  required
-                  step="0.01"
-                  min="0.01"
-                  max="999999.99"
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                  className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder-surface-500"
-                  placeholder="0.00"
-                />
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
               <div>
                 <label
                   htmlFor="modality-select"
@@ -225,6 +214,46 @@ function CreateListingContent() {
                   <option value="ONLINE">Online</option>
                   <option value="IN_PERSON">Presencial</option>
                 </select>
+              </div>
+              <div>
+                <label
+                  htmlFor="pricingModel-select"
+                  className="block text-surface-300 font-semibold mb-2"
+                >
+                  {t('marketplace.listing.pricing_model', { defaultValue: 'Modelo de Preço' })}
+                </label>
+                <select
+                  id="pricingModel-select"
+                  required
+                  value={pricingModel}
+                  onChange={(e) =>
+                    setPricingModel(e.target.value as 'FIXED' | 'HOURLY')
+                  }
+                  className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors appearance-none text-white cursor-pointer"
+                >
+                  <option value="FIXED">
+                    {t('marketplace.listing.pricing_model_fixed', { defaultValue: 'Preço Fixo' })}
+                  </option>
+                  <option value="HOURLY">
+                    {t('marketplace.listing.pricing_model_hourly', { defaultValue: 'Valor por Hora' })}
+                  </option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-surface-300 font-semibold mb-2">
+                  Price ($)
+                </label>
+                <input
+                  type="number"
+                  required
+                  step="0.01"
+                  min="0.01"
+                  max="999999.99"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  className="w-full px-4 py-3 bg-surface-950 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder-surface-500"
+                  placeholder="0.00"
+                />
               </div>
             </div>
 
