@@ -18,33 +18,43 @@ function DashboardLayoutContent() {
         {/* Sidebar */}
         <aside className="hidden md:flex flex-col w-80 shrink-0 bg-surface-950 border-r border-white/5 p-6 pt-10">
           <nav className="flex-grow space-y-2">
-            {menuItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  cn(
-                    'w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 group',
-                    isActive
-                      ? 'bg-primary text-secondary'
-                      : 'text-surface-400 hover:bg-white/5 hover:text-white'
-                  )
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <item.icon
-                      className={cn(
-                        'text-xl shrink-0',
-                        isActive ? 'text-secondary' : 'group-hover:text-primary'
-                      )}
-                    />
-                    {item.label}
-                  </>
-                )}
-              </NavLink>
-            ))}
+            {menuItems.map((item) => {
+              if (item.isSeparator) {
+                return (
+                  <div
+                    key={item.to}
+                    className="border-t border-white/5 my-4"
+                  />
+                );
+              }
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    cn(
+                      'w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 group',
+                      isActive
+                        ? 'bg-primary text-secondary'
+                        : 'text-surface-400 hover:bg-white/5 hover:text-white'
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <item.icon
+                        className={cn(
+                          'text-xl shrink-0',
+                          isActive ? 'text-secondary' : 'group-hover:text-primary'
+                        )}
+                      />
+                      {item.label}
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
           </nav>
         </aside>
 
