@@ -11,6 +11,7 @@ import {
   FiPlus,
   FiMenu,
   FiX,
+  FiShoppingBag,
 } from 'react-icons/fi';
 import { cn } from '@/utils/cn';
 import { FEATURE_FLAGS } from '@/utils/feature-flags';
@@ -186,6 +187,15 @@ export function Header() {
                       >
                         <FiUser className="text-lg" />
                         Profile
+                      </Link>
+
+                      <Link
+                        to="/dashboard/orders"
+                        onClick={() => setIsProfileMenuOpen(false)}
+                        className="flex items-center gap-3 px-4 py-3 rounded-2xl text-surface-300 hover:bg-white/5 hover:text-white transition-all"
+                      >
+                        <FiShoppingBag className="text-lg" />
+                        {t('buyer.orders.menu_label', { defaultValue: 'Meus Pedidos' })}
                       </Link>
 
                       <button
