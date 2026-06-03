@@ -10,6 +10,8 @@ export interface ListingResponse {
   categoryName: string;
   sellerName: string;
   sellerPicture: string;
+  sellerAverageRating?: number;
+  sellerReviewCount?: number;
   modality: 'ONLINE' | 'IN_PERSON';
   imageUrls: string[];
   pricingModel?: 'FIXED' | 'HOURLY';

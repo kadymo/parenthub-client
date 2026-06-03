@@ -40,8 +40,8 @@ describe('BecomeSellerDashboardPage', () => {
     jest.clearAllMocks();
     jest.useRealTimers();
 
-    api.post = jest.fn() as unknown as typeof api.post;
-    api.get = jest.fn().mockResolvedValue(null) as unknown as typeof api.get;
+    api.post = jest.fn() as any;
+    api.get = jest.fn(() => Promise.resolve(null as any)) as any;
   });
 
   const renderPage = (authOverrides = {}) => {
@@ -305,7 +305,7 @@ describe('BecomeSellerDashboardPage', () => {
       status: 'PENDING',
       createdAt: '2026-06-02T10:00:00.000Z',
     };
-    (api.get as jest.Mock).mockResolvedValueOnce(pendingData);
+    (api.get as any).mockResolvedValueOnce(pendingData);
 
     renderPage({
       user: {

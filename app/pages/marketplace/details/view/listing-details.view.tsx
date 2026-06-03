@@ -17,6 +17,7 @@ import {
   FiLoader,
   FiArrowLeft,
   FiX,
+  FiStar,
 } from 'react-icons/fi';
 import listingService, {
   type ListingResponse,
@@ -26,6 +27,8 @@ import { useAuth } from '@/context/auth/auth.context';
 import { formatUsername } from '@/utils/format-username';
 import { ServiceCard } from '@/features/marketplace/components/service-card.component';
 import toast from 'react-hot-toast';
+import { reviewsService } from '@/services/review/reviews.service';
+import type { Review } from '@/services/review/reviews.service';
 
 export function ListingDetailsView() {
   const { id } = useParams();
@@ -37,6 +40,8 @@ export function ListingDetailsView() {
   const [relatedListings, setRelatedListings] = useState<ListingResponse[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
 
   // Offer Modal State
   const [showOfferModal, setShowOfferModal] = useState(false);
@@ -62,6 +67,17 @@ export function ListingDetailsView() {
         setRelatedListings(
           related.content.filter((l) => l.id !== id).slice(0, 3)
         );
+
+        // Fetch listing reviews
+        try {
+          setReviewsLoading(true);
+          const reviewsData = await reviewsService.getListingReviews(id);
+          setReviews(reviewsData.content);
+        } catch (rErr) {
+          console.error('Failed to fetch reviews', rErr);
+        } finally {
+          setReviewsLoading(false);
+        }
       } catch (err) {
         console.error('Failed to fetch listing details', err);
         setError('Não foi possível carregar os detalhes do serviço.');
@@ -267,6 +283,51 @@ export function ListingDetailsView() {
                 </div>
               </section>
 
+              {/* Reviews Section */}
+              <section className="animate-slide-up border-t border-white/5 pt-12 space-y-6">
+                <h3 className="text-2xl font-bold text-white flex items-center gap-2">
+                  <FiStar className="text-amber-400" /> Avaliações do Serviço ({reviews.length})
+                </h3>
+
+                {reviewsLoading ? (
+                  <div className="flex items-center gap-2 text-surface-400 py-4">
+                    <FiLoader className="animate-spin" /> Carregando avaliações...
+                  </div>
+                ) : reviews.length === 0 ? (
+                  <p className="text-surface-500 text-sm">Este serviço ainda não recebeu avaliações.</p>
+                ) : (
+                  <div className="grid gap-4">
+                    {reviews.map((r) => (
+                      <div key={r.id} className="p-5 bg-surface-950/30 border border-white/5 rounded-2xl space-y-2">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-full bg-surface-800 overflow-hidden border border-white/10">
+                              {r.buyerPicture ? (
+                                <img src={r.buyerPicture} alt={r.buyerName} className="w-full h-full object-cover" />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center text-xs text-surface-400">👤</div>
+                              )}
+                            </div>
+                            <div>
+                              <h5 className="text-sm font-semibold text-white">{r.buyerName}</h5>
+                              <p className="text-[10px] text-surface-500">
+                                {new Date(r.createdAt).toLocaleDateString('pt-BR')}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="flex text-amber-400 text-sm">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <span key={i}>{i < r.rating ? '★' : '☆'}</span>
+                            ))}
+                          </div>
+                        </div>
+                        <p className="text-sm text-surface-300 whitespace-pre-wrap">{r.comment}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+
               {/* Related Services */}
               {relatedListings.length > 0 && (
                 <section className="animate-slide-up [animation-delay:600ms]">
@@ -378,6 +439,25 @@ export function ListingDetailsView() {
                       <p className="text-[10px] font-black text-surface-600 uppercase tracking-tighter">
                         Mentor ParentHub
                       </p>
+                      {listing.sellerAverageRating !== undefined && listing.sellerAverageRating > 0 ? (
+                        <div className="flex items-center gap-1.5 mt-1.5">
+                          <div className="flex text-amber-400 text-sm">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <span key={i}>
+                                {i < Math.round(listing.sellerAverageRating || 0) ? '★' : '☆'}
+                              </span>
+                            ))}
+                          </div>
+                          <span className="text-xs font-bold text-white">
+                            {listing.sellerAverageRating.toFixed(1)}
+                          </span>
+                          <span className="text-[10px] text-surface-500 font-semibold">
+                            ({listing.sellerReviewCount || 0})
+                          </span>
+                        </div>
+                      ) : (
+                        <p className="text-[10px] text-surface-500 mt-1">Sem avaliações</p>
+                      )}
                     </div>
                   </div>
 
