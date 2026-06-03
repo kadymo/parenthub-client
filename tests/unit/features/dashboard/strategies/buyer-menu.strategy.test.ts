@@ -6,7 +6,7 @@ describe('BuyerMenuStrategy', () => {
     const strategy = new BuyerMenuStrategy();
     const t = (key: string) => key;
 
-    const items = strategy.getMenuItems(t);
+    const items = strategy.getMenuItems(t, ['BUYER']);
 
     expect(items).toHaveLength(4);
     expect(items[0].to).toBe('/dashboard/profile');

@@ -36,10 +36,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   } = useAuth0();
 
   const { user, isSyncing, error: syncError } = useUserSync();
-  console.log('AUTH PROVIDER');
-  console.log(user);
-  console.log(user?.role);
-  console.log(user?.role === user?.role);
 
   const login = useCallback(async () => {
     await loginWithRedirect();
@@ -65,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       logout,
       getToken,
       error: syncError || (auth0Error ? auth0Error.message : null),
-      getAccessTokenSilently
+      getAccessTokenSilently,
     }),
     [
       user,
@@ -77,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login,
       logout,
       getToken,
-      getAccessTokenSilently
+      getAccessTokenSilently,
     ]
   );
 
