@@ -1,37 +1,35 @@
-import React, { useEffect, useState } from 'react';
-import { useAuth0 } from '@auth0/auth0-react';
+import { useState, useEffect } from 'react';
+import { useAuth } from '@/context/auth/auth.context';
 import toast from 'react-hot-toast';
-import { FiStar, FiMessageSquare } from 'react-icons/fi';
+import { FiMessageSquare } from 'react-icons/fi';
 import { reviewsService, type Review } from '../../../services/review/reviews.service';
 
 export default function ReviewsPage() {
-  const { getAccessTokenSilently, user } = useAuth0();
+  const { getToken, user } = useAuth();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
 
-  // Aggregated state
   const [avgRating, setAvgRating] = useState<number>(0);
   const [reviewCount, setReviewCount] = useState<number>(0);
 
   const fetchReviews = async (currentPage: number) => {
     try {
       setLoading(true);
-      const token = await getAccessTokenSilently();
-      
-      // Fetch received reviews
-      const res = await reviewsService.getMyReviews(token, currentPage, 10);
-      setReviews(res.content);
-      setTotalPages(res.totalPages);
+      const token = await getToken();
+      if (user?.id) {
+        const res = await reviewsService.getSellerReviews(user.id, currentPage, 10);
+        setReviews(res.content);
+        setTotalPages(res.totalPages);
 
-      // Fetch aggregated average/count
-      if (user?.sub) {
-        // Find seller profile using sync endpoint or simple metadata. Since the user context has the seller average rating, or we can fetch it via the public sellers rating endpoint.
-        // Wait, how do we get the sellerId? The user ID in our system is a UUID. Can we fetch from the user's public info or just calculate local stats?
-        // Since we fetched reviews, let's compute or retrieve them.
-        // Wait! Let's find out how to get the user's local user metadata. Let's see: in profile.page.tsx we fetch the full user.
-        // Let's check profile.page.tsx to see how user profile is fetched.
+        try {
+          const ratingRes = await reviewsService.getSellerRating(user.id);
+          setAvgRating(ratingRes.averageRating);
+          setReviewCount(ratingRes.reviewCount);
+        } catch (ratingErr) {
+          console.error(ratingErr);
+        }
       }
     } catch (err: unknown) {
       console.error(err);
@@ -42,22 +40,15 @@ export default function ReviewsPage() {
   };
 
   useEffect(() => {
-    fetchReviews(0);
-  }, []);
+    if (user?.id) {
+      fetchReviews(0);
+    }
+  }, [user]);
 
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
     fetchReviews(newPage);
   };
-
-  // Compute local averages for visualization if needed, or fallback to review list contents
-  useEffect(() => {
-    if (reviews.length > 0) {
-      const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
-      setAvgRating(Number((sum / reviews.length).toFixed(1)));
-      setReviewCount(reviews.length);
-    }
-  }, [reviews]);
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -84,7 +75,6 @@ export default function ReviewsPage() {
         </div>
       ) : (
         <div className="grid gap-6">
-          {/* Summary Card */}
           <div className="p-6 bg-surface-900/30 border border-white/5 rounded-3xl flex flex-col sm:flex-row items-center gap-6">
             <div className="text-center sm:text-left space-y-1">
               <span className="text-5xl font-extrabold text-white">{avgRating}</span>
@@ -119,7 +109,6 @@ export default function ReviewsPage() {
             </div>
           </div>
 
-          {/* List of Reviews */}
           <div className="space-y-4">
             {reviews.map((review) => (
               <div

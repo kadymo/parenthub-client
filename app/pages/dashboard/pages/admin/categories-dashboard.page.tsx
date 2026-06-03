@@ -18,7 +18,6 @@ export default function AdminCategoriesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Creation modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -148,7 +147,6 @@ export default function AdminCategoriesPage() {
                     key={cat.id}
                     className="hover:bg-white/[0.02] transition-colors"
                   >
-                    {/* Category Name */}
                     <td className="px-6 py-5">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
@@ -160,14 +158,12 @@ export default function AdminCategoriesPage() {
                       </div>
                     </td>
 
-                    {/* Category Description */}
                     <td className="px-6 py-5 max-w-md">
                       <p className="text-surface-300 line-clamp-2 leading-relaxed">
                         {cat.description || '-'}
                       </p>
                     </td>
 
-                    {/* ID */}
                     <td className="px-6 py-5 text-right text-xs text-surface-500 font-mono">
                       {cat.id}
                     </td>
@@ -178,16 +174,13 @@ export default function AdminCategoriesPage() {
           </div>
         )}
 
-        {/* Premium Category Creation Modal */}
         {isModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in">
-            {/* Backdrop */}
             <div
               className="absolute inset-0 bg-black/60 backdrop-blur-sm"
               onClick={() => setIsModalOpen(false)}
             />
 
-            {/* Modal Content */}
             <div className="relative w-full max-w-md bg-surface-900 border border-white/10 rounded-[32px] p-6 shadow-2xl animate-scale-up text-white">
               <h3 className="text-xl font-bold text-white mb-2">
                 {t('admin.categories.create_modal.title', { defaultValue: 'Criar Nova Categoria' })}

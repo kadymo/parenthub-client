@@ -30,7 +30,6 @@ export default function ProfileDashboardPage() {
       </div>
 
       <div className="max-w-lg space-y-6">
-        {/* Avatar + Name Card */}
         <div className="bg-white/5 border border-white/10 rounded-[32px] p-8 backdrop-blur-xl flex items-center gap-6">
           <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-primary/20 bg-surface-800 flex items-center justify-center shrink-0 relative">
             {user?.picture ? (
@@ -69,7 +68,6 @@ export default function ProfileDashboardPage() {
           </div>
         </div>
 
-        {/* Info Rows */}
         <div className="bg-white/5 border border-white/10 rounded-[32px] p-6 backdrop-blur-xl space-y-4">
           <h3 className="text-xs font-black text-surface-500 uppercase tracking-[0.15em]">
             Informações da conta
@@ -96,7 +94,6 @@ export default function ProfileDashboardPage() {
           </div>
         </div>
 
-        {/* Logout */}
         <button
           id="logout-button"
           onClick={logout}

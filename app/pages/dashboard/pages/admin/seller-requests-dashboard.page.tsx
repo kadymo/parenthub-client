@@ -20,7 +20,6 @@ export default function AdminSellerRequestsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Rejection modal state
   const [rejectingAppId, setRejectingAppId] = useState<string | null>(null);
   const [rejectionReason, setRejectionReason] = useState('');
   const [submittingReject, setSubmittingReject] = useState(false);
@@ -152,7 +151,6 @@ export default function AdminSellerRequestsPage() {
                   key={app.id}
                   className="hover:bg-white/[0.02] transition-colors"
                 >
-                  {/* Store Info */}
                   <td className="px-6 py-5">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
@@ -169,7 +167,6 @@ export default function AdminSellerRequestsPage() {
                     </div>
                   </td>
 
-                  {/* Contact Info */}
                   <td className="px-6 py-5">
                     <div className="flex items-center gap-2 text-surface-300">
                       <FiPhone className="text-surface-400" />
@@ -177,14 +174,12 @@ export default function AdminSellerRequestsPage() {
                     </div>
                   </td>
 
-                  {/* Description */}
                   <td className="px-6 py-5 max-w-xs">
                     <p className="text-surface-300 line-clamp-2 leading-relaxed">
                       {app.description || '-'}
                     </p>
                   </td>
 
-                  {/* Date Created */}
                   <td className="px-6 py-5">
                     <div className="flex items-center gap-2 text-surface-400">
                       <FiCalendar />
@@ -196,7 +191,6 @@ export default function AdminSellerRequestsPage() {
                     </div>
                   </td>
 
-                  {/* Action Buttons */}
                   <td className="px-6 py-5 text-right">
                     <div className="flex justify-end gap-2">
                       <button
@@ -223,16 +217,13 @@ export default function AdminSellerRequestsPage() {
         </div>
       )}
 
-      {/* Premium Rejection Modal */}
       {rejectingAppId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in">
-          {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setRejectingAppId(null)}
           />
 
-          {/* Modal Content */}
           <div className="relative w-full max-w-md bg-surface-900 border border-white/10 rounded-[32px] p-6 shadow-2xl animate-scale-up">
             <h3 className="text-xl font-bold text-white mb-2">
               {t('admin.applications.reject_modal.title', { defaultValue: 'Rejeitar Solicitação' })}

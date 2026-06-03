@@ -31,14 +31,12 @@ export default function OrdersPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   
-  // Use URL query parameters for tab state to support deep links
   const activeTab = searchParams.get('tab') === 'sales' ? 'sales' : 'purchases';
   
   const [orders, setOrders] = useState<OrderDetail[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Review Modal State
   const [selectedOrder, setSelectedOrder] = useState<OrderDetail | null>(null);
   const [rating, setRating] = useState<number>(5);
   const [hoverRating, setHoverRating] = useState<number | null>(null);
@@ -242,7 +240,6 @@ export default function OrdersPage() {
                   </div>
                 </div>
 
-                {/* Buyer Actions */}
                 {activeTab === 'purchases' && (
                   <div className="flex gap-2">
                     {order.status === 'AWAITING_PAYMENT' && (
@@ -272,7 +269,6 @@ export default function OrdersPage() {
                   </div>
                 )}
 
-                {/* Seller Actions */}
                 {activeTab === 'sales' && (
                   <div className="flex gap-2">
                     {order.status === 'PAID' && (
@@ -291,7 +287,6 @@ export default function OrdersPage() {
         </div>
       )}
 
-      {/* Review Modal */}
       {selectedOrder && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm grid place-content-center p-4 animate-fade-in">
           <div className="bg-surface-950 border border-white/10 p-6 rounded-3xl max-w-md w-full space-y-4 shadow-2xl animate-scale-up">

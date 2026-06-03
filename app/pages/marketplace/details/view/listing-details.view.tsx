@@ -43,7 +43,6 @@ export function ListingDetailsView() {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewsLoading, setReviewsLoading] = useState(false);
 
-  // Offer Modal State
   const [showOfferModal, setShowOfferModal] = useState(false);
   const [offerPrice, setOfferPrice] = useState('');
   const [offerMessage, setOfferMessage] = useState('');
@@ -59,7 +58,6 @@ export function ListingDetailsView() {
         const data = await listingService.getListingById(id);
         setListing(data);
 
-        // Fetch related listings (same category)
         const related = await listingService.searchListings({
           categoryId: data.categoryId,
           size: 4,
@@ -68,7 +66,6 @@ export function ListingDetailsView() {
           related.content.filter((l) => l.id !== id).slice(0, 3)
         );
 
-        // Fetch listing reviews
         try {
           setReviewsLoading(true);
           const reviewsData = await reviewsService.getListingReviews(id);
@@ -503,7 +500,6 @@ export function ListingDetailsView() {
         </main>
       </div>
 
-      {/* Offer Modal */}
       {showOfferModal && listing && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
           <div className="bg-surface-900 border border-white/10 w-full max-w-md rounded-[32px] p-8 shadow-2xl animate-scale-up">
