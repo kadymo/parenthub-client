@@ -30,9 +30,9 @@ export default function OrdersPage() {
   const { getToken, user } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  
+
   const activeTab = searchParams.get('tab') === 'sales' ? 'sales' : 'purchases';
-  
+
   const [orders, setOrders] = useState<OrderDetail[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

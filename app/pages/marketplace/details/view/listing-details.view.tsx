@@ -29,6 +29,7 @@ import { ServiceCard } from '@/features/marketplace/components/service-card.comp
 import toast from 'react-hot-toast';
 import { reviewsService } from '@/services/review/reviews.service';
 import type { Review } from '@/services/review/reviews.service';
+import { cn } from '@/utils/cn';
 
 export function ListingDetailsView() {
   const { id } = useParams();
@@ -42,6 +43,7 @@ export function ListingDetailsView() {
   const [error, setError] = useState<string | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
   const [showOfferModal, setShowOfferModal] = useState(false);
   const [offerPrice, setOfferPrice] = useState('');
@@ -50,6 +52,7 @@ export function ListingDetailsView() {
 
   useEffect(() => {
     if (!id) return;
+    setSelectedImageIndex(0);
 
     const fetchData = async () => {
       setLoading(true);
@@ -196,7 +199,7 @@ export function ListingDetailsView() {
 
                 {listing.imageUrls && listing.imageUrls.length > 0 ? (
                   <img
-                    src={listing.imageUrls[0]}
+                    src={listing.imageUrls[selectedImageIndex] || listing.imageUrls[0]}
                     alt={listing.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
@@ -208,17 +211,22 @@ export function ListingDetailsView() {
 
                 <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="flex gap-2">
-                    {listing.imageUrls.slice(0, 3).map((url, i) => (
-                      <div
+                    {listing.imageUrls.map((url, i) => (
+                      <button
                         key={i}
-                        className="w-16 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 overflow-hidden"
+                        type="button"
+                        onClick={() => setSelectedImageIndex(i)}
+                        className={cn(
+                          "w-16 h-12 rounded-xl bg-white/10 backdrop-blur-md border overflow-hidden transition-all duration-200 hover:scale-105 active:scale-95",
+                          i === selectedImageIndex ? "border-primary scale-105" : "border-white/20 opacity-70 hover:opacity-100"
+                        )}
                       >
                         <img
                           src={url}
                           alt=""
                           className="w-full h-full object-cover"
                         />
-                      </div>
+                      </button>
                     ))}
                   </div>
                   <div className="flex items-center gap-2 px-4 py-2 bg-black/60 backdrop-blur-md rounded-full border border-white/10 text-white text-xs font-bold">

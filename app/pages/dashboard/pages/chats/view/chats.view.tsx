@@ -28,12 +28,7 @@ export default function ChatsView() {
   const [newMessage, setNewMessage] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
   const subscriptionRef = useRef<StompSubscription>(null);
-
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
 
   useEffect(() => {
     const loadConversations = async () => {
@@ -308,7 +303,6 @@ export default function ChatsView() {
                   </div>
                 );
               })}
-              <div ref={messagesEndRef} />
             </div>
 
             {/* Message Input */}

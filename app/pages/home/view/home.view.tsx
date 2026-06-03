@@ -46,14 +46,13 @@ export function HomeView() {
   }, [emblaApi]);
 
   const getTestimonials = (): MockTestimonial[] => {
-    return i18n.language === 'pt' ? mockTestimonialsPT : mockTestimonials;
+    return i18n.language?.startsWith('pt') ? mockTestimonialsPT : mockTestimonials;
   };
 
   const testimonials = getTestimonials();
 
   return (
     <MainLayout showHeader={false}>
-      {/* Hero Section */}
       <section className="relative min-h-[90vh] md:min-h-screen flex flex-col overflow-hidden bg-surface-950">
         <div className="absolute inset-0 pointer-events-none">
           <div
@@ -105,7 +104,6 @@ export function HomeView() {
 
           <div className="flex-grow flex items-center justify-center px-6 py-12 md:py-16 w-full max-w-content mx-auto text-center animate-slide-up">
             <div className="space-y-6 md:space-y-10 w-full">
-              {/* Badge */}
               <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-primary rounded-radius-sm text-white font-bold text-[10px] md:text-xs tracking-widest uppercase mx-auto">
                 {t('home.badge')}
               </div>
@@ -150,7 +148,6 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* Features Section */}
       <section
         id="features"
         className="relative z-10 py-24 md:py-48 bg-surface-950 overflow-hidden border-t border-white/5"
@@ -194,7 +191,6 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* How It Works Section */}
       <section
         id="how-it-works"
         className="relative z-10 py-24 md:py-48 bg-surface-950 border-t border-white/5"
@@ -233,7 +229,6 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* Testimonials Carousel */}
       <section className="relative z-10 py-24 md:py-48 bg-surface-950 overflow-hidden text-white border-t border-white/5">
         <div className="max-w-container mx-auto px-8">
           <div className="text-center mb-24 space-y-4">
@@ -298,7 +293,6 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* FAQ Section */}
       <section className="relative z-10 py-24 md:py-48 bg-surface-950 border-t border-white/5 overflow-hidden">
         <div className="max-w-narrow mx-auto px-6 relative z-10">
           <div className="text-center mb-24">
@@ -342,7 +336,6 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* Final CTA Section */}
       <section className="relative z-10 py-32 bg-surface-950 border-t border-white/5">
         <div className="max-w-container mx-auto px-6">
           <div className="bg-secondary rounded-[3rem] p-24 text-center text-white relative overflow-hidden shadow-2xl border border-white/5">
