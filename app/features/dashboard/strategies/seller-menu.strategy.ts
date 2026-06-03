@@ -1,4 +1,4 @@
-import { FiPackage, FiInbox } from 'react-icons/fi';
+import { FiPackage, FiInbox, FiShoppingBag, FiStar } from 'react-icons/fi';
 import { BaseMenuStrategy } from './base-menu.strategy';
 import { type MenuItem } from '../models/dashboard-menu.model';
 
@@ -17,6 +17,18 @@ export class SellerMenuStrategy extends BaseMenuStrategy {
       to: '/dashboard/offers',
       icon: FiInbox,
       label: t('dashboard.offers.title', { defaultValue: 'Propostas' }),
+      show: true,
+    });
+    items.push({
+      to: '/dashboard/orders',
+      icon: FiShoppingBag,
+      label: t('seller.orders.menu_label', { defaultValue: 'Vendas' }),
+      show: true,
+    });
+    items.push({
+      to: '/dashboard/reviews',
+      icon: FiStar,
+      label: t('seller.reviews.menu_label', { defaultValue: 'Avaliações' }),
       show: true,
     });
     return items;

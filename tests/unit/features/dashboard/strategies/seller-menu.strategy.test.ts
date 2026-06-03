@@ -8,7 +8,7 @@ describe('SellerMenuStrategy', () => {
 
     const items = strategy.getMenuItems(t);
 
-    expect(items).toHaveLength(4);
+    expect(items).toHaveLength(6);
     expect(items[0].to).toBe('/dashboard/profile');
     expect(items[0].label).toBe('dashboard.menu.profile');
     expect(items[1].to).toBe('/dashboard/chats');
@@ -17,5 +17,9 @@ describe('SellerMenuStrategy', () => {
     expect(items[2].label).toBe('dashboard.listings.title');
     expect(items[3].to).toBe('/dashboard/offers');
     expect(items[3].label).toBe('dashboard.offers.title');
+    expect(items[4].to).toBe('/dashboard/orders');
+    expect(items[4].label).toBe('seller.orders.menu_label');
+    expect(items[5].to).toBe('/dashboard/reviews');
+    expect(items[5].label).toBe('seller.reviews.menu_label');
   });
 });
