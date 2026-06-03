@@ -5,7 +5,7 @@ import { OfferCard } from '@/features/offers/components/OfferCard';
 import type { OfferStatus } from '@/features/offers/types/offers.types';
 import { Skeleton } from '@/components/common/skeleton/skeleton.component';
 
-const OffersPage: React.FC = () => {
+const OffersReceivedPage: React.FC = () => {
   const {
     offers,
     loading,
@@ -103,4 +103,4 @@ const OffersPage: React.FC = () => {
   );
 };
 
-export default OffersPage;
+export default OffersReceivedPage;

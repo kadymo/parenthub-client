@@ -1,12 +1,12 @@
-import { expect, it, describe, beforeEach, jest } from '@jest/globals';
+import { expect, it, describe, beforeEach, jest, afterEach } from '@jest/globals';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { AuthContext } from '@/context/auth/auth.context';
-import OffersPage from '@pages/dashboard/pages/offers.page';
+import OffersReceivedPage from '@/pages/dashboard/pages/offers-received.page';
 import { I18nextProvider } from 'react-i18next';
-import i18n from '@utils/i18n/i18n';
+import i18n from '@/utils/i18n/i18n';
 import { UserRole } from '@/types/user-role.enum';
 import { offersService } from '@/features/offers/services/offers.service';
 import type { Offer } from '@/features/offers/types/offers.types';
@@ -78,7 +78,7 @@ function createAuthContextValue(
   };
 }
 
-describe('OffersPage', () => {
+describe('OffersReceivedPage', () => {
   let getReceivedOffersSpy: jest.MockedFunction<
     typeof offersService.getReceivedOffers
   >;
@@ -113,11 +113,11 @@ describe('OffersPage', () => {
   const renderPage = (authOverrides = {}) => {
     const authValue = createAuthContextValue(authOverrides);
     return render(
-      <MemoryRouter initialEntries={['/dashboard/offers']}>
+      <MemoryRouter initialEntries={['/dashboard/offers-received']}>
         <I18nextProvider i18n={i18n}>
           <AuthContext.Provider value={authValue}>
             <Routes>
-              <Route path="/dashboard/offers" element={<OffersPage />} />
+              <Route path="/dashboard/offers-received" element={<OffersReceivedPage />} />
             </Routes>
           </AuthContext.Provider>
         </I18nextProvider>
@@ -138,7 +138,7 @@ describe('OffersPage', () => {
   it('should filter offers by status', async () => {
     const user = userEvent.setup();
     getReceivedOffersSpy.mockImplementation(
-      async (_token: string, status: string) => {
+      async (_token: string, status: string | undefined) => {
         if (status === 'PENDING')
           return MOCK_OFFERS.filter((o) => o.status === 'PENDING');
         return MOCK_OFFERS;
