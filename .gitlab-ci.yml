@@ -177,8 +177,27 @@ docker-build-push:
       dotenv: build.env
   only:
     - main
+    - develop
 
-trigger-deploy-frontend:
+trigger-deploy-frontend-dev:
+  stage: deploy
+  needs:
+    - docker-build-push
+  trigger:
+    project: jala-university1/cohort-4/PT.CO.CSSD-245.GA.T1.26.M2/SB/equipe-3/ansible-playbooks
+    branch: develop
+    strategy: depend
+  variables:
+    DOCKER_REGISTRY_IMAGE: $CI_REGISTRY_IMAGE
+    DOCKER_IMAGE_TAG: $NEW_TAG
+    DEPLOY_COMPONENT: frontend
+    DEPLOY_ENV: dev
+    DOCKER_REGISTRY_USER: $CI_REGISTRY_USER
+    DOCKER_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
+  only:
+    - develop
+
+trigger-deploy-frontend-prod:
   stage: deploy
   needs:
     - docker-build-push
@@ -190,6 +209,7 @@ trigger-deploy-frontend:
     DOCKER_REGISTRY_IMAGE: $CI_REGISTRY_IMAGE
     DOCKER_IMAGE_TAG: $NEW_TAG
     DEPLOY_COMPONENT: frontend
+    DEPLOY_ENV: prod
     DOCKER_REGISTRY_USER: $CI_REGISTRY_USER
     DOCKER_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
   only:
