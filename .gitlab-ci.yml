@@ -153,6 +153,14 @@ docker-build-push:
         NEW_TAG="DEV-${MAJOR}.${MINOR}.${PATCH}"
         echo "Última versão: $LAST_TAG -> Nova versão: $NEW_TAG"
       fi
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "main" ]; then
+        export VITE_AUTH0_CALLBACK_URL="https://parenthub.devops.jala.university"
+        export VITE_API_URL="https://api-parenthub.devops.jala.university"
+      else
+        export VITE_AUTH0_CALLBACK_URL="http://dev-parenthub.devops.jala.university"
+        export VITE_API_URL="https://devapi-parenthub.devops.jala.university"
+      fi
     - >
       docker build --platform linux/amd64
       --build-arg VITE_AUTH0_DOMAIN=$VITE_AUTH0_DOMAIN
