@@ -139,20 +139,8 @@ docker-build-push:
   before_script:
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
   script:
-    - |
-      LAST_TAG=$(git describe --tags --match "DEV-*" --abbrev=0 2>/dev/null) || true
-      if [ -z "$LAST_TAG" ]; then
-        NEW_TAG="DEV-1.0.0"
-        echo "Nenhuma tag anterior encontrada. Iniciando em $NEW_TAG"
-      else
-        VERSION=${LAST_TAG#DEV-}
-        MAJOR=$(echo $VERSION | cut -d. -f1)
-        MINOR=$(echo $VERSION | cut -d. -f2)
-        PATCH=$(echo $VERSION | cut -d. -f3)
-        PATCH=$((PATCH + 1))
-        NEW_TAG="DEV-${MAJOR}.${MINOR}.${PATCH}"
-        echo "Última versão: $LAST_TAG -> Nova versão: $NEW_TAG"
-      fi
+    - NEW_TAG="DEV-1.0.$CI_PIPELINE_IID"
+    - echo "Using automated incremental version tag $NEW_TAG"
     - |
       if [ "$CI_COMMIT_BRANCH" = "main" ]; then
         export VITE_AUTH0_CALLBACK_URL="https://parenthub.devops.jala.university"
